@@ -5573,7 +5573,7 @@ function mpsRequestCharts(){
 <div aria-live="polite" id="loginError" role="alert" style="display:none;margin:0 0 12px;padding:12px 13px;border-radius:10px;background:#fff0f2;border:1px solid #ffcbd2;color:#9e1c2c;font-size:12px;line-height:1.5;overflow-wrap:anywhere"></div>
 <button class="btn btn-primary" id="loginBtn" type="submit">Ingresar al sistema <span>→</span></button>
 </form>
-<div class="login-note">Acceso privado · Los datos se guardan de forma</div>
+<div class="login-note">Acceso privado · Los datos se guardan de forma segura en Supabase</div>
 </div>
 </div>
 <div id="appLoadingNotice" role="status" aria-live="polite"><span class="app-loading-spinner"></span><span><b>Cargando información…</b><small>Estamos preparando tus productos, ventas e inventario.</small></span></div>
@@ -5600,7 +5600,7 @@ function mpsRequestCharts(){
 <div class="sidebottom"><div class="userline"><div class="avatar" id="userAvatar">U</div><div style="min-width:0"><b id="userName">Usuario</b><small id="userRole">Empleado</small></div></div><button class="btn btn-light" id="logoutBtn" style="width:100%;margin-top:14px;background:#1a2942;border-color:#2b3a54;color:#d8e2f1">↪ Cerrar sesión</button></div>
 </aside>
 <main class="main">
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Abrir menú" class="mobilemenu" id="mobileMenu" title="Abrir menú"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div><div class="eyebrow" id="topEyebrow">VISTA GENERAL</div><h1 id="topTitle">Panel de control</h1></div><button type="button" id="mpsFullscreenToggle" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div><div class="top-actions"><div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Buscar producto..."/></div><button class="btn btn-primary" id="topAddProduct">＋ Nuevo producto</button></div></header>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Abrir menú" class="mobilemenu" id="mobileMenu" title="Abrir menú"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div><div class="eyebrow" id="topEyebrow">VISTA GENERAL</div><h1 id="topTitle">Panel de control</h1></div><button type="button" id="mpsFullscreenToggle" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div><div class="top-actions"><button type="button" id="promoBell" title="Promociones pendientes" aria-label="Promociones pendientes"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="promoCount" hidden></span></button><div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Buscar producto..."/></div><button class="btn btn-primary" id="topAddProduct">＋ Nuevo producto</button></div></header>
 <div class="content">
 <section class="page" id="page-expenses"><div class="pagehead"><div><h2>Salidas de caja</h2><p>Registra los pagos y gastos del negocio.</p></div><button class="btn btn-light" id="expenseRefresh" type="button">↻ Actualizar</button></div>
 <div class="stats expense-stats"><div class="stat"><div class="stathead">Salidas en efectivo · período</div><div class="statvalue" id="expenseCash">—</div></div><div class="stat"><div class="stathead">Salidas por transferencia · período</div><div class="statvalue" id="expenseDigital">—</div></div></div>
@@ -5956,7 +5956,7 @@ function mpsRequestCharts(){
 <div class="field" style="display:none" aria-hidden="true"><select id="rDeviceType"><option value="Celular">Celular</option><option value="Computador">Computador</option></select><input id="rBrand"/><input id="rModel"/><input id="rSerial"/></div>
 <div class="field"><label>Nombre del cliente *</label><input id="rCustomer" maxlength="120" placeholder="Nombre completo" required=""/></div>
 <div class="field"><label>Teléfono del cliente</label><input id="rPhone" type="tel" inputmode="numeric" pattern="[0-9]{0,10}" autocomplete="tel" minlength="0" maxlength="10" placeholder="Solo números"/></div>
-<div class="field"><label>Fecha de recepción *</label><input id="rReceivedAt" required="" type="date" lang="es-CO"/></div>
+<div class="field full" id="promoConsent"><strong>Promociones por WhatsApp</strong><label class="promoCheck"><input type="checkbox" id="promoOptIn"/> El cliente autoriza recibir promociones de MI PHONE STORE cada seis meses.</label><small id="promoConsentStatus" aria-live="polite">Opcional. Solo activar con autorización expresa del cliente. Puede retirarla en cualquier momento.</small><button type="button" id="promoSaveConsent" class="promoButton" hidden>Guardar autorización</button></div><div class="field"><label>Fecha de recepción *</label><input id="rReceivedAt" required="" type="date" lang="es-CO"/></div>
 <div class="field"><label>Fecha de entrega</label><input id="rPromisedAt" type="date" lang="es-CO"/></div>
 <div class="product-section-title"><span>02</span> Diagnóstico y reparación</div>
 <div class="field full"><label>Falla reportada por el cliente *</label><textarea id="rIssue" maxlength="2000" placeholder="¿Qué problema presenta el equipo?" required="" rows="2"></textarea></div>
@@ -5989,7 +5989,7 @@ function mpsRequestCharts(){
 <!-- SALE MODAL -->
 <div class="modalback" id="saleModal"><div class="modal sale-fast-modal"><div class="modalhead"><div><h3>Registrar venta</h3><span class="product-subtitle">Agrega los productos, revisa el total y registra el pago.</span></div><button class="xbtn" aria-label="Cerrar" data-close="saleModal" type="button">×</button></div><form id="saleForm"><div class="pos-sale-tools"><span id="posActiveLabel">Compra nueva</span><div class="pos-sale-actions"><button class="btn btn-light" type="button" id="posHoldBtn">◷ Guardar en espera</button><button class="btn btn-light" type="button" id="posOtherBtn">＋ Otra compra</button></div></div><div class="modalbody"><div class="sale-fast-layout">
 <div class="sale-fast-main">
-<div class="field full"><label>Escanear producto o servicio</label><div class="barcode-search-row"><input autocomplete="off" id="saleBarcode" inputmode="text" placeholder="Digita o escanea el código de barras" type="text" aria-label="Código de barras de producto o servicio"/><button type="button" class="barcode-search-trigger" id="openSaleSearch" aria-label="Buscar producto por nombre, categoría o código" title="Buscar producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escanea un producto o un servicio: el sistema lo identificará y agregará a esta misma compra.</small><div id="saleBarcodeFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
+<div class="field full"><label>Escanear producto o servicio</label><div class="barcode-search-row"><input autocomplete="off" id="saleBarcode" inputmode="text" placeholder="Escribe el nombre o escanea el código" type="text" aria-label="Nombre o código de producto o servicio"/><button type="button" class="barcode-search-trigger" id="openSaleSearch" aria-label="Buscar producto por nombre, categoría o código" title="Buscar producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escribe el nombre o escanea el código. Selecciona una coincidencia para agregarla directamente.</small><div id="saleInlineMatches" hidden style="max-height:220px;overflow:auto;display:grid;gap:5px;margin-top:6px"></div><div id="saleBarcodeFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
 <div class="sale-add-row">
 <div class="field sale-smart-search-field sale-hidden-select-wrap"><select id="saleProduct" aria-label="Producto seleccionado" class="sale-hidden-select"></select></div>
 <div class="field sale-qty-field"><label>Cantidad</label><input id="saleQty" min="1" required="" step="1" type="number" value="1"/></div>
@@ -6127,12 +6127,7 @@ function mpsRequestCharts(){
 <section class="mi-cash-live" aria-label="Apertura y cierre de caja">
 <div class="mi-cash-open-panel">
 <h3>Estado de tu caja</h3><div id="miCashStatus" class="mi-cash-status">Consultando caja...</div>
-<div id="miCashOpenForm" class="mi-cash-fields">
-<label for="miOpeningAmount">Base inicial de efectivo (COP)</label><div class="mps-money-field mps-money-native"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="miOpeningAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 100000" /><span class="mps-money-currency" aria-hidden="true">COP</span></div>
-<label for="miShiftName">Turno</label><select id="miShiftName"><option value="Diurno">Diurno</option><option value="Nocturno">Nocturno</option><option value="Personalizado">Personalizado</option></select>
-<label for="miOpeningNotes">Observaciones (opcional)</label><input id="miOpeningNotes" type="text" maxlength="300" placeholder="Observaciones de apertura" />
-<p class="mi-cash-base" style="margin:8px 0 12px">El cierre incluirá también las ventas y servicios de hoy registrados antes de abrir la caja, siempre que aún no estén asociados a otro cierre.</p>
-<button class="cash-close-calculate" id="miOpenCashBtn" type="button">Abrir caja compartida</button></div>
+<div id="miCashOpenForm" class="mi-cash-fields" hidden><p class="mi-cash-base">Apertura automática con la próxima venta o servicio. Base inicial: $0.</p></div>
 <div id="miCashCloseForm" class="mi-cash-fields" hidden>
 <div class="mi-cash-base" id="miCashOpeningInfo"></div>
 <div id="miCloseSummary" class="mi-close-simple-summary" aria-live="polite">
@@ -6142,9 +6137,9 @@ function mpsRequestCharts(){
 </div>
 <button class="cash-close-calculate" id="miCloseCashBtn" type="button">Cerrar caja</button></div>
 </div>
-<div aria-live="polite" class="mi-tool-result cash-close-result" id="miCloseResult">Abre tu caja para comenzar a registrar movimientos asociados a ella.</div>
+<div aria-live="polite" class="mi-tool-result cash-close-result" id="miCloseResult">La caja se abrirá automáticamente con la próxima venta o servicio.</div>
 </section>
-<p class="cash-close-note">La caja se comparte entre todos los dispositivos que ingresen con este mismo usuario y contraseña. Las ventas, servicios y operaciones quedarán asociadas a esta misma caja. Si un dispositivo la cierra, los demás verán el cambio automáticamente. Las operaciones antiguas sin clasificación de entrada/salida requieren revisión para que el efectivo esperado sea exacto.</p>
+<p class="cash-close-note">La caja es compartida entre administrador y empleado. Se abre automáticamente con la primera venta o servicio y se cierra manualmente. Las salidas requieren una caja abierta.</p>
 </div>
 </div>
 <div hidden="" id="miReceiptPrint"></div>
@@ -6184,7 +6179,7 @@ function conectarSupabaseEspanol(url,key){
  }});}
  const from=client.from.bind(client),rpc=client.rpc.bind(client);
  client.from=(name)=>envolver(from(tablas[name]||name));
- client.rpc=(name,args,opts)=>{const a=args?{...args}:args;if(a)for(const k of ['p_product','p_items','p_services'])if(k in a)a[k]=convertir(a[k],columnas);return envolver(rpc(funciones[name]||name,a,opts));};
+ client.rpc=(name,args,opts)=>{if(['consultar_autorizacion_promociones','autorizar_promociones_cliente','consultar_promociones_pendientes','reservar_promocion_whatsapp','confirmar_envio_promocion','liberar_reserva_promocion'].includes(name))return rpc(name,args,opts);const a=args?{...args}:args;if(a)for(const k of ['p_product','p_items','p_services'])if(k in a)a[k]=convertir(a[k],columnas);return envolver(rpc(funciones[name]||name,a,opts));};
  return client;
 }
 
@@ -6618,6 +6613,7 @@ function fillRepair(r=null){
  $('saveRepairBtn')?.classList?.toggle('hidden',!canEdit);
  $('saveRepairBtn').textContent=employeeLimitedEdit?'Guardar cambios':'Guardar servicio';
  openModal('repairModal');
+ window.mpsPromo?.loadConsent();
 }
 async function saveRepair(e){
 e.preventDefault();
@@ -6693,6 +6689,7 @@ try{
    });
    if(financeError)throw new Error('El servicio se guardó, pero no se pudieron guardar los valores financieros: '+financeError.message);
  }
+ if(!id) await window.mpsPromo?.saveNew(savedRepairId);
  closeModal('repairModal');
  try{await refreshAll()}catch(refreshErr){console.warn('No se pudo actualizar la vista tras guardar el servicio:',refreshErr)}
  toast(id?'Servicio técnico actualizado.':'Equipo registrado correctamente.');
@@ -7238,6 +7235,7 @@ async function saveServiceSale(e){
     p_notes:$('serviceSaleNotes').value.trim()||null
   });
   if(result.error)throw result.error;
+  document.dispatchEvent(new Event('mi-phone-store:cash-opened'));
   closeModal('serviceSaleModal');serviceSaleCart=[];await refreshAll();toast('Servicios registrados con el valor total y el cargo de plataforma por separado.');
  }catch(err){toast('No se pudieron registrar los servicios: '+(err.message||err),true)}
  finally{setBusy(btn,false,'Cobrar y registrar servicio')}
@@ -7753,7 +7751,7 @@ function changeSaleItem(pid,quantity){
 }
 function showSaleModal(){
  if(!products.some(p=>Number(p.stock)>0)&&!serviceCatalog.some(s=>s.active)){toast('No hay productos ni servicios disponibles.',true);return}
- saleItems=[];mixedServiceCart=[];populateProductSelects();$('saleBarcode').value='';if($('saleBarcodeFeedback'))$('saleBarcodeFeedback').textContent='';if($('saleProductSearch'))$('saleProductSearch').value='';if($('saleProductSearchClear'))$('saleProductSearchClear').hidden=true;closeSmartSearch('saleProductSearch','saleProductSearchResults');$('saleQty').value=1;$('saleNote').value='';$('saleNotes').value='';$('salePayment').value='Efectivo';if(window.mpsSetPaymentMethod)window.mpsSetPaymentMethod('salePayment','Efectivo');renderSaleCart();updateSaleCalc();openModal('saleModal');setTimeout(()=>$('saleBarcode').focus(),80)
+ saleItems=[];mixedServiceCart=[];populateProductSelects();clearTimeout(saleNameTimer);clearSaleInline();$('saleBarcode').value='';if($('saleBarcodeFeedback'))$('saleBarcodeFeedback').textContent='';if($('saleProductSearch'))$('saleProductSearch').value='';if($('saleProductSearchClear'))$('saleProductSearchClear').hidden=true;closeSmartSearch('saleProductSearch','saleProductSearchResults');$('saleQty').value=1;$('saleNote').value='';$('saleNotes').value='';$('salePayment').value='Efectivo';if(window.mpsSetPaymentMethod)window.mpsSetPaymentMethod('salePayment','Efectivo');renderSaleCart();updateSaleCalc();openModal('saleModal');setTimeout(()=>$('saleBarcode').focus(),80)
 }
 
 window.showSaleModal=showSaleModal;
@@ -7789,6 +7787,7 @@ function identifyCrossBarcode(raw){
  return {error:ss.length?'El servicio está inactivo.':'Código no encontrado en productos ni servicios.'};
 }
 function scanSaleBarcode(){
+ clearTimeout(saleNameTimer);clearSaleInline();
  const code=$('saleBarcode').value.trim();if(!code)return;
  const match=identifyCrossBarcode(code);
  if(match.error){toast(match.error,true);$('saleBarcodeFeedback').textContent=match.error;$('saleBarcode').select();return}
@@ -7814,6 +7813,7 @@ async function submitSale(e){
    p_notes:$('saleNotes').value.trim()||null
   });
   if(error)throw error;
+  document.dispatchEvent(new Event('mi-phone-store:cash-opened'));
   const saleNumber=data?.sale?.sale_number||data?.sale_number||'';
   const productCount=saleItems.length,serviceCount=servicePayload.length;
   saleItems=[];mixedServiceCart=[];closeModal('saleModal');await refreshAll();
@@ -8320,7 +8320,54 @@ $('importInventoryBtn')?.addEventListener('click',()=>{if(!canAddInventory())ret
 $('addProductBtn')?.addEventListener('click',()=>{setTimeout(()=>{const st=$('pStock');if(!$('productId').value){st.disabled=false;st.readOnly=false;st.style.pointerEvents='auto';st.style.opacity='1';}},0)});
 $('newSaleBtn')?.addEventListener('click',showSaleModal);$('saleForm')?.addEventListener('submit',submitSale);$('newSaleReportBtn')?.addEventListener('click',showSaleReportModal);$('saleReportForm')?.addEventListener('submit',submitSaleReport);$('saleReportsTable')?.addEventListener('click',e=>{const done=e.target.closest('[data-report-done]');if(done){markSaleReportDone(done.dataset.reportDone);return}const del=e.target.closest('[data-report-delete]');if(del)deleteSaleReport(del.dataset.reportDelete)});$('openSaleSearch')?.addEventListener('click',()=>{openModal('saleSearchPickerModal');$('saleProductSearch').value='';$('saleProductSearchClear').hidden=true;closeSmartSearch('saleProductSearch','saleProductSearchResults');setTimeout(()=>$('saleProductSearch').focus({preventScroll:true}),90);});
 $('openServiceSearch')?.addEventListener('click',()=>{openModal('serviceSearchPickerModal');$('serviceSaleSearch').value='';$('serviceSaleSearchClear').hidden=true;closeSmartSearch('serviceSaleSearch','serviceSaleSearchResults');setTimeout(()=>$('serviceSaleSearch').focus({preventScroll:true}),90);});
-$('saleBarcode')?.addEventListener('input',()=>{setSaleAddButtonVisible(false);const code=$('saleBarcode').value.trim().replace(/\s+/g,'').toLowerCase();const service=serviceCatalog.find(x=>x.active!==false&&String(x.barcode||'').replace(/\s+/g,'').toLowerCase()===code);if(service){if($('saleBarcodeFeedback')){$('saleBarcodeFeedback').textContent=`Servicio identificado: ${service.name} · ${money(service.commission||0)}. Presiona Enter para agregarlo.`;$('saleBarcodeFeedback').style.color='#16804a';}}else resolveSaleBarcode(false)});$('saleBarcode')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();scanSaleBarcode()}});
+// Búsqueda directa por nombre en el campo de escaneo.
+let saleNameTimer;
+const saleNameNorm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+function saleNameMatches(q){
+ return [...products.map(p=>({item:p,service:false})),...serviceCatalog.filter(s=>s.active!==false).map(s=>({item:s,service:true}))].filter(x=>saleNameNorm(x.item.name).includes(q));
+}
+function clearSaleInline(){const list=$('saleInlineMatches');list.replaceChildren();list.hidden=true;list.style.display='none';}
+function chooseSaleName(x){
+ clearTimeout(saleNameTimer);clearSaleInline();
+ if(x.service){addMixedServiceToCart(x.item);setSaleAddButtonVisible(false);return;}
+ if(!addSaleItem(x.item.id,1))return;
+ $('saleBarcode').value='';$('saleProduct').value='';$('saleProductSearch').value='';setSaleAddButtonVisible(false);
+ $('saleBarcodeFeedback').textContent='Producto agregado: '+x.item.name;$('saleBarcodeFeedback').style.color='#16804a';$('saleBarcode').focus({preventScroll:true});
+}
+function showSaleInline(matches){
+ clearSaleInline();const list=$('saleInlineMatches');if(!matches.length)return;
+ list.hidden=false;list.style.display='grid';
+ for(const x of matches.slice(0,30)){
+ const b=document.createElement('button');b.type='button';b.className='mps-inline-result';
+ const info=document.createElement('span');info.className='mps-inline-info';
+ const name=document.createElement('strong');name.textContent=x.item.name;
+ const status=document.createElement('small');const available=x.service||Number(x.item.stock)>0;
+ status.className=available?'mps-inline-available':'mps-inline-empty';status.textContent=x.service?'Servicio':available?'Disponible: '+x.item.stock:'Agotado';
+ info.append(name,status);const price=document.createElement('span');price.className='mps-inline-price';price.textContent=money(x.service?x.item.commission||0:x.item.sale_price||0);b.append(info,price);
+ b.addEventListener('click',()=>chooseSaleName(x));list.append(b);
+ }
+}
+$('saleBarcode')?.addEventListener('input',()=>{
+ clearTimeout(saleNameTimer);clearSaleInline();setSaleAddButtonVisible(false);
+ const raw=$('saleBarcode').value.trim(),q=saleNameNorm(raw);$('saleBarcodeFeedback').textContent='';if(!q)return;
+ const code=identifyCrossBarcode(raw);if(code.product||code.service)return;
+ if(q.length<2)return;
+ const matches=saleNameMatches(q);showSaleInline(matches);
+ saleNameTimer=setTimeout(()=>{
+ if($('saleBarcode').value.trim()!==raw||!$('saleModal').classList.contains('show'))return;
+ const current=saleNameMatches(q),exact=current.filter(x=>saleNameNorm(x.item.name)===q);
+ if(exact.length===1&&current.length===1)chooseSaleName(exact[0]);
+ },650);
+});
+$('saleBarcode')?.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){clearTimeout(saleNameTimer);clearSaleInline();return;}
+ if(e.key!=='Enter')return;e.preventDefault();clearTimeout(saleNameTimer);
+ const raw=$('saleBarcode').value.trim();if(!raw)return;
+ const code=identifyCrossBarcode(raw);if(code.product||code.service||code.error?.includes('duplicado')){clearSaleInline();scanSaleBarcode();return;}
+ const matches=saleNameMatches(saleNameNorm(raw)),exact=matches.filter(x=>saleNameNorm(x.item.name)===saleNameNorm(raw));
+ if(exact.length===1)chooseSaleName(exact[0]);else if(matches.length===1)chooseSaleName(matches[0]);else if(matches.length)showSaleInline(matches);else scanSaleBarcode();
+});
+
 $('saleProduct')?.addEventListener('change',updateSaleCalc);
 $('saleProductSearch')?.addEventListener('input',()=>{const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();const q=norm($('saleProductSearch').value);if(!q){clearSaleProductSelection();return}const compact=q.replace(/[\s-]/g,'');const match=products.find(p=>Number(p.stock)>0&&[p.sku,p.barcode,p.code,p.product_code,p.codigo_barras,p.name].some(v=>{const value=norm(v);return value===q||value.replace(/[\s-]/g,'')===compact}));if(match){$('saleProduct').value=match.id;updateSaleCalc()}else{if($('saleProduct'))$('saleProduct').value='';updateSaleCalc()}});
  // Búsqueda atendida por el buscador inteligente.
@@ -8604,32 +8651,18 @@ document.addEventListener('click', function(e){
     byId('miCashOpeningInfo').textContent='Base inicial: $0 · Apertura: '+dateFmt(activeCashRegister.opened_at)+' · Abierta por: '+(activeCashRegister.opened_by_name||'Usuario');
     try{await refreshCashSummary({useCache:false})}catch(summaryError){console.error('No se pudo actualizar el resumen de caja:',summaryError);toast('No se pudieron cargar los valores del día: '+(summaryError.message||summaryError),true)}
    }else{
-    status.textContent='No hay una caja abierta.';
+    status.textContent='Caja cerrada · Apertura automática';
     open.hidden=false;close.hidden=true;
     // No borrar el comprobante recién generado: el empleado también debe poder verlo
     // después de que loadMyCashRegister detecta que la caja ya quedó cerrada.
     const closeResult=byId('miCloseResult');
     if(closeResult && !closeResult.querySelector('.mi-close-receipt')){
-     closeResult.textContent='Abre la caja para comenzar a registrar ventas y servicios.';
+     closeResult.textContent='La próxima venta o servicio abrirá la caja automáticamente.';
     }
    }
   }catch(e){byId('miCashStatus').textContent='No se pudo consultar la caja: '+(e.message||e)}
   finally{loading=false}
  }
- async function openCash(){
-  if(!currentUser)return toast('Inicia sesión para abrir la caja.',true);
-  const btn=byId('miOpenCashBtn');btn.disabled=true;
-  try{
-   const shift=byId('miShiftName').value||'Diario',notes=byId('miOpeningNotes').value.trim();
-   const {error}=await sb.rpc('open_my_cash_register',{p_opening_amount:0,p_shift_name:shift,p_notes:notes||null});
-   if(error)throw error;
-   byId('miOpeningAmount').value='0';byId('miOpeningNotes').value='';
-   toast('Caja compartida abierta correctamente.');await loadMyCashRegister();
-  }catch(e){toast('No se pudo abrir la caja: '+(e.message||e),true)}
-  finally{btn.disabled=false}
- }
-
-
  function confirmCashClose(){
   return new Promise(resolve=>{
    const previous=document.getElementById('miCashConfirmOverlay');
@@ -8641,7 +8674,7 @@ document.addEventListener('click', function(e){
     <section class="mi-cash-confirm-card" role="dialog" aria-modal="true" aria-labelledby="miCashConfirmTitle">
      <div class="mi-cash-confirm-icon">?</div>
      <h3 id="miCashConfirmTitle">¿Deseas cerrar la caja?</h3>
-     <p>Vas a finalizar la caja compartida. Revisa que las ventas y los servicios del día estén registrados antes de continuar.</p>
+     <p>Vas a finalizar la caja compartida. Revisa todos los movimientos de esta caja antes de continuar.</p>
      <div class="mi-cash-confirm-actions">
       <button type="button" class="mi-cash-confirm-cancel" data-choice="no">Seguir revisando</button>
       <button type="button" class="mi-cash-confirm-accept" data-choice="yes">Sí, cerrar caja</button>
@@ -8662,11 +8695,13 @@ document.addEventListener('click', function(e){
   // Actualiza el resumen visible antes de pedir confirmación; el cierre vuelve a consultar
   // el RPC seguro calcula los importes definitivos al confirmar.
   try{await refreshCashSummary({useCache:false})}catch(e){return toast('No se pudo actualizar el resumen antes del cierre: '+(e.message||e),true)}
-  if(!(await confirmCashClose()))return;
+  const closingCashId=activeCashRegister?.id;
+  if(!closingCashId || !(await confirmCashClose()))return;
+  if(activeCashRegister?.id!==closingCashId)return toast('La caja cambió. Revisa el resumen antes de cerrar.',true);
   const btn=byId('miCloseCashBtn');btn.disabled=true;
   try{
    const {data,error}=await sb.rpc('close_cash_register_secure',{
-    p_cash_register_id:activeCashRegister.id,
+    p_cash_register_id:closingCashId,
     p_closing_notes:null
    });
    if(error)throw error;
@@ -8706,7 +8741,6 @@ document.addEventListener('click', function(e){
  byId('adminCashCloseNav')?.addEventListener('click',openModal);
  byId('userCashCloseNav')?.addEventListener('click',openModal);
  byId('miToolsClose')?.addEventListener('click',()=>{byId('miToolsModal').classList.remove('open');byId('miToolsModal').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')});
- byId('miOpenCashBtn')?.addEventListener('click',openCash);
  byId('miCloseCashBtn')?.addEventListener('click',closeCash);
  byId('miToolsModal')?.addEventListener('click',e=>{if(e.target===byId('miToolsModal')){byId('miToolsModal').classList.remove('open');byId('miToolsModal').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadMyCashRegister()});
@@ -15149,6 +15183,44 @@ html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr > td[c
 #page-cashHistory .cash-history-detail-row[hidden]{display:none!important}
 @media(max-width:700px){#page-cashHistory .cash-history-filters,#page-cashHistory .cash-history-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-cashHistory input[type=date],#page-cashHistory .btn{height:40px!important;min-height:40px!important}#page-cashHistory .cash-history-monthly-grid,#page-cashHistory .cash-history-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-cashHistory .cash-history-panel .tablewrap{overflow-x:auto!important}}
 </style>
+<style id="mps-inline-results-light">
+html body #saleModal #saleInlineMatches{gap:4px!important;padding:3px!important;max-height:220px!important;scrollbar-width:thin;scrollbar-color:#d8a3ad #fff;}
+html body #saleModal #saleInlineMatches[hidden]{display:none!important;}
+html body #saleModal #saleInlineMatches button.mps-inline-result{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-height:44px!important;padding:7px 11px!important;border:1px solid #e7e8ec!important;border-radius:9px!important;background:#fff!important;background-image:none!important;color:#252831!important;-webkit-text-fill-color:#252831!important;box-shadow:none!important;text-shadow:none!important;text-align:left!important;white-space:normal!important;transform:none!important;}
+html body #saleModal #saleInlineMatches button.mps-inline-result:hover,html body #saleModal #saleInlineMatches button.mps-inline-result:focus-visible{background:#fff3f5!important;border-color:#e6a7b2!important;}
+html body #saleModal #saleInlineMatches .mps-inline-info{display:grid!important;gap:3px!important;min-width:0!important;flex:1!important;}
+html body #saleModal #saleInlineMatches .mps-inline-info strong{font-size:12px!important;line-height:1.3!important;color:#252831!important;-webkit-text-fill-color:#252831!important;overflow-wrap:anywhere;}
+html body #saleModal #saleInlineMatches .mps-inline-info small{font-size:10px!important;font-weight:700!important;line-height:1.2!important;}
+html body #saleModal #saleInlineMatches .mps-inline-available{color:#16804a!important;-webkit-text-fill-color:#16804a!important;}
+html body #saleModal #saleInlineMatches .mps-inline-empty{color:#c52b42!important;-webkit-text-fill-color:#c52b42!important;}
+html body #saleModal #saleInlineMatches .mps-inline-price{font-size:12px!important;font-weight:800!important;color:#a92340!important;-webkit-text-fill-color:#a92340!important;white-space:nowrap!important;flex-shrink:0!important;}
+</style>
+
+<style>
+#promoBell{position:relative;flex:0 0 40px;width:40px;height:40px;border:1px solid #eadde0;border-radius:12px;background:#fff!important;color:#b92340!important;display:grid;place-items:center;box-shadow:none!important}#promoBell:hover{background:#fff1f4!important}#promoCount{position:absolute;right:-5px;top:-5px;background:#c5223b;color:white;border-radius:20px;min-width:18px;padding:2px 4px;font-size:10px;font-weight:800}#promoCount[hidden],#promoSaveConsent[hidden]{display:none!important}
+#promoConsent{padding:13px;border:1px solid #e6e8eb;border-radius:12px;background:#fff;color:#252831!important;gap:8px}#promoConsent strong{font-size:13px}#promoConsent .promoCheck{display:flex;align-items:flex-start;gap:9px;color:#343943!important;line-height:1.5;margin:0}#promoConsent input[type=checkbox]{width:18px!important;height:18px!important;min-height:0!important;flex:none;accent-color:#16834f}#promoConsentStatus{color:#596473!important;line-height:1.5}.promoButton{background:#fff!important;color:#a92340!important;border:1px solid #e6c6ce!important;border-radius:10px;padding:10px 12px;font-weight:700;font-size:12px;box-shadow:none!important}.promoButton:hover{background:#fff1f4!important}.promoButton:disabled{opacity:.55;cursor:not-allowed}
+#promoDialog{width:min(540px,calc(100vw - 24px));max-height:85dvh;overflow:auto;border:1px solid #e6e8eb;border-radius:18px;background:white;color:#252831;padding:20px;box-shadow:0 20px 70px #0004}#promoDialog::backdrop{background:#17192388}#promoDialog h3{margin:0;font-size:18px}#promoDialog .promoHead{display:flex;justify-content:space-between;align-items:center;gap:8px}#promoDialog p{color:#596473;font-size:12px;line-height:1.5}#promoList{display:grid;gap:10px}#promoList article{border:1px solid #e6e8eb;border-radius:12px;padding:13px;overflow-wrap:anywhere}#promoList article strong{font-size:14px}#promoList article p{margin:6px 0}#promoList .promoActions{display:flex;gap:8px;flex-wrap:wrap}#promoList .promoSend{background:#167a49!important;color:#fff!important;border-color:#167a49!important}#promoList .promoSend:hover{background:#11643c!important}#promoDialog a{display:inline-flex;text-decoration:none}#promoNotice{min-height:18px} @media(max-width:600px){#promoBell{width:34px;height:34px;flex-basis:34px}#promoDialog{padding:14px}}
+</style>
+<dialog id="promoDialog" aria-labelledby="promoTitle"><div class="promoHead"><h3 id="promoTitle">Promociones pendientes</h3><button type="button" class="promoButton" id="promoClose" aria-label="Cerrar">×</button></div><p>Recordatorios semestrales · Envío manual por WhatsApp</p><button type="button" class="promoButton" id="promoRefresh">Actualizar</button><p id="promoNotice" role="status"></p><div id="promoList"></div></dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), box=el('promoOptIn'), status=el('promoConsentStatus'), save=el('promoSaveConsent'), dialog=el('promoDialog'), list=el('promoList'), notice=el('promoNotice');
+ let seq=0, baseline=false, loaded=false, consentPhone='', consentId='', owner='', fetching=false, active=null;
+ const phone=v=>{let n=String(v||'').replace(/[^0-9]/g,'');if(/^3[0-9]{9}$/.test(n))n='57'+n;return /^573[0-9]{9}$/.test(n)?n:''};
+ const rpc=async(name,args)=>{const uid=currentUser?.id;if(!uid||!sb)throw Error('Inicia sesión.');const {data,error}=await sb.rpc(name,args);if(currentUser?.id!==uid)throw Error('La sesión cambió.');if(error)throw Error(error.message);return data};
+ const msg=e=>e?.message||'No se pudo completar la operación.';
+ async function loadConsent(){const n=++seq;consentId=el('repairId').value;consentPhone=phone(el('rPhone').value);loaded=false;baseline=false;box.checked=false;box.disabled=true;save.hidden=true;status.textContent='Opcional. Activar únicamente con consentimiento expreso.';if(!consentId){box.disabled=!consentPhone;return}try{const d=await rpc('consultar_autorizacion_promociones',{p_id_reparacion:consentId});if(n!==seq)return;baseline=!!d.autorizado;loaded=!!d.telefono_valido&&d.telefono===phone(el('rPhone').value);box.checked=baseline;box.disabled=!loaded;save.hidden=!loaded;status.textContent=loaded?(baseline?'Autorización registrada.':'Sin autorización registrada.'):'Guarda primero el teléfono válido del cliente.'}catch(e){if(n===seq)status.textContent=msg(e)}}
+ el('rPhone').addEventListener('input',()=>{if(!el('repairId').value){box.checked=false;box.disabled=!phone(el('rPhone').value)}else{++seq;loaded=false;box.checked=false;box.disabled=true;save.hidden=true;status.textContent='Guarda el teléfono y vuelve a abrir el servicio para gestionar la autorización.'}});
+ save.addEventListener('click',async()=>{if(!loaded||consentId!==el('repairId').value||consentPhone!==phone(el('rPhone').value)||box.checked===baseline)return;const desired=box.checked;save.disabled=true;box.disabled=true;try{await rpc('autorizar_promociones_cliente',{p_id_reparacion:consentId,p_autorizado:desired});await loadConsent();refresh()}catch(e){status.textContent=msg(e);box.checked=baseline;box.disabled=false}finally{save.disabled=false}});
+ async function saveNew(id){if(!box.checked||!phone(el('rPhone').value))return;try{await rpc('autorizar_promociones_cliente',{p_id_reparacion:id,p_autorizado:true});refresh()}catch(e){alert('El servicio fue guardado, pero no la autorización de promociones. Abre el servicio para registrarla. '+msg(e))}}
+ function button(text,fn,cls=''){const b=document.createElement('button');b.type='button';b.className='promoButton '+cls;b.textContent=text;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){notice.textContent=msg(e)}finally{b.disabled=false}};return b}
+ function render(rows){list.replaceChildren();if(active){const a=document.createElement('article');const t=document.createElement('strong');t.textContent='Mensaje preparado para '+active.nombre_cliente;a.append(t);const p=document.createElement('p');p.textContent=active.mensaje;p.style.whiteSpace='pre-wrap';a.append(p);const actions=document.createElement('div');actions.className='promoActions';const link=document.createElement('a');link.className='promoButton promoSend';link.textContent='Abrir WhatsApp';link.target='_blank';link.rel='noopener noreferrer';link.href='https://wa.me/'+active.telefono+'?text='+encodeURIComponent(active.mensaje);link.onclick=e=>{if(Date.now()>=Date.parse(active.reserva_hasta)){e.preventDefault();notice.textContent='La reserva venció. Verifica si ya enviaste el mensaje antes de volver a reservar.'}};actions.append(link,button('Confirmar envío',async()=>{if(!confirm('¿Confirmas que ya enviaste el mensaje por WhatsApp?'))return;await rpc('confirmar_envio_promocion',{p_id_promocion:active.id_promocion});active=null;await refresh();notice.textContent='Envío confirmado.'}),button('Todavía no',async()=>{await rpc('liberar_reserva_promocion',{p_id_promocion:active.id_promocion});active=null;await refresh()}),button('Volver a la lista',async()=>{active=null;await refresh()}));a.append(actions);list.append(a);return}for(const r of rows){const a=document.createElement('article'),t=document.createElement('strong'),p=document.createElement('p');t.textContent=r.nombre_cliente;p.textContent=[r.tipo_dispositivo,r.marca,r.modelo,r.telefono_cliente,'Programada: '+r.fecha_programada].filter(Boolean).join(' · ');a.append(t,p,button('Preparar WhatsApp',async()=>{active=await rpc('reservar_promocion_whatsapp',{p_id_promocion:r.id_promocion});render([]);notice.textContent='Reserva de 10 minutos. Envía el mensaje y confirma manualmente.'},'promoSend'));list.append(a)}}
+ async function refresh(){if(fetching||!currentUser||!currentProfile)return;fetching=true;try{const d=await rpc('consultar_promociones_pendientes');const rows=d.promociones||[];el('promoCount').textContent=String(d.total_pendientes||0);el('promoCount').hidden=!d.total_pendientes;if(dialog.open&&!active){render(rows);notice.textContent=rows.length?rows.length+' promociones pendientes.':'No hay promociones pendientes.'}}catch(e){el('promoCount').hidden=true;if(dialog.open)notice.textContent=msg(e)}finally{fetching=false}}
+ el('promoBell').onclick=()=>{if(!currentUser)return;dialog.showModal();notice.textContent='Consultando promociones…';if(active)render([]);refresh()};el('promoClose').onclick=()=>dialog.close();el('promoRefresh').onclick=()=>refresh();
+ setInterval(()=>{const uid=currentUser?.id||'';if(uid!==owner){owner=uid;active=null;list.replaceChildren();el('promoCount').hidden=true;if(dialog.open)dialog.close();if(uid)refresh()}},1000);setInterval(()=>{if(!document.hidden)refresh()},60000);window.mpsPromo={loadConsent,saveNew};
+})();
+</script>
+
 </body>
 </html>
 
