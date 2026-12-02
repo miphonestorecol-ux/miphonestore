@@ -5552,6 +5552,17 @@ function mpsRequestCharts(){
 #recentProductsPagination button:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){#recentProductsFooter{padding:12px;justify-content:center}#recentProductsPagination{justify-content:center}#recentProductsPagination button{min-height:40px}}
 </style>
+
+<style id="mps-quick-actions-responsive-final">
+#page-dashboard .quickgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important;grid-auto-rows:1fr;}
+#page-dashboard .quickgrid > .quick{min-width:0!important;width:100%!important;box-sizing:border-box!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:9px!important;padding:14px 8px!important;min-height:130px!important;white-space:normal!important;background:#fff!important;border:1px solid #e5e7eb!important;border-radius:16px!important;}
+#page-dashboard .quickgrid > .quick > span:not(.qicon){min-width:0!important;max-width:100%!important;width:100%;text-align:center!important;}
+#page-dashboard .quickgrid > .quick .qicon{flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important;}
+#page-dashboard .quickgrid > .quick b{font-size:13px!important;line-height:1.3!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#303847!important;}
+#page-dashboard .quickgrid > .quick small{font-size:11px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#687386!important;}
+#page-dashboard .quickgrid > .quick:hover,#page-dashboard .quickgrid > .quick:active{background:#fff4f5!important;border-color:#edb8c4!important;transform:none!important;}
+@media(max-width:340px){#page-dashboard .quickgrid{grid-template-columns:minmax(0,1fr)!important;}}
+</style>
 </head>
 <body>
 <div aria-describedby="appConfirmMessage" aria-labelledby="appConfirmTitle" aria-modal="true" class="confirm-overlay" id="appConfirm" role="dialog">
@@ -5607,7 +5618,7 @@ function mpsRequestCharts(){
 <div class="panel expense-entry"><div class="panelhead expense-entry-head"><span class="expense-entry-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M8 15h4m4-2v4m-2-2h4"/></svg></span><div><h3>Registrar salida</h3><p>Información del gasto</p></div><span class="expense-entry-tag">MOVIMIENTO DE CAJA</span></div><div class="panelbody"><form id="expenseForm"><div class="formgrid"><div class="field"><label for="expenseConcept">Concepto</label><select id="expenseConcept" required disabled><option value="">Cargando conceptos…</option></select></div><div class="field expense-value-field"><label for="expenseAmount">Valor (COP)</label><div class="expense-value-wrap"><span aria-hidden="true">$</span><input id="expenseAmount" type="number" min="1" step="1" placeholder="0" required><span class="expense-currency">COP</span></div></div><div class="field"><label for="expenseMethod">Método de pago</label><select id="expenseMethod" required disabled><option value="">Cargando métodos…</option></select></div><div class="field"><label for="expenseBeneficiary">Beneficiario</label><input id="expenseBeneficiary" maxlength="150" placeholder="Nombre del beneficiario"></div><div class="field full"><label for="expenseNote">Descripción</label><textarea id="expenseNote" maxlength="500" rows="3" placeholder="Detalle del gasto"></textarea></div></div><div class="expense-entry-footer"><button class="btn btn-primary" id="expenseSave" type="submit" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Registrar salida</button></div></form><p id="expenseMessage" role="status" aria-live="polite"></p></div></div>
 <div class="panel expense-history"><div class="panelhead"><h3>Historial de salidas</h3></div><div class="panelbody"><div class="formgrid" id="expenseDates"><div class="field"><label for="expenseFrom">Desde</label><input type="date" id="expenseFrom"></div><div class="field"><label for="expenseTo">Hasta</label><input type="date" id="expenseTo"></div></div><p id="expenseStatus" role="status"></p></div><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Beneficiario</th><th>Valor</th><th>Método</th><th>Responsable</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
 <section class="page active" id="page-dashboard">
-<div class="welcome"><div><h2>¡Hola, <span id="welcomeName">bienvenido</span>! 👋</h2><p id="welcomeMessage">Bienvenido a MYIHONESTORE. Aquí tienes el resumen de hoy.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="datechip" id="todayDate">HOY</div><button class="btn btn-primary" id="homeUnifiedSaleBtn" type="button" onclick="showSaleModal()">＋ Nueva venta</button></div></div>
+<div class="welcome"><div><h2>¡Hola, <span id="welcomeName">bienvenido</span>! 👋</h2><p id="welcomeMessage">Bienvenido a MYIHONESTORE. Aquí tienes el resumen de hoy.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="datechip" id="todayDate">HOY</div><button class="btn btn-primary" id="homeUnifiedSaleBtn" type="button" onclick="showSaleModal()">＋ Nueva venta</button><button class="btn btn-primary" id="unlistedOpen" type="button">Comisión</button></div></div>
 <div class="pos-wait-panel" id="posWaitPanel"><div class="pos-wait-head"><div><strong>🛒 Ventas en espera · POS</strong><small>Compartidas entre administrador y empleado. No descuentan inventario hasta cobrar.</small></div><button class="btn btn-light" id="posRefreshBtn" type="button">↻ Actualizar</button></div><div id="posWaitMessage" class="pos-wait-message">Cargando ventas pendientes...</div><div id="posWaitList" class="pos-wait-list"></div></div>
 <div class="stats">
 <div class="stat" style="--tint:#e4fbf2;--tone:#0b9a72"><div class="stathead">Productos registrados <span class="staticon">▣</span></div><div class="statvalue" id="statProducts">—</div><div class="statfoot">Referencias activas en catálogo</div></div>
@@ -5677,11 +5688,14 @@ function mpsRequestCharts(){
 <section class="page" id="page-sales">
 <button type="button" id="newSaleBtn" aria-hidden="true" tabindex="-1" style="display:none!important"></button>
 <div class="pagehead"><div><h2>Ventas</h2><p>Historial de ventas y transacciones registradas desde Inicio.</p></div></div>
-<div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stathead">Ventas registradas <span class="staticon">↗</span></div><div class="statvalue" id="salesTotalCount">0</div><div class="statfoot">Transacciones del historial cargado</div></div><div class="stat"><div class="stathead">Ingresos acumulados <span class="staticon">＄</span></div><div class="statvalue money" id="salesTotalValue">$0</div><div class="statfoot">Suma de ventas registradas</div></div><div class="stat"><div class="stathead">Unidades vendidas <span class="staticon">▣</span></div><div class="statvalue" id="salesUnits">0</div><div class="statfoot">Según el detalle de ventas</div></div></div>
+<div class="toolbar" role="group" aria-label="Historial de ventas"><button type="button" id="salesGeneralTab" class="btn btn-primary" aria-pressed="true">Ventas</button><button type="button" id="salesCommissionTab" class="btn btn-light" aria-pressed="false">Comisiones</button></div>
+<div id="salesGeneralPane"><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stathead">Ventas registradas <span class="staticon">↗</span></div><div class="statvalue" id="salesTotalCount">0</div><div class="statfoot">Transacciones del historial cargado</div></div><div class="stat"><div class="stathead">Ingresos acumulados <span class="staticon">＄</span></div><div class="statvalue money" id="salesTotalValue">$0</div><div class="statfoot">Suma de ventas registradas</div></div><div class="stat"><div class="stathead">Unidades vendidas <span class="staticon">▣</span></div><div class="statvalue" id="salesUnits">0</div><div class="statfoot">Según el detalle de ventas</div></div></div>
 
 <div class="toolbar"><div class="filters"><input id="salesSearch" placeholder="Buscar venta o producto..."/><input aria-label="Desde" id="salesFrom" type="date" lang="es-CO"/><input aria-label="Hasta" id="salesTo" type="date" lang="es-CO"/></div><button class="btn btn-light" id="exportSales">⇩ Exportar CSV</button></div>
 <div class="panel"><div class="tablewrap"><table><thead><tr><th>Tipo de registro</th><th>Fecha</th><th>Registrado por</th><th>Productos</th><th>Pago / Plataforma</th><th>Valor y comisión</th><th>Detalle / Observación</th></tr></thead><tbody id="salesTable"></tbody></table></div><div class="empty hidden" id="salesEmpty"><span>↗</span>Aún no hay ventas registradas.</div></div>
 <div class="panel" style="margin-top:18px"><div class="panelhead"><div><h3>Ventas previstas para mañana</h3><p>Los avisos quedan visibles para el administrador y no descuentan inventario hasta confirmar la venta real.</p></div><button class="btn btn-primary" id="newSaleReportBtn">＋ Reportar venta prevista</button></div><div class="tablewrap"><table><thead><tr><th>Fecha prevista</th><th>Producto</th><th>Cantidad</th><th>Reportado por</th><th>Observación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="saleReportsTable"></tbody></table></div><div class="empty hidden" id="saleReportsEmpty"><span>◷</span>No hay ventas previstas pendientes.</div></div>
+</div>
+<div id="salesCommissionPane" class="hidden"><div class="toolbar"><div class="filters"><input id="commissionSearch" placeholder="Buscar nombre o usuario..." aria-label="Buscar comisión"><input id="commissionFrom" type="date" aria-label="Desde"><input id="commissionTo" type="date" aria-label="Hasta"></div></div><div class="panel"><div class="panelhead"><div><h3>Historial de comisiones</h3><p id="commissionSummary"></p></div></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Cantidad</th><th>Valor</th><th>Total</th><th>Fecha</th><th>Usuario</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="commissionTable"></tbody></table></div></div></div>
 </section>
 
 <style id="mps-cashops-custom-dropdown-style">
@@ -6132,7 +6146,7 @@ function mpsRequestCharts(){
 <div class="mi-cash-base" id="miCashOpeningInfo"></div>
 <div id="miCloseSummary" class="mi-close-simple-summary" aria-live="polite">
  <div class="mi-close-simple-card"><span>Ventas</span><strong id="miCloseSalesValue">$0</strong></div>
- <div class="mi-close-simple-card"><span>Plataforma</span><strong id="miClosePlatformValue">$0</strong></div>
+ <div class="mi-close-simple-card mi-close-simple-platform"><span>Plataforma</span><strong id="miClosePlatformValue">$0</strong></div>
  <div class="mi-close-simple-card mi-close-simple-total"><span>Total</span><strong id="miCloseNetValue">$0</strong></div>
 </div>
 <button class="cash-close-calculate" id="miCloseCashBtn" type="button">Cerrar caja</button></div>
@@ -6924,7 +6938,15 @@ function populateProductSelects(){
  $('moveProduct').innerHTML=products.map(p=>`<option value="${p.id}">${esc(p.name)} · ${esc(p.sku)} · Stock: ${p.stock}</option>`).join('')||'<option value="">Registra un producto primero</option>';
  updateSaleCalc();
 }
+function renderCommissions(){
+ const q=($('commissionSearch').value||'').trim().toLowerCase(),from=$('commissionFrom').value,to=$('commissionTo').value;
+ const rows=sales.filter(s=>(isAdmin()||!isSaleCanceled(s))&&(s.sale_items||[]).some(i=>i.es_no_listado)).flatMap(s=>(s.sale_items||[]).filter(i=>i.es_no_listado).map(i=>({s,i}))).filter(({s,i})=>{const d=dateKeyBogota(s.created_at);return (!from||d>=from)&&(!to||d<=to)&&(!q||[i.product_name_snapshot,registeredName(s),s.sale_number].some(v=>String(v||'').toLowerCase().includes(q)));});
+ const active=rows.filter(({s})=>!isSaleCanceled(s));
+ $('commissionSummary').textContent=active.length+' registros activos · Total: '+money(active.reduce((n,{i})=>n+Number(i.quantity)*Number(i.unit_price),0));
+ $('commissionTable').innerHTML=rows.map(({s,i})=>{const canceled=isSaleCanceled(s);return `<tr><td><b>${esc(i.product_name_snapshot)}</b></td><td>${Number(i.quantity)}</td><td>${money(i.unit_price)}</td><td><b>${money(Number(i.quantity)*Number(i.unit_price))}</b></td><td>${dateFmt(s.created_at)}</td><td>${esc(registeredName(s)||'Usuario')}</td><td><span class="badge ${canceled?'out':'ok'}">${canceled?'ANULADA':'REGISTRADA'}</span></td><td><button class="btn btn-light btn-small" data-sale-detail="${esc(s.id)}">Ver detalle</button>${isAdmin()&&!canceled?` <button class="btn btn-danger btn-small" data-cancel-sale="${esc(s.id)}">Anular</button>`:''}</td></tr>`;}).join('')||emptyRow(8,'No hay comisiones para mostrar.');
+}
 function renderSales(){
+ renderCommissions();
  const q=($('salesSearch')?.value||'').trim().toLowerCase(),from=$('salesFrom')?.value||'',to=$('salesTo')?.value||'';
  const inDateRange=value=>{const d=dateKeyBogota(value);return (!from||d>=from)&&(!to||d<=to)};
  // El historial de Ventas muestra exclusivamente ventas de productos.
@@ -6932,7 +6954,7 @@ function renderSales(){
  const productSales=sales.filter(s=>(isAdmin()||!isSaleCanceled(s))&&(!q||[s.sale_number,s.note,s.notes,s.payment_method,registeredName(s),...(s.sale_items||[]).map(i=>i.product_name_snapshot)].some(v=>String(v||'').toLowerCase().includes(q)))&&inDateRange(s.created_at));
  $('salesTable').innerHTML=productSales.map(s=>{
   const canceled=isSaleCanceled(s);
-  return `<tr><td><b>${esc(s.sale_number||'Venta')}</b><small style="display:block;margin-top:4px"><span class="badge ${canceled?'out':'ok'}">${canceled?'ANULADA':'VENTA'}</span></small></td><td>${dateFmt(s.created_at)}</td><td>${esc(registeredName(s)||'Usuario')}</td><td>${(s.sale_items||[]).reduce((a,i)=>a+Number(i.quantity),0)} uds.</td><td><span class="badge info">${esc(s.payment_method||'—')}</span></td><td><b>${money(s.total)}</b></td><td><button class="btn btn-light btn-small" data-sale-detail="${s.id}">Ver detalle</button>${isAdmin()&&!canceled?` <button class="btn btn-danger btn-small" data-cancel-sale="${s.id}">Anular</button>`:''}</td></tr>`;
+  return `<tr><td><b>${esc(s.sale_number||'Venta')}</b><small style="display:block;margin-top:4px"><span class="badge ${canceled?'out':'ok'}">${canceled?'ANULADA':s.sale_items?.some(i=>i.es_no_listado)?(s.sale_items[0].tipo_no_listado==='servicio'?'SERVICIO NO LISTADO':'PRODUCTO NO LISTADO'):'VENTA'}</span></small></td><td>${dateFmt(s.created_at)}</td><td>${esc(registeredName(s)||'Usuario')}</td><td>${(s.sale_items||[]).reduce((a,i)=>a+Number(i.quantity),0)} uds.</td><td><span class="badge info">${esc(s.payment_method||'—')}</span></td><td><b>${money(s.total)}</b></td><td><button class="btn btn-light btn-small" data-sale-detail="${s.id}">Ver detalle</button>${isAdmin()&&!canceled?` <button class="btn btn-danger btn-small" data-cancel-sale="${s.id}">Anular</button>`:''}</td></tr>`;
  }).join('')||emptyRow(7,'No hay ventas de productos para mostrar.');
  const validSales=sales.filter(s=>!isSaleCanceled(s));
  $('salesTotalCount').textContent=validSales.length;
@@ -7346,7 +7368,8 @@ function renderProductRanking(filteredSales){
  const totals=new Map();
  (filteredSales||[]).forEach(sale=>{
    (Array.isArray(sale.sale_items)?sale.sale_items:[]).forEach(item=>{
-     const key=item.product_id||item.sku_snapshot||item.product_name_snapshot||'producto';
+     if(item.es_no_listado && item.tipo_no_listado==='servicio')return;
+     const key=item.es_no_listado?'no-listado:'+String(item.product_name_snapshot).toLowerCase():item.product_id||item.sku_snapshot||item.product_name_snapshot||'producto';
      const current=totals.get(key)||{name:item.product_name_snapshot||'Producto sin nombre',sku:item.sku_snapshot||'—',quantity:0,revenue:0};
      const quantity=Number(item.quantity||0);
      current.quantity+=Number.isFinite(quantity)?quantity:0;
@@ -8152,8 +8175,8 @@ function exportProducts(){if(!isAdmin()){toast('Solo el administrador puede expo
 function exportSales(){const visibleSales=sales.filter(s=>isAdmin()||!isSaleCanceled(s));exportStyledExcel('Ventas','REPORTE DE VENTAS','Resumen de ventas registradas',['Venta','Estado','Fecha','Usuario','Método de pago','Total COP','Referencia','Nota'],visibleSales.map(s=>[s.sale_number,isSaleCanceled(s)?'ANULADA':'VIGENTE',s.created_at,registeredName(s),s.payment_method,Number(s.total)||0,s.note,s.notes]),'ventas_myihonestore.xlsx')}
 function exportMovements(){exportStyledExcel('Movimientos','MOVIMIENTOS DE INVENTARIO','Historial de entradas, salidas y ajustes',['Fecha','SKU','Producto','Tipo','Cantidad','Stock resultante','Referencia','Usuario'],movements.map(m=>[m.created_at,m.products?.sku,m.products?.name,m.movement_type,m.quantity,m.stock_after,m.reference,registeredName(m)]),'movimientos_myihonestore.xlsx')}
 function exportSuppliers(){exportStyledExcel('Proveedores','DIRECTORIO DE PROVEEDORES','Contactos y datos de proveedores registrados',['Nombre','Contacto','Teléfono','Correo','Notas'],suppliers.map(s=>[s.name,s.contact_name,s.phone,s.email,s.notes]),'proveedores_myihonestore.xlsx')}
-function saleDetail(id){const s=sales.find(x=>x.id===id);if(!s)return;const canceled=cancellations.find(c=>String(c.sale_id)===String(s.id));$('saleDetailBody').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:18px"><div><div class="eyebrow">NÚMERO DE VENTA</div><h2 style="font:800 22px Manrope;margin:5px 0">${esc(s.sale_number)}</h2><div class="muted" style="font-size:12px">${dateFmt(s.created_at)}</div></div><span class="badge ${canceled?'out':'info'}">${canceled?'ANULADA':esc(s.payment_method)}</span></div>${canceled?`<div class="alert" style="margin-bottom:14px"><b>Venta anulada</b><br>Por: ${esc(canceled.canceled_by_name||'Administrador')} · ${dateFmt(canceled.created_at)}<br>Motivo: ${esc(canceled.reason||'—')}</div>`:''}<div class="tablewrap"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>${(s.sale_items||[]).map(i=>`<tr><td>${esc(i.product_name_snapshot)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.line_total)}</td></tr>`).join('')}</tbody></table></div><div style="text-align:right;padding-top:18px;font:800 23px Manrope">Total: ${money(s.total)}</div><p class="muted" style="font-size:12px">Registrada por: ${esc(registeredName(s)||'Usuario')}<br>Referencia: ${esc(s.note||'—')}<br>${esc(s.notes||'')}</p>${isAdmin()&&!canceled?`<button class="btn btn-danger" style="margin-top:14px" data-cancel-sale="${s.id}">Anular venta y devolver productos al inventario</button>`:''}`;openModal('saleDetailModal')}
-async function cancelSale(id){if(!isAdmin())return toast('Solo el administrador puede anular ventas.',true);const s=sales.find(x=>String(x.id)===String(id));if(!s)return toast('No se encontró la venta.',true);if(isSaleCanceled(s))return toast('Esta venta ya está anulada.',true);const ok=await styledConfirm(`Se anulará la venta ${s.sale_number} y se devolverán ${((s.sale_items||[]).reduce((n,i)=>n+Number(i.quantity||0),0))} unidades al inventario. Esta acción quedará registrada y no se podrá repetir.`,{title:'Confirmar anulación de venta',icon:'↶',acceptText:'Sí, anular venta'});if(!ok)return;try{const {data,error}=await sb.rpc('cancel_sale_multi',{p_sale_id:id,p_reason:'Anulación realizada desde MIPHONE STORE'});if(error)throw error;closeModal('saleDetailModal');await refreshAll();toast(`Venta anulada. ${data?.restored_units||0} unidades devueltas al inventario.`)}catch(err){toast(err.message||'No se pudo anular la venta.',true)}}
+function saleDetail(id){const s=sales.find(x=>x.id===id);if(!s)return;const canceled=cancellations.find(c=>String(c.sale_id)===String(s.id));$('saleDetailBody').innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px;margin-bottom:18px"><div><div class="eyebrow">NÚMERO DE VENTA</div><h2 style="font:800 22px Manrope;margin:5px 0">${esc(s.sale_number)}</h2><div class="muted" style="font-size:12px">${dateFmt(s.created_at)}</div></div><span class="badge ${canceled?'out':'info'}">${canceled?'ANULADA':esc(s.payment_method)}</span></div>${canceled?`<div class="alert" style="margin-bottom:14px"><b>Venta anulada</b><br>Por: ${esc(canceled.canceled_by_name||'Administrador')} · ${dateFmt(canceled.created_at)}<br>Motivo: ${esc(canceled.reason||'—')}</div>`:''}<div class="tablewrap"><table><thead><tr><th>Producto</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr></thead><tbody>${(s.sale_items||[]).map(i=>`<tr><td>${esc(i.product_name_snapshot)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.line_total)}</td></tr>`).join('')}</tbody></table></div><div style="text-align:right;padding-top:18px;font:800 23px Manrope">Total: ${money(s.total)}</div><p class="muted" style="font-size:12px">Registrada por: ${esc(registeredName(s)||'Usuario')}<br>Referencia: ${esc(s.note||'—')}<br>${esc(s.notes||'')}</p>${isAdmin()&&!canceled?`<button class="btn btn-danger" style="margin-top:14px" data-cancel-sale="${s.id}">${s.sale_items?.some(i=>i.es_no_listado)?'Anular venta no listada':'Anular venta y devolver productos al inventario'}</button>`:''}`;openModal('saleDetailModal')}
+async function cancelSale(id){if(!isAdmin())return toast('Solo el administrador puede anular ventas.',true);const s=sales.find(x=>String(x.id)===String(id));if(!s)return toast('No se encontró la venta.',true);if(isSaleCanceled(s))return toast('Esta venta ya está anulada.',true);const ok=await styledConfirm(`Se anulará la venta ${s.sale_number}. ${s.sale_items?.some(i=>i.es_no_listado)?'No se modificará el inventario.':'Se devolverán '+(s.sale_items||[]).reduce((n,i)=>n+Number(i.quantity||0),0)+' unidades al inventario.'} Esta acción quedará registrada y no se podrá repetir.`,{title:'Confirmar anulación de venta',icon:'↶',acceptText:'Sí, anular venta'});if(!ok)return;try{const {data,error}=await sb.rpc('cancel_sale_multi',{p_sale_id:id,p_reason:'Anulación realizada desde MIPHONE STORE'});if(error)throw error;closeModal('saleDetailModal');await refreshAll();toast(`Venta anulada. ${data?.restored_units||0} unidades devueltas al inventario.`)}catch(err){toast(err.message||'No se pudo anular la venta.',true)}}
 
 function styledConfirm(message, opts={}){
  const overlay=document.getElementById('appConfirm');
@@ -8498,6 +8521,13 @@ $('addSupplierBtn')?.addEventListener('click',()=>fillSupplier());$('supplierFor
 $('addRepairBtn')?.addEventListener('click',()=>fillRepair());$('repairForm')?.addEventListener('submit',saveRepair);$('rPrice')?.addEventListener('focus',()=>{if($('rPrice').readOnly)return;$('rPrice').value=String(parseCOP($('rPrice').value)||'')});$('rPrice')?.addEventListener('blur',()=>{if($('rPrice').readOnly)return;$('rPrice').value=money(parseCOP($('rPrice').value));updateRepairProfitPreview()});$('rPrice')?.addEventListener('input',()=>{$('rPrice').value=$('rPrice').value.replace(/[^0-9]/g,'');updateRepairProfitPreview()});$('rPartsCost')?.addEventListener('focus',()=>{if($('rPartsCost').readOnly)return;$('rPartsCost').value=String(parseCOP($('rPartsCost').value)||'')});$('rPartsCost')?.addEventListener('blur',()=>{if($('rPartsCost').readOnly)return;$('rPartsCost').value=money(parseCOP($('rPartsCost').value));updateRepairProfitPreview()});$('rPartsCost')?.addEventListener('input',()=>{$('rPartsCost').value=$('rPartsCost').value.replace(/[^0-9]/g,'');updateRepairProfitPreview()});$('repairSearch')?.addEventListener('input',()=>{repairCurrentPage=1;renderRepairs()});$('repairStatusFilter')?.addEventListener('change',()=>{repairCurrentPage=1;renderRepairs()});$('repairsPagination')?.addEventListener('click',e=>{const b=e.target.closest('[data-repair-page]');if(!b)return;repairCurrentPage=Number(b.dataset.repairPage)||1;renderRepairs();$('repairsTable').closest('.tablewrap')?.scrollIntoView({behavior:'smooth',block:'start'})});$('repairProfitMonth')?.addEventListener('change',renderRepairs);$('exportRepairs')?.addEventListener('click',exportRepairs);
 function debounceTextFilter(fn,delay=120){let timer;return (...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
 $('productSearch')?.addEventListener('input',debounceTextFilter(()=>{inventoryCurrentPage=1;renderProducts()}));$('categoryFilter')?.addEventListener('change',()=>{inventoryCurrentPage=1;renderProducts()});$('stockFilter')?.addEventListener('change',()=>{inventoryCurrentPage=1;renderProducts()});$('inventoryPagination')?.addEventListener('click',e=>{const b=e.target.closest('[data-inventory-page]');if(!b)return;inventoryCurrentPage=Number(b.dataset.inventoryPage)||1;renderProducts();$('productsTable').closest('.tablewrap')?.scrollIntoView({behavior:'smooth',block:'start'})});$('globalSearch')?.addEventListener('input',()=>{setPage('products');$('productSearch').value=$('globalSearch').value;inventoryCurrentPage=1;renderProducts()});
+function selectCommissionTab(active){
+ $('salesGeneralPane').classList.toggle('hidden',active);$('salesCommissionPane').classList.toggle('hidden',!active);
+ for(const [id,on] of [['salesGeneralTab',!active],['salesCommissionTab',active]]){const b=$(id);b.classList.toggle('btn-primary',on);b.classList.toggle('btn-light',!on);b.setAttribute('aria-pressed',String(on));}
+ if(active)renderCommissions();
+}
+$('salesGeneralTab').addEventListener('click',()=>selectCommissionTab(false));$('salesCommissionTab').addEventListener('click',()=>selectCommissionTab(true));
+$('commissionSearch').addEventListener('input',debounceTextFilter(renderCommissions));$('commissionFrom').addEventListener('change',renderCommissions);$('commissionTo').addEventListener('change',renderCommissions);
 $('salesSearch')?.addEventListener('input',debounceTextFilter(renderSales));$('salesFrom')?.addEventListener('change',renderSales);$('salesTo')?.addEventListener('change',renderSales);$('movementSearch')?.addEventListener('input',debounceTextFilter(renderMovements));$('movementType')?.addEventListener('change',renderMovements);$('supplierSearch')?.addEventListener('input',debounceTextFilter(renderSuppliers));
 $('exportProducts')?.addEventListener('click',exportProducts);$('reportExport')?.addEventListener('click',exportProducts);$('reportPeriod')?.addEventListener('change',()=>{const custom=$('reportPeriod').value==='custom';$('reportFromWrap').style.display=custom?'block':'none';$('reportToWrap').style.display=custom?'block':'none'});$('reportApply')?.addEventListener('click',renderReports);
 document.getElementById('productRankingOrder')?.addEventListener('change',renderReports);$('exportSales')?.addEventListener('click',exportSales);$('exportMovements')?.addEventListener('click',exportMovements);$('exportSuppliers')?.addEventListener('click',exportSuppliers);
@@ -8641,6 +8671,20 @@ document.addEventListener('click', function(e){
  }
  window.miDailyCashStart=startDailyCash;
 
+ async function cashCommissionTotal(cashId){
+  const canceledResult=await sb.rpc('get_canceled_sale_ids');
+  if(canceledResult.error)throw canceledResult.error;
+  const canceled=new Set((canceledResult.data||[]).map(r=>String(r.sale_id||r.id_venta)));
+  let total=0;
+  for(let offset=0;;offset+=200){
+   const {data,error}=await sb.from('sales').select('id, sale_items(es_no_listado,quantity,unit_price)').eq('cash_register_id',cashId).eq('payment_method','Efectivo').order('id',{ascending:true}).range(offset,offset+199);
+   if(error)throw error;
+   for(const sale of data||[])if(!canceled.has(String(sale.id)))for(const item of sale.sale_items||[])if(item.es_no_listado)total+=Number(item.quantity)*Number(item.unit_price);
+   if((data||[]).length<200)break;
+  }
+  return total;
+ }
+ function commissionCard(data){return '<div class="mi-close-simple-card"><span>Comisiones (incluidas en ventas)</span><strong>'+(data.mi_commission_total==null?'No disponible':fmt(data.mi_commission_total))+'</strong></div>';}
  function renderCashSummary(data){
   // El renglón principal representa únicamente efectivo:
   // productos en efectivo + servicios en efectivo.
@@ -8652,10 +8696,11 @@ document.addEventListener('click', function(e){
   const cardTotal=Number(data.card_sales||0)+Number(data.card_services||0);
   const summary=byId('miCloseSummary');
   if(summary)summary.innerHTML=
-   '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
-   '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
    '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+   '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
+   '<div class="mi-close-simple-card mi-close-simple-platform"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
      '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     commissionCard(data)+
      '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
    '<div class="mi-close-card-separated"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Se muestra aparte; no se suma al efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>';
  }
@@ -8673,8 +8718,11 @@ document.addEventListener('click', function(e){
     if(cached && cached.cashRegisterId===activeCashRegister.id && cached.data)renderCashSummary(cached.data);
    }catch(_){}
   }
-  const {data,error}=await sb.rpc('preview_cash_register_summary',{p_cash_register_id:activeCashRegister.id});
+  const cashId=activeCashRegister.id;
+  const {data,error}=await sb.rpc('preview_cash_register_summary',{p_cash_register_id:cashId});
   if(error)throw error;
+  try{data.mi_commission_total=await cashCommissionTotal(cashId)}catch(e){data.mi_commission_total=null;console.warn('Comisiones de caja:',e.message||e)}
+  if(activeCashRegister?.id!==cashId)return;
   renderCashSummary(data);
   try{
    localStorage.setItem(cacheKey,JSON.stringify({
@@ -8766,6 +8814,7 @@ document.addEventListener('click', function(e){
     p_closing_notes:null
    });
    if(error)throw error;
+   try{data.mi_commission_total=await cashCommissionTotal(closingCashId)}catch(e){data.mi_commission_total=null;console.warn('Comisiones de caja:',e.message||e)}
    // El renglón principal del cierre es solo efectivo, sin tarjeta ni transferencias.
    const grossSales=Number(data.cash_sales||0)+Number(data.cash_services||0);
    const platform=Number(data.platform_total||0);
@@ -8777,19 +8826,21 @@ document.addEventListener('click', function(e){
     '<div class="mi-close-receipt mi-close-simple-receipt">'+
      '<div class="mi-close-receipt-head"><div><span class="mi-close-receipt-kicker">MI PHONE STORE · CIERRE DIARIO</span><h3>Cierre realizado</h3><small>Resumen de ventas y plataforma.</small></div><span class="mi-close-receipt-check">✓ Cerrada</span></div>'+
      '<div class="mi-close-simple-summary">'+
-      '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
-      '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
       '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+      '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
+      '<div class="mi-close-simple-card mi-close-simple-platform"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
      '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     commissionCard(data)+
      '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
      '</div>'+
      '<div class="mi-close-card-separated mi-close-card-separated-receipt"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Valor informativo separado del efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>'+
     '</div>';
    byId('miCloseSummary').innerHTML=
-    '<div class="mi-close-simple-card"><span>Ventas</span><strong>'+fmt(grossSales)+'</strong></div>'+
-    '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
     '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+    '<div class="mi-close-simple-card"><span>Ventas</span><strong>'+fmt(grossSales)+'</strong></div>'+
+    '<div class="mi-close-simple-card mi-close-simple-platform"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
      '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     commissionCard(data)+
      '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
     '<div class="mi-close-card-separated"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Se muestra aparte; no se suma al efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>';
    toast('Caja cerrada correctamente.');
@@ -15316,6 +15367,84 @@ html body #saleModal #saleInlineMatches .mps-inline-price{font-size:12px!importa
 #page-repairs .rc-card .rc-device,#page-repairs .rc-card .rc-status{background:color-mix(in srgb,var(--rc-tone) 12%,var(--rc-soft))!important;color:var(--rc-tone)!important}
 #page-repairs .rc-card .rc-info,#page-repairs .rc-card .rc-actions{border-color:color-mix(in srgb,var(--rc-tone) 19%,var(--rc-soft))!important}
 #page-repairs .rc-card .rc-action:hover{background:color-mix(in srgb,var(--rc-tone) 12%,var(--rc-soft))!important}
+</style>
+<style>
+#unlistedOpen{white-space:normal;max-width:310px;position:relative;z-index:2;text-align:center}
+#unlistedModal{z-index:90;align-items:center;padding:12px}#unlistedModal .modal{width:min(600px,100%);max-height:94dvh;display:flex;flex-direction:column;background:white!important;color:#20242c!important}#unlistedModal form{display:flex;flex-direction:column;min-height:0}#unlistedModal .modalbody{overflow:auto;background:white!important}#unlistedModal .modalhead{background:#fff!important;color:#20242c!important}#unlistedModal label,#unlistedModal h3{color:#20242c!important}#unlistedModal input,#unlistedModal select{background:#fff!important;color:#20242c!important;border:1px solid #d7dce3!important}#unlistedModal .modalfoot{background:#fff!important;flex-wrap:wrap}#unlistedTotals{background:#f5f7fa;color:#20242c;border-radius:12px;padding:14px;display:grid;gap:8px}#unlistedTotals div{display:flex;justify-content:space-between;gap:10px}#unlistedMessage{color:#a51c30;white-space:normal;font-size:12px} @media(max-width:760px){#unlistedOpen{max-width:100%;width:100%}#unlistedModal .modalbody{padding:15px}#unlistedModal .formgrid{grid-template-columns:1fr 1fr;gap:12px}#unlistedModal .full{grid-column:1/-1}#unlistedModal .modalfoot .btn{flex:1}}
+</style>
+<div class="modalback" id="unlistedModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="unlistedTitle"><div class="modalhead"><h3 id="unlistedTitle">Registrar venta no listada</h3><button type="button" class="xbtn" id="unlistedClose" aria-label="Cerrar">×</button></div><form id="unlistedForm"><div class="modalbody"><div class="formgrid"><input type="hidden" id="unlistedType" value="servicio"><div class="field full"><label for="unlistedName">Nombre</label><input id="unlistedName" required maxlength="200" autocomplete="off"></div><div class="field"><label for="unlistedQty">Cantidad</label><input id="unlistedQty" type="number" min="1" max="10000" step="1" value="1" required></div><input type="hidden" id="unlistedPay" value="Efectivo"><input type="hidden" id="unlistedCost" value="0"><div class="field"><label for="unlistedPrice">Valor</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="unlistedPrice" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0" required><span class="mps-money-currency" aria-hidden="true">COP</span></div></div><div class="full" id="unlistedTotals"><div>Total a cobrar <strong id="unlistedTotal"></strong></div></div><div class="full" id="unlistedMessage" role="status"></div></div></div><div class="modalfoot"><button type="button" class="btn btn-light" id="unlistedCancel">Cancelar</button><button class="btn btn-primary" id="unlistedSave" type="submit">Registrar venta</button></div></form></div></div>
+<script>
+(()=>{const el=id=>document.getElementById(id),form=el('unlistedForm');let busy=false,pending=null;const ids=['unlistedType','unlistedName','unlistedQty','unlistedCost','unlistedPrice','unlistedPay'];const key=()=> 'mps_unlisted_pending_'+currentUser.id;const msg=t=>el('unlistedMessage').textContent=t;const lock=b=>ids.forEach(id=>el(id).disabled=b);function calc(){const q=Number(el('unlistedQty').value),c=q*Number(el('unlistedCost').value),t=q*Number(el('unlistedPrice').value);el('unlistedTotal').textContent=money(t)}function fill(p){[p.p_tipo,p.p_nombre,p.p_cantidad,p.p_costo_unitario,p.p_precio_unitario,p.p_metodo_pago].forEach((v,i)=>el(ids[i]).value=v);calc()}
+el('unlistedOpen').onclick=()=>{if(!currentUser||!canAddInventory())return toast('Usuario no autorizado.',true);if(busy)return;form.reset();el('unlistedType').value='servicio';el('unlistedPay').value='Efectivo';el('unlistedCost').value='0';pending=null;lock(false);msg('');try{pending=JSON.parse(localStorage.getItem(key())||'null')}catch(e){return toast('No se pudo recuperar la operación pendiente.',true)}if(pending){fill(pending);lock(true);msg('Operación pendiente. Reintenta sin duplicar la venta. Tipo: '+pending.p_tipo+'; pago: '+pending.p_metodo_pago+'; costo unitario: '+money(pending.p_costo_unitario))}calc();openModal('unlistedModal')};function close(){if(!busy)closeModal('unlistedModal')}el('unlistedClose').onclick=close;el('unlistedCancel').onclick=close;form.addEventListener('input',calc);
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy||!currentUser||!canAddInventory())return;const uid=currentUser.id;const storageKey=key();if(!pending){if(!form.reportValidity())return;const name=el('unlistedName').value.trim();if(!name)return msg('Ingresa el nombre.');pending={p_tipo:el('unlistedType').value,p_nombre:name,p_cantidad:Number(el('unlistedQty').value),p_costo_unitario:Number(el('unlistedCost').value),p_precio_unitario:Number(el('unlistedPrice').value),p_metodo_pago:el('unlistedPay').value,p_id_operacion:crypto.randomUUID()};try{localStorage.setItem(storageKey,JSON.stringify(pending))}catch(e){pending=null;return msg('No se pudo guardar el identificador seguro.')}}busy=true;lock(true);el('unlistedSave').disabled=true;msg('Registrando venta…');try{const {data,error}=await sb.rpc('crear_venta_no_listada',pending);if(error){if(/^(P0001|22003|23514)$/.test(error.code||'')){localStorage.removeItem(storageKey);pending=null;lock(false)}throw error}if(!data?.success)throw Error('No se recibió confirmación de la venta.');localStorage.removeItem(storageKey);pending=null;lock(false);closeModal('unlistedModal');toast(data.anulada?'La operación ya estaba registrada y anulada.':'Venta registrada correctamente.');if(currentUser?.id===uid){try{await refreshAll()}catch(e){toast('Venta registrada. Actualiza la página para consultar los valores.',true)}}}catch(e){msg((e.message||'No se pudo confirmar la venta.')+(pending?' Reintenta la misma operación.':''))}finally{busy=false;el('unlistedSave').disabled=false}});
+})();
+</script>
+
+<style>
+#unlistedModal .modal{width:min(650px,100%)!important;max-height:94dvh!important;border-radius:20px!important;overflow:hidden!important;border:1px solid #e5e7eb!important;border-top:4px solid #d51e2b!important}
+#unlistedModal #unlistedForm,#unlistedModal .formgrid,#unlistedModal .field{background:#fff!important;color:#20242c!important;box-shadow:none!important}
+#unlistedModal .modalhead{padding:16px 22px!important;flex-shrink:0!important;border-bottom:1px solid #eceef2!important}
+#unlistedModal .modalhead h3{font-size:19px!important;line-height:1.3!important;margin:0!important}
+#unlistedModal .modalbody{padding:18px 22px!important;min-height:0!important;overflow:auto!important}
+#unlistedModal .formgrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px 16px!important;padding:0!important;margin:0!important}
+#unlistedModal .full{grid-column:1/-1!important}
+#unlistedModal .field{display:grid!important;gap:5px!important;padding:0!important;margin:0!important;min-width:0!important;border:0!important}
+#unlistedModal .field label{color:#344054!important;font-size:12px!important;font-weight:700!important;margin:0!important;line-height:1.4!important;background:transparent!important}
+#unlistedModal .field input,#unlistedModal .field select{height:42px!important;min-height:42px!important;padding:9px 12px!important;border-radius:10px!important;font-size:14px!important;box-shadow:none!important;width:100%!important}
+#unlistedModal .field input:focus,#unlistedModal .field select:focus{border-color:#e52532!important;box-shadow:0 0 0 3px #e5253214!important}
+#unlistedModal #unlistedTotals{background:#f7f8fa!important;border:1px solid #e5e7eb!important;color:#344054!important;padding:13px 15px!important;gap:8px!important;font-size:13px!important}
+#unlistedModal #unlistedTotals div{background:transparent!important;color:#344054!important}
+#unlistedModal #unlistedTotals strong{color:#20242c!important;font-variant-numeric:tabular-nums}
+#unlistedModal #unlistedTotals div:last-child{border-top:1px solid #dce1e7;padding-top:10px;font-weight:800}
+#unlistedModal #unlistedTotal{color:#c91f32!important;font-size:19px!important}
+#unlistedModal #unlistedMessage:empty{display:none!important}
+#unlistedModal .modalfoot{padding:13px 22px!important;flex-shrink:0!important;border-top:1px solid #eceef2!important;gap:10px!important}
+#unlistedModal #unlistedCancel,#unlistedModal #unlistedClose{background:#f3f4f6!important;color:#344054!important;border:1px solid #e0e3e8!important;box-shadow:none!important}
+#unlistedModal #unlistedSave{background:linear-gradient(135deg,#f13a46,#d51e2b)!important;color:#fff!important}
+#unlistedModal .modalfoot .btn{min-height:42px!important;padding:10px 17px!important;font-size:13px!important}
+@media(max-width:480px){#unlistedModal{padding:8px!important}#unlistedModal .modalhead,#unlistedModal .modalbody,#unlistedModal .modalfoot{padding:12px 14px!important}#unlistedModal .formgrid{gap:10px!important}#unlistedModal .field label{font-size:11px!important}#unlistedModal .field input,#unlistedModal .field select{font-size:16px!important}#unlistedModal .modalfoot .btn{flex:1!important}}
+</style>
+
+<style id="unlisted-sale-palette">
+#unlistedModal .modal{border:1px solid #ffffffa8!important;box-shadow:0 34px 110px #090f1f70!important}
+#unlistedModal .modalhead{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,#151923 0%,#252b38 62%,#b51e2c 100%)!important;color:#fff!important;border:0!important}
+#unlistedModal .modalhead:before{content:"🛒";display:grid;place-items:center;width:42px;height:42px;flex-shrink:0;border-radius:13px;background:#ffffff16;border:1px solid #ffffff40;font-size:20px}
+#unlistedModal .modalhead h3{color:#fff!important;text-shadow:none!important;flex:1;min-width:0}
+#unlistedModal #unlistedClose{background:#ffffff1b!important;border:1px solid #ffffff55!important;color:#fff!important;flex-shrink:0}
+#unlistedModal .modalbody{background:linear-gradient(180deg,#fff,#fbfcff)!important}
+#unlistedModal .formgrid,#unlistedModal .field{background:transparent!important}
+#unlistedModal .field input,#unlistedModal .field select{background:#fff!important;color:#252b38!important;border:1px solid #dce1e9!important;color-scheme:light}
+#unlistedModal #unlistedTotals{background:linear-gradient(135deg,#191a20,#29191e)!important;border:1px solid #3b3035!important;color:#fff!important}
+#unlistedModal #unlistedTotals div{color:#e4e5eb!important}
+#unlistedModal #unlistedTotals strong{color:#fff!important}
+#unlistedModal #unlistedTotals div:last-child{border-color:#ffffff26!important}
+#unlistedModal #unlistedTotal{color:#ff626f!important}
+#unlistedModal #unlistedCancel{background:#24242a!important;color:#fff!important;border:1px solid #42424b!important}
+#unlistedModal #unlistedSave{background:linear-gradient(135deg,#f13a46,#d51e2b)!important;color:#fff!important}
+#unlistedModal .modalbody{scrollbar-color:#c51f30 #171717;scrollbar-width:thin}
+#unlistedModal .modalbody::-webkit-scrollbar-track{background:#171717!important}
+#unlistedModal .modalbody::-webkit-scrollbar-thumb{background:#c51f30!important}
+</style>
+<style>#unlistedModal #unlistedTotals div:last-child{border-top:0!important;padding-top:0!important}#unlistedModal #unlistedCancel{color:#fff!important;-webkit-text-fill-color:#fff!important}</style>
+<style id="unlisted-money-style">
+html body #unlistedModal .mps-money-field{min-height:42px!important;background:#fff8fa!important;border:1px solid #e9c4cf!important;border-radius:11px!important}
+html body #unlistedModal .mps-money-field > #unlistedPrice{flex:1 1 0!important;min-width:0!important;width:100%!important;height:40px!important;min-height:36px!important;padding:4px 0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;color:#9f1239!important;font-size:16px!important;font-weight:750!important;appearance:textfield;text-align:left}
+html body #unlistedModal #unlistedPrice::placeholder{color:#9297a3!important;opacity:1}
+</style>
+
+
+<style id="mps-commission-history-light">
+#salesCommissionPane .tablewrap,#salesCommissionPane table,#salesCommissionPane #commissionTable{background:#fff!important;color:#263142!important;}
+#salesCommissionPane #commissionTable tr,#salesCommissionPane #commissionTable td{background:#fff!important;color:#263142!important;border-color:#f0e7ea!important;}
+#salesCommissionPane #commissionTable tr:hover,#salesCommissionPane #commissionTable tr:hover td{background:#fff4f6!important;}
+#salesCommissionPane #commissionTable td b,#salesCommissionPane #commissionTable td strong{color:#263142!important;}
+#salesCommissionPane #commissionTable td:nth-child(4),#salesCommissionPane #commissionTable td:nth-child(4) b{color:#a51938!important;font-weight:800;}
+</style>
+
+<style id="mps-cash-card-colors">
+html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform,html body #miCloseResult .mi-close-simple-card.mi-close-simple-platform{background:linear-gradient(135deg,#ef334d,#bd1230)!important;border-color:#bd1230!important;}
+html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-total,html body #miCloseResult .mi-close-simple-card.mi-close-simple-total{background:linear-gradient(135deg,#16965c,#087344)!important;border-color:#087344!important;}
+html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform :is(span,strong),html body #miCloseResult .mi-close-simple-card.mi-close-simple-platform :is(span,strong),html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-total :is(span,strong),html body #miCloseResult .mi-close-simple-card.mi-close-simple-total :is(span,strong){color:#fff!important;}
 </style>
 </body>
 </html>
