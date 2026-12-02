@@ -15451,6 +15451,50 @@ html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform,html b
 html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-total,html body #miCloseResult .mi-close-simple-card.mi-close-simple-total{background:linear-gradient(135deg,#16965c,#087344)!important;border-color:#087344!important;}
 html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform :is(span,strong),html body #miCloseResult .mi-close-simple-card.mi-close-simple-platform :is(span,strong),html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-total :is(span,strong),html body #miCloseResult .mi-close-simple-card.mi-close-simple-total :is(span,strong){color:#fff!important;}
 </style>
+<script id="mps-realtime-sync">
+(()=>{
+ const groups={ventas:'sales',detalle_ventas:'sales',anulaciones_ventas:'sales',ventas_servicios:'services',productos:'products',catalogo_servicios:'catalog',categorias_inventario:'categories',proveedores:'suppliers',movimientos_inventario:'movements',operaciones_caja:'operations',reparaciones:'repairs',cajas:'cash',cierres_caja:'cash'};
+ let owner=null,channel=null,dirty=new Set(),timer=null,busy=false,connected=false,lastPoll=0;
+ const all=()=>Object.values(groups).forEach(g=>dirty.add(g));
+ function schedule(){if(timer)return;timer=setTimeout(()=>{timer=null;void flush()},900)}
+ function mark(g){dirty.add(g);schedule()}
+ function editing(){return !!document.querySelector('.modalback.show,dialog[open],body.modal-open,.modal.open')||!!document.activeElement?.closest('input,select,textarea,[contenteditable=true]')}
+ async function flush(){
+  if(busy||!currentUser||!currentProfile||appLoading||appLoadPromise||document.hidden||!navigator.onLine||!dirty.size)return;
+  if(editing())return;
+  const uid=currentUser.id,work=new Set(dirty);dirty.clear();busy=true;
+  const valid=()=>currentUser?.id===uid&&owner===uid;
+  const read=async(q,apply)=>{const r=await q;if(r.error)throw r.error;if(valid())apply(r.data||[])};
+  try{
+   const jobs=[];
+   if(work.has('sales')){jobs.push(read(sb.from('sales').select('*, sale_items(*)').order('created_at',{ascending:false}).limit(1000),d=>sales=d));jobs.push(read(isAdmin()?sb.from('sale_cancellations').select('*').order('created_at',{ascending:false}):sb.rpc('get_canceled_sale_ids'),d=>cancellations=isAdmin()?d:d.map(r=>({sale_id:r.sale_id||r.id_venta}))));}
+   if(work.has('products'))jobs.push(read(sb.rpc('get_products_secure'),d=>products=d));
+   if(work.has('services'))jobs.push(read(sb.from('service_sales').select('*').order('created_at',{ascending:false}).limit(2000),d=>{serviceSales=d;serviceSalesReady=true}));
+   if(work.has('catalog'))jobs.push(read(sb.from('service_catalog').select('*').order('name'),d=>{serviceCatalog=d;serviceCatalogReady=true}));
+   if(work.has('suppliers')&&(isAdmin()||canAddInventory()))jobs.push(read(isAdmin()?sb.from('suppliers').select('*').order('name'):sb.from('suppliers').select('id,name').order('name'),d=>suppliers=d));
+   if(work.has('movements')&&isAdmin())jobs.push(read(sb.from('stock_movements').select('*, products(name,sku)').order('created_at',{ascending:false}).limit(1000),d=>movements=d));
+   if(work.has('operations'))jobs.push(read(sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),d=>{cashOperations=d;cashOperationsReady=true}));
+   if(work.has('repairs')){jobs.push(read(sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at').order('created_at',{ascending:false}).limit(2000),d=>{repairs=d;repairsTableReady=true;repairLoadError=null}));jobs.push(read(sb.from('repair_financials').select('repair_id,service_value,parts_sale_value,parts_cost'),d=>{repairFinancials=d;repairFinanceReady=true}));}
+   const results=await Promise.allSettled(jobs);if(!valid())return;
+   if(results.some(r=>r.status==='rejected')){work.forEach(g=>dirty.add(g));console.warn('Sincronización parcial; se reintentará.');}
+   if(editing()){work.forEach(g=>dirty.add(g));return;}
+   if(work.has('categories'))await loadDbCategories();if(!valid())return;
+   if(work.has('sales'))renderSales();
+   if(work.has('products')||work.has('catalog')||work.has('categories')){renderProducts();renderServiceCatalog();const a=$('saleProduct')?.value,b=$('moveProduct')?.value;populateProductSelects();if(a&&Array.from($('saleProduct').options).some(o=>o.value===a))$('saleProduct').value=a;if(b&&Array.from($('moveProduct').options).some(o=>o.value===b))$('moveProduct').value=b;updateSaleCalc();}
+   if(work.has('suppliers')){renderSuppliers();if($('pBrand'))populateProductSupplierSelect($('pBrand').value)}
+   if(work.has('movements'))renderMovements();if(work.has('operations')){renderCashOperations();if(lastSelectedPage==='expenses')await loadExpenses()}
+   if(work.has('services'))renderServiceSales();if(work.has('repairs'))renderRepairs();
+   renderDashboard();if(lastSelectedPage==='reports'&&isAdmin())renderReports();if(work.has('cash')&&lastSelectedPage==='cashHistory'&&isAdmin())await loadCashHistory();
+  }catch(e){if(valid())work.forEach(g=>dirty.add(g));console.warn('Sincronización pendiente',e?.message)}finally{busy=false}
+ }
+ function tick(){const uid=currentUser?.id||null;if(uid!==owner){if(channel)void sb.removeChannel(channel);channel=null;owner=uid;dirty.clear();connected=false;lastPoll=0;}if(!uid||!currentProfile||appLoading||appLoadPromise)return;
+  if(!channel){const ch=sb.channel('mps-live-'+uid);channel=ch;for(const [table,g] of Object.entries(groups)){if(!isAdmin()&&['anulaciones_ventas','cierres_caja','movimientos_inventario'].includes(table))continue;ch.on('postgres_changes',{event:'*',schema:'public',table},()=>{if(channel===ch&&owner===uid)mark(g)})}ch.subscribe(status=>{if(channel!==ch)return;connected=status==='SUBSCRIBED';if(connected){all();schedule()}})}
+  if(!document.hidden&&navigator.onLine&&Date.now()-lastPoll>(connected?30000:15000)){lastPoll=Date.now();if(!connected)all();else{dirty.add('sales');dirty.add('repairs');dirty.add('cash');}schedule()}
+  if(dirty.size&&!busy&&!editing())schedule();
+ }
+ setInterval(tick,2000);window.addEventListener('online',()=>{all();tick()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){all();tick()}});
+})();
+</script>
 </body>
 </html>
 
