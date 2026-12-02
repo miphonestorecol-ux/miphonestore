@@ -5573,7 +5573,7 @@ function mpsRequestCharts(){
 <div aria-live="polite" id="loginError" role="alert" style="display:none;margin:0 0 12px;padding:12px 13px;border-radius:10px;background:#fff0f2;border:1px solid #ffcbd2;color:#9e1c2c;font-size:12px;line-height:1.5;overflow-wrap:anywhere"></div>
 <button class="btn btn-primary" id="loginBtn" type="submit">Ingresar al sistema <span>→</span></button>
 </form>
-<div class="login-note">Acceso privado · Los datos se guardan de forma segura en Supabase</div>
+<div class="login-note">Acceso privado · Los datos se guardan de forma</div>
 </div>
 </div>
 <div id="appLoadingNotice" role="status" aria-live="polite"><span class="app-loading-spinner"></span><span><b>Cargando información…</b><small>Estamos preparando tus productos, ventas e inventario.</small></span></div>
@@ -5587,6 +5587,7 @@ function mpsRequestCharts(){
 <button data-page="products"><span class="ico">▣</span>Inventario</button>
 <button data-page="cashOps"><span class="ico">⇄</span>Servicios</button>
 <button data-page="repairs"><span class="ico">🛠</span>Servicio técnico</button>
+<button data-page="expenses"><span class="ico">↘</span>Salidas de caja</button>
 <button data-page="movements"><span class="ico">⇄</span>Movimientos</button>
 <button data-page="suppliers"><span class="ico">♧</span>Proveedores</button>
 <button data-page="reports"><span class="ico">▤</span>Reportes</button>
@@ -5601,6 +5602,10 @@ function mpsRequestCharts(){
 <main class="main">
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Abrir menú" class="mobilemenu" id="mobileMenu" title="Abrir menú"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div><div class="eyebrow" id="topEyebrow">VISTA GENERAL</div><h1 id="topTitle">Panel de control</h1></div><button type="button" id="mpsFullscreenToggle" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div><div class="top-actions"><div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Buscar producto..."/></div><button class="btn btn-primary" id="topAddProduct">＋ Nuevo producto</button></div></header>
 <div class="content">
+<section class="page" id="page-expenses"><div class="pagehead"><div><h2>Salidas de caja</h2><p>Registra los pagos y gastos del negocio.</p></div><button class="btn btn-light" id="expenseRefresh" type="button">↻ Actualizar</button></div>
+<div class="stats expense-stats"><div class="stat"><div class="stathead">Salidas en efectivo · período</div><div class="statvalue" id="expenseCash">—</div></div><div class="stat"><div class="stathead">Salidas por transferencia · período</div><div class="statvalue" id="expenseDigital">—</div></div></div>
+<div class="panel expense-entry"><div class="panelhead expense-entry-head"><span class="expense-entry-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M8 15h4m4-2v4m-2-2h4"/></svg></span><div><h3>Registrar salida</h3><p>Información del gasto</p></div><span class="expense-entry-tag">MOVIMIENTO DE CAJA</span></div><div class="panelbody"><form id="expenseForm"><div class="formgrid"><div class="field"><label for="expenseConcept">Concepto</label><select id="expenseConcept" required disabled><option value="">Cargando conceptos…</option></select></div><div class="field expense-value-field"><label for="expenseAmount">Valor (COP)</label><div class="expense-value-wrap"><span aria-hidden="true">$</span><input id="expenseAmount" type="number" min="1" step="1" placeholder="0" required><span class="expense-currency">COP</span></div></div><div class="field"><label for="expenseMethod">Método de pago</label><select id="expenseMethod" required disabled><option value="">Cargando métodos…</option></select></div><div class="field"><label for="expenseBeneficiary">Beneficiario</label><input id="expenseBeneficiary" maxlength="150" placeholder="Nombre del beneficiario"></div><div class="field full"><label for="expenseNote">Descripción</label><textarea id="expenseNote" maxlength="500" rows="3" placeholder="Detalle del gasto"></textarea></div></div><div class="expense-entry-footer"><button class="btn btn-primary" id="expenseSave" type="submit" disabled><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Registrar salida</button></div></form><p id="expenseMessage" role="status" aria-live="polite"></p></div></div>
+<div class="panel expense-history"><div class="panelhead"><h3>Historial de salidas</h3></div><div class="panelbody"><div class="formgrid" id="expenseDates"><div class="field"><label for="expenseFrom">Desde</label><input type="date" id="expenseFrom"></div><div class="field"><label for="expenseTo">Hasta</label><input type="date" id="expenseTo"></div></div><p id="expenseStatus" role="status"></p></div><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Beneficiario</th><th>Valor</th><th>Método</th><th>Responsable</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
 <section class="page active" id="page-dashboard">
 <div class="welcome"><div><h2>¡Hola, <span id="welcomeName">bienvenido</span>! 👋</h2><p id="welcomeMessage">Bienvenido a MYIHONESTORE. Aquí tienes el resumen de hoy.</p></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="datechip" id="todayDate">HOY</div><button class="btn btn-primary" id="homeUnifiedSaleBtn" type="button" onclick="showSaleModal()">＋ Nueva venta</button></div></div>
 <div class="pos-wait-panel" id="posWaitPanel"><div class="pos-wait-head"><div><strong>🛒 Ventas en espera · POS</strong><small>Compartidas entre administrador y empleado. No descuentan inventario hasta cobrar.</small></div><button class="btn btn-light" id="posRefreshBtn" type="button">↻ Actualizar</button></div><div id="posWaitMessage" class="pos-wait-message">Cargando ventas pendientes...</div><div id="posWaitList" class="pos-wait-list"></div></div>
@@ -5958,8 +5963,8 @@ function mpsRequestCharts(){
 <div class="field full"><label>Diagnóstico técnico</label><textarea id="rDiagnosis" maxlength="3000" placeholder="Causa identificada o pruebas realizadas" rows="2"></textarea></div>
 
 <div class="field"><label>Estado del servicio *</label><select id="rStatus" required=""><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="espera_repuesto">Esperando repuesto</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Devuelto por cliente</option><option value="no_reparado">No Reparado</option></select></div>
-<div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="$ 0" type="text" value="$ 0"/></div>
-<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="$ 0" type="text" value="$ 0"/><small>Valor que le costó al negocio comprarlo.</small></div><div class="field"><label>Ganancia (automática)</label><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><small>Total del servicio − costo de compra del repuesto.</small></div></div></div>
+<div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
+<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Valor que le costó al negocio comprarlo.</small></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Total del servicio − costo de compra del repuesto.</small></div></div></div>
 <div class="field full"><label>Observaciones adicionales</label><textarea id="rNotes" maxlength="2000" placeholder="Estado físico al recibirlo, accesorios entregados, garantía, etc." rows="2"></textarea></div>
 <div class="field full" id="returnObservationWrap" style="display:none"><label>Motivo de devolución del cliente *</label><textarea id="rReturnObservation" maxlength="1500" placeholder="Explique por qué el cliente devuelve el equipo y qué problema presenta." rows="3"></textarea><small class="muted">Esta observación quedará guardada en el servicio para que el técnico pueda consultarla.</small></div>
 <div class="field full" id="adminReturnObservationView" style="display:none"><label>Motivo de devolución del cliente (registrado por el empleado)</label><textarea aria-readonly="true" id="rAdminReturnObservation" placeholder="El empleado aún no ha registrado un motivo." readonly="" rows="3"></textarea><small class="muted">Solo lectura: muestra el motivo guardado por el empleado en este servicio.</small></div>
@@ -5971,8 +5976,8 @@ function mpsRequestCharts(){
 <div class="field"><label for="pCategory">Categoría *</label><div class="category-manager"><select id="pCategory" required=""></select><button class="category-action category-add" type="button" id="addProductCategory" title="Agregar categoría" aria-label="Agregar categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="category-action category-remove" type="button" id="removeProductCategory" title="Quitar categoría seleccionada" aria-label="Quitar categoría seleccionada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
 <div class="field"><label>Proveedor</label><select id="pBrand"><option value="">Selecciona un proveedor...</option></select><small class="muted">La lista se carga desde la opción Proveedores.</small></div>
 <div class="product-section-title"><span>02</span> Precios e inventario</div>
-<div class="field"><label>Precio de costo (COP) *</label><input aria-label="Precio de costo en pesos colombianos" autocomplete="off" id="pCost" inputmode="numeric" placeholder="$ 0" required="" type="text"/><small>Valor de compra del producto en pesos colombianos (COP).</small></div>
-<div class="field"><label>Precio de venta (COP) *</label><input aria-label="Precio de venta en pesos colombianos" autocomplete="off" id="pPrice" inputmode="numeric" placeholder="$ 0" required="" type="text"/><small>Valor en pesos colombianos (COP).</small></div>
+<div class="field"><label>Precio de costo (COP) *</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input aria-label="Precio de costo en pesos colombianos" autocomplete="off" id="pCost" inputmode="numeric" placeholder="0" required="" type="text"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Valor de compra del producto en pesos colombianos (COP).</small></div>
+<div class="field"><label>Precio de venta (COP) *</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input aria-label="Precio de venta en pesos colombianos" autocomplete="off" id="pPrice" inputmode="numeric" placeholder="0" required="" type="text"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Valor en pesos colombianos (COP).</small></div>
 <div class="field mps-margin-compact"><label for="pMarginPercent">Margen de ganancia</label><div class="mps-margin-line"><div class="mps-margin-input-wrap"><input aria-label="Porcentaje de ganancia sobre el precio de costo" id="pMarginPercent" inputmode="decimal" placeholder="0" type="text" autocomplete="off"/><span>%</span></div><div id="pMarginSummary" class="mps-margin-result" aria-live="polite">Ganancia: —</div></div></div>
 <div class="field"><label>Existencias iniciales *</label><input id="pStock" min="0" required="" step="1" type="number" value="0"/></div>
 <div class="field"><label>Alerta de stock mínimo</label><input id="pMin" min="0" step="1" type="number" value="3"/></div>
@@ -6049,7 +6054,7 @@ function mpsRequestCharts(){
  <div class="field full"><label>Escanear código de barras</label><input id="cashOpScanner" autocomplete="off" placeholder="Digita el código o escanea el código de barras" type="text"/><small class="muted">Al digitar un código válido se identifica el servicio automáticamente. Presiona Enter para cargarlo.</small><div id="cashOpScanFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
  <div class="sale-add-row">
   <div class="field"><label>Buscar servicio por código o nombre</label><input id="cashOpServiceSearch" list="cashOpServiceSuggestions" autocomplete="off" placeholder="Escribe el código o tipo de operación"/><datalist id="cashOpServiceSuggestions"></datalist><small class="muted">Escribe o selecciona una sugerencia para cargar el servicio.</small><select id="cashOpServiceSelect" aria-label="Servicio seleccionado" style="margin-top:7px"><option value="">Selecciona un servicio...</option></select></div>
-  <div class="field sale-qty-field"><label>Valor de la operación</label><input id="cashOpAmount" min="1" placeholder="Valor (COP)" required step="1" type="number"/></div>
+  <div class="field sale-qty-field"><label>Valor de la operación</label><div class="mps-money-field mps-money-native"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="cashOpAmount" min="1" placeholder="Valor (COP)" required step="1" type="number"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
   <button class="btn btn-primary sale-add-btn" id="addCashOpToCartBtn" type="button">＋ Agregar</button>
  </div>
  <div class="sale-cart-heading"><strong>Servicios de esta operación</strong><span id="cashOpCartCount">0 servicios</span></div>
@@ -6072,8 +6077,8 @@ function mpsRequestCharts(){
  <div class="field"><label>Proveedor</label><input id="serviceCatalogProvider" value="PUNTORED" readonly aria-readonly="true" /></div>
  <div class="field"><label>Plataforma *</label><select id="serviceCatalogPlatform" required><option value="">Selecciona la plataforma</option><option value="Nequi">Nequi</option><option value="Billeteras virtuales">Billeteras virtuales</option></select></div>
  <div class="field"><label>Código de barras *</label><input id="serviceCatalogBarcode" maxlength="100" placeholder="Escanea o escribe el código" required/></div>
- <div class="field"><label>Precio de venta (COP)</label><input id="serviceCatalogCommission" type="text" inputmode="numeric" autocomplete="off" placeholder="$ 0" value="$ 0"/></div>
- <div class="field" id="serviceCatalogCostField"><label>Pago de plataforma Nequi (COP)</label><input id="serviceCatalogCost" type="text" inputmode="numeric" autocomplete="off" placeholder="$ 0" value="$ 0"/><small>Este cargo solo aplica cuando la plataforma seleccionada es Nequi.</small></div>
+ <div class="field"><label>Precio de venta (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="serviceCatalogCommission" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
+ <div class="field" id="serviceCatalogCostField"><label>Pago de plataforma Nequi (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="serviceCatalogCost" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Este cargo solo aplica cuando la plataforma seleccionada es Nequi.</small></div>
  <div class="field service-status-field">
  <label>Estado del servicio</label>
  <div class="service-status-control">
@@ -6123,7 +6128,7 @@ function mpsRequestCharts(){
 <div class="mi-cash-open-panel">
 <h3>Estado de tu caja</h3><div id="miCashStatus" class="mi-cash-status">Consultando caja...</div>
 <div id="miCashOpenForm" class="mi-cash-fields">
-<label for="miOpeningAmount">Base inicial de efectivo (COP)</label><input id="miOpeningAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 100000" />
+<label for="miOpeningAmount">Base inicial de efectivo (COP)</label><div class="mps-money-field mps-money-native"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="miOpeningAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="Ej. 100000" /><span class="mps-money-currency" aria-hidden="true">COP</span></div>
 <label for="miShiftName">Turno</label><select id="miShiftName"><option value="Diurno">Diurno</option><option value="Nocturno">Nocturno</option><option value="Personalizado">Personalizado</option></select>
 <label for="miOpeningNotes">Observaciones (opcional)</label><input id="miOpeningNotes" type="text" maxlength="300" placeholder="Observaciones de apertura" />
 <p class="mi-cash-base" style="margin:8px 0 12px">El cierre incluirá también las ventas y servicios de hoy registrados antes de abrir la caja, siempre que aún no estén asociados a otro cierre.</p>
@@ -6289,7 +6294,7 @@ function productCell(p){
 }
 function emptyRow(cols,msg){return `<tr><td colspan="${cols}" style="text-align:center;padding:32px;color:#8b98a9">${esc(msg)}</td></tr>`}
 function showEmpty(id,show){$(id)?.classList.toggle('hidden',!show)}
-function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs')renderRepairs();if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory()}
+function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],expenses:['OPERACIÓN','Salidas de caja'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs')renderRepairs();if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory();if(page==='expenses')loadExpenses()}
 
 let cashHistoryRows=[];
 function cashHistoryMoney(value){return money(Number(value||0))}
@@ -6475,7 +6480,7 @@ async function refreshAll(){
   cancellationQuery,
   sb.from('sale_reports').select('*').order('created_at',{ascending:false}).limit(1000),
   sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at').order('created_at',{ascending:false}).limit(2000),
-  sb.from('cash_operations').select('*').order('created_at',{ascending:false}).limit(2000),
+  sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),
   financeQuery,
   sb.from('service_catalog').select('*').order('name'),
   sb.from('service_sales').select('*').order('created_at',{ascending:false}).limit(2000)
@@ -6490,7 +6495,7 @@ async function refreshAll(){
  repairsTableReady=!rr.error;repairs=rr.data||[];
  repairFinanceReady=!rf.error;repairFinancials=rf.data||[];
  if(rf.error)console.warn('No se pudieron cargar los valores financieros de servicio técnico. Revisa los permisos de repair_financials:',rf.error.message);
- cashOperationsReady=!co.error;cashOperations=co.data||[];
+ cashOperationsReady=!co.error;cashOperations=(co.data||[]).filter(o=>o.operation_type!=='gasto');
  if(co.error)console.warn('No se pudieron cargar transferencias y retiros. Ejecuta MYIHONESTORE_transferencias_retiros_setup.sql en Supabase:',co.error.message);
  serviceCatalogReady=!sc.error;serviceCatalog=sc.data||[];
  serviceSalesReady=!ss.error;serviceSales=ss.data||[];
@@ -8547,13 +8552,17 @@ document.addEventListener('click', function(e){
   // productos en efectivo + servicios en efectivo.
   const grossSales=Number(data.cash_sales||0)+Number(data.cash_services||0);
   const platform=Number(data.platform_total||0);
-  const netTotal=grossSales-platform;
+  const expenses=Number(data.cash_operations_out||data.salidas_efectivo||0);
+   const digitalExpenses=Number(data.digital_operations_out||data.salidas_digitales||0);
+   const netTotal=grossSales-platform-expenses;
   const cardTotal=Number(data.card_sales||0)+Number(data.card_services||0);
   const summary=byId('miCloseSummary');
   if(summary)summary.innerHTML=
    '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
    '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
-   '<div class="mi-close-simple-card mi-close-simple-total"><span>Total</span><strong>'+fmt(netTotal)+'</strong></div>'+
+   '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
    '<div class="mi-close-card-separated"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Se muestra aparte; no se suma al efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>';
  }
  function cashSummaryCacheKey(){
@@ -8577,11 +8586,7 @@ document.addEventListener('click', function(e){
    localStorage.setItem(cacheKey,JSON.stringify({
     cashRegisterId:activeCashRegister.id,
     savedAt:Date.now(),
-    data:{
-     sales_total:data.sales_total,
-     platform_total:data.platform_total,
-     net_total:data.net_total
-    }
+    data:data
    }));
   }catch(_){}
  }
@@ -8669,21 +8674,27 @@ document.addEventListener('click', function(e){
    const grossSales=Number(data.cash_sales||0)+Number(data.cash_services||0);
    const platform=Number(data.platform_total||0);
    const cardTotal=Number(data.card_sales||0)+Number(data.card_services||0);
-   const netTotal=grossSales-platform;
+   const expenses=Number(data.cash_operations_out||data.salidas_efectivo||0);
+   const digitalExpenses=Number(data.digital_operations_out||data.salidas_digitales||0);
+   const netTotal=grossSales-platform-expenses;
    byId('miCloseResult').innerHTML=
     '<div class="mi-close-receipt mi-close-simple-receipt">'+
      '<div class="mi-close-receipt-head"><div><span class="mi-close-receipt-kicker">MI PHONE STORE · CIERRE DIARIO</span><h3>Cierre realizado</h3><small>Resumen de ventas y plataforma.</small></div><span class="mi-close-receipt-check">✓ Cerrada</span></div>'+
      '<div class="mi-close-simple-summary">'+
       '<div class="mi-close-simple-card"><span>Ventas (productos + servicios)</span><strong>'+fmt(grossSales)+'</strong></div>'+
       '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
-      '<div class="mi-close-simple-card mi-close-simple-total"><span>Total</span><strong>'+fmt(netTotal)+'</strong></div>'+
+      '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
      '</div>'+
      '<div class="mi-close-card-separated mi-close-card-separated-receipt"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Valor informativo separado del efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>'+
     '</div>';
    byId('miCloseSummary').innerHTML=
     '<div class="mi-close-simple-card"><span>Ventas</span><strong>'+fmt(grossSales)+'</strong></div>'+
     '<div class="mi-close-simple-card"><span>Plataforma</span><strong>'+fmt(platform)+'</strong></div>'+
-    '<div class="mi-close-simple-card mi-close-simple-total"><span>Total</span><strong>'+fmt(netTotal)+'</strong></div>'+
+    '<div class="mi-close-simple-card"><span>Salidas en efectivo</span><strong>'+fmt(expenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card"><span>Salidas por transferencia (aparte)</span><strong>'+fmt(digitalExpenses)+'</strong></div>'+
+     '<div class="mi-close-simple-card mi-close-simple-total"><span>Total efectivo</span><strong>'+fmt(netTotal)+'</strong></div>'+
     '<div class="mi-close-card-separated"><div><span class="mi-close-card-separated-title">Pago con tarjeta de crédito</span><small>Se muestra aparte; no se suma al efectivo físico.</small></div><strong>'+fmt(cardTotal)+'</strong></div>';
    toast('Caja cerrada correctamente.');
    await loadMyCashRegister();
@@ -13404,7 +13415,7 @@ html body #app:not(.hidden){
 
 <script id="mps-category-provider-custom-dropdown-js">
 (()=>{
- const ids=['raModule','pCategory','pBrand','repairStatusFilter','reportPeriod','productRankingOrder','categoryFilter','stockFilter','cashOpsTypeFilter','cashOpsPlatformFilter','movementType','teamAccountRole','rStatus','miShiftName','reportProduct','serviceCatalogName','serviceCatalogPlatform'];
+ const ids=['expenseConcept','expenseMethod','raModule','pCategory','pBrand','repairStatusFilter','reportPeriod','productRankingOrder','categoryFilter','stockFilter','cashOpsTypeFilter','cashOpsPlatformFilter','movementType','teamAccountRole','rStatus','miShiftName','reportProduct','serviceCatalogName','serviceCatalogPlatform'];
  let active=null,pop=null;
  const caret='<svg class="mps-custom-select-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -13471,7 +13482,7 @@ html body #app:not(.hidden){
   pop=document.createElement('div');
   pop.className='mps-select-popover';
   pop.setAttribute('role','listbox');
-  pop.setAttribute('aria-label',item.select.id==='raModule'?'Módulo de administración':item.select.id==='serviceCatalogName'?'Tipo de operación':item.select.id==='serviceCatalogPlatform'?'Plataforma':item.select.id==='miShiftName'?'Turno de caja':item.select.id==='reportProduct'?'Producto de venta prevista':item.select.id==='pCategory'?'Categorías':item.select.id==='repairStatusFilter'?'Estados del servicio técnico':item.select.id==='reportPeriod'?'Periodos del reporte':item.select.id==='productRankingOrder'?'Orden de productos más vendidos':item.select.id==='categoryFilter'?'Categorías del inventario':item.select.id==='stockFilter'?'Estados del inventario':item.select.id==='cashOpsTypeFilter'?'Tipos de operación':item.select.id==='cashOpsPlatformFilter'?'Plataformas de servicio':item.select.id==='movementType'?'Tipos de movimiento':item.select.id==='teamAccountRole'?'Rol del usuario':item.select.id==='rStatus'?'Estado de la reparación':item.select.hasAttribute('data-role-select')?'Rol asignado':'Proveedores');
+  pop.setAttribute('aria-label',item.select.id==='expenseConcept'?'Concepto':item.select.id==='expenseMethod'?'Método de pago':item.select.id==='raModule'?'Módulo de administración':item.select.id==='serviceCatalogName'?'Tipo de operación':item.select.id==='serviceCatalogPlatform'?'Plataforma':item.select.id==='miShiftName'?'Turno de caja':item.select.id==='reportProduct'?'Producto de venta prevista':item.select.id==='pCategory'?'Categorías':item.select.id==='repairStatusFilter'?'Estados del servicio técnico':item.select.id==='reportPeriod'?'Periodos del reporte':item.select.id==='productRankingOrder'?'Orden de productos más vendidos':item.select.id==='categoryFilter'?'Categorías del inventario':item.select.id==='stockFilter'?'Estados del inventario':item.select.id==='cashOpsTypeFilter'?'Tipos de operación':item.select.id==='cashOpsPlatformFilter'?'Plataformas de servicio':item.select.id==='movementType'?'Tipos de movimiento':item.select.id==='teamAccountRole'?'Rol del usuario':item.select.id==='rStatus'?'Estado de la reparación':item.select.hasAttribute('data-role-select')?'Rol asignado':'Proveedores');
 
   [...item.select.options].forEach(opt=>{
    const b=document.createElement('button');
@@ -13533,6 +13544,7 @@ html body #app:not(.hidden){
   select.addEventListener('change',()=>sync(item));
   select.addEventListener('mps-refresh-select',()=>sync(item));
   const mo=new MutationObserver(()=>sync(item));mo.observe(select,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['disabled']});
+  if(select.id==='expenseConcept'||select.id==='expenseMethod'){button.setAttribute('aria-label',select.id==='expenseConcept'?'Concepto':'Método de pago');select.addEventListener('invalid',e=>{e.preventDefault();button.focus();open(item);});}
   sync(item);
  }
 
@@ -14917,7 +14929,226 @@ ys.addEventListener('change',()=>{year=Number(ys.value);render()});root.addEvent
 #page-dashboard #alertPagination button.active{background:#be123c!important;color:white!important;border-color:#be123c!important}
 @media(max-width:600px){#page-dashboard .inventory-alert-compact .panelbody{padding:10px!important}#page-dashboard #alertPagination button{height:38px!important}}
 </style>
+<script id="mps-expenses-module">
+let expenseRequest=0, expenseBusy=false, expenseCatalogReady=false, expenseCatalogRequest=0;
+async function loadExpenseCatalogs(){
+ const req=++expenseCatalogRequest,uid=currentUser?.id;
+ const concept=$('expenseConcept'),method=$('expenseMethod'),save=$('expenseSave');
+ const previous=[concept.value,method.value];expenseCatalogReady=false;save.disabled=true;
+ window.closeMpsCategorySupplierDropdown?.();
+ function fill(el,label,rows=[],old=''){
+  el.replaceChildren(new Option(label,''));
+  for(const r of rows){const name=r.name??r.nombre;el.add(new Option(name==='SERVICIOS PUBLICOS'?'SERVICIOS PÚBLICOS':name,name));}
+  if(rows.some(r=>(r.name??r.nombre)===old))el.value=old;
+  el.dispatchEvent(new Event('mps-refresh-select'));
+ }
+ concept.disabled=method.disabled=true;fill(concept,'Cargando conceptos…');fill(method,'Cargando métodos…');
+ if(!uid||!sb)return;
+ try{
+  const [c,m]=await Promise.all([
+   sb.from('conceptos_salida_caja').select('id,nombre').eq('activo',true).order('id'),
+   sb.from('metodos_pago_salida_caja').select('id,nombre,descuento_caja').eq('activo',true).order('id')
+  ]);
+  if(req!==expenseCatalogRequest||currentUser?.id!==uid)return;
+  if(c.error||m.error)throw c.error||m.error;
+  const methods=m.data.filter(r=>((r.name??r.nombre)==='Efectivo'&&r.descuento_caja==='efectivo')||((r.name??r.nombre)==='Transferencia'&&r.descuento_caja==='digital'));
+  if(!c.data.length||!methods.length)throw Error('No hay opciones activas compatibles.');
+  concept.disabled=method.disabled=false;
+  fill(concept,'Seleccionar concepto',c.data,previous[0]);fill(method,'Seleccionar método',methods,previous[1]);
+  expenseCatalogReady=true;save.disabled=expenseBusy;
+  if($('expenseMessage').dataset.catalogError){$('expenseMessage').textContent='';delete $('expenseMessage').dataset.catalogError;}
+ }catch(e){if(req!==expenseCatalogRequest||currentUser?.id!==uid)return;fill(concept,'Conceptos no disponibles');fill(method,'Métodos no disponibles');$('expenseMessage').dataset.catalogError='1';$('expenseMessage').textContent='No se pudieron cargar los catálogos: '+(e.message||e)+'. Pulsa Actualizar para reintentar.';}
+}
+
+async function loadExpenses(){
+ if(!currentUser||!sb)return;void loadExpenseCatalogs();const uid=currentUser.id,req=++expenseRequest;
+ const today=dateKeyBogota(new Date());const admin=isAdmin();
+ $('expenseDates').hidden=!admin;
+ if(!admin||!$('expenseFrom').value)$('expenseFrom').value=today;
+ if(!admin||!$('expenseTo').value)$('expenseTo').value=today;
+ const from=$('expenseFrom').value,to=$('expenseTo').value;
+ $('expenseRows').replaceChildren();$('expenseCash').textContent='—';$('expenseDigital').textContent='—';$('expenseStatus').textContent='Consultando…';
+ try{if(from>to)throw Error('Rango de fechas inválido.');const end=new Date(to+'T00:00:00-05:00');end.setUTCDate(end.getUTCDate()+1);
+ let rows=[];for(let offset=0;;offset+=500){const {data,error}=await sb.from('cash_operations').select('*').eq('operation_type','gasto').gte('created_at',from+'T00:00:00-05:00').lt('created_at',end.toISOString()).order('created_at',{ascending:false}).order('id').range(offset,offset+499);if(error)throw error;if(req!==expenseRequest||currentUser?.id!==uid)return;rows.push(...data);if(data.length<500)break;}
+ let cash=0,digital=0;for(const r of rows){if(!r.anulado){if(r.payment_method==='Efectivo')cash+=Number(r.amount);else if(r.payment_method==='Transferencia')digital+=Number(r.amount);}
+ const tr=document.createElement('tr');for(const v of [dateFmt(r.created_at),r.reference,r.customer_name||'—',money(r.amount),r.payment_method,r.created_by_name,r.anulado?'Anulada':'Registrada']){const td=document.createElement('td');td.textContent=v??'—';tr.append(td);}const td=document.createElement('td');if(admin&&!r.anulado){const b=document.createElement('button');b.type='button';b.className='btn btn-danger btn-small';b.textContent='Anular';b.onclick=()=>cancelExpense(r.id);td.append(b);}tr.append(td);$('expenseRows').append(tr);}
+ $('expenseCash').textContent=money(cash);$('expenseDigital').textContent=money(digital);$('expenseStatus').textContent=rows.length?rows.length+' registros':'No hay salidas en este período.';
+ }catch(e){if(req===expenseRequest)$('expenseStatus').textContent='No se pudo consultar: '+(e.message||e);}
+}
+async function cancelExpense(id){if(!isAdmin()||expenseBusy)return;const reason=prompt('Motivo de anulación (5 a 250 caracteres):');if(reason===null)return;if(reason.trim().length<5||reason.trim().length>250)return toast('Motivo inválido.',true);if(!confirm('¿Anular esta salida?'))return;expenseBusy=true;try{const {data,error}=await sb.rpc('anular_salida_caja',{p_id_salida:id,p_motivo:reason.trim()});if(error)throw error;if(!data?.exitoso)throw Error('No se confirmó la anulación.');toast('Salida anulada correctamente.');await loadExpenses();document.dispatchEvent(new Event('mi-phone-store:cash-opened'));}catch(e){toast('No se pudo anular: '+(e.message||e),true);}finally{expenseBusy=false;}}
+$('expenseForm').addEventListener('submit',async e=>{e.preventDefault();if(expenseBusy||!currentUser||!expenseCatalogReady)return;if(!$('expenseConcept').value||!$('expenseMethod').value)return toast('Selecciona concepto y método de pago.',true);const amount=Number($('expenseAmount').value);if(!Number.isSafeInteger(amount)||amount<=0)return toast('Ingresa un valor válido.',true);if(!confirm('¿Registrar salida por '+money(amount)+'?'))return;expenseBusy=true;$('expenseSave').disabled=true;$('expenseMessage').textContent='Registrando…';try{const {data,error}=await sb.rpc('registrar_salida_caja',{p_concepto:$('expenseConcept').value,p_monto:amount,p_metodo_pago:$('expenseMethod').value,p_beneficiario:$('expenseBeneficiary').value,p_descripcion:$('expenseNote').value});if(error)throw error;if(!data?.exitoso)throw Error('No se confirmó el registro.');$('expenseForm').reset();['expenseConcept','expenseMethod'].forEach(id=>$(id).dispatchEvent(new Event('mps-refresh-select')));$('expenseMessage').textContent='Salida registrada correctamente.';toast('Salida registrada correctamente.');await loadExpenses();document.dispatchEvent(new Event('mi-phone-store:cash-opened'));}catch(e){$('expenseMessage').textContent='No se confirmó la salida: '+(e.message||e)+'. Consulta el historial antes de reintentar.';toast('Revisa el resultado de la operación.',true);}finally{expenseBusy=false;$('expenseSave').disabled=!expenseCatalogReady;}});
+$('expenseRefresh').onclick=loadExpenses;$('expenseFrom').onchange=loadExpenses;$('expenseTo').onchange=loadExpenses;
+</script><style>#page-expenses .expense-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#page-expenses .field{min-width:0}#page-expenses .tablewrap{max-width:100%;overflow:auto}#page-expenses #expenseMessage{overflow-wrap:anywhere;color:#374151}#page-expenses [hidden]{display:none!important}@media(max-width:480px){#page-expenses .expense-stats{grid-template-columns:1fr}#expenseSave{width:100%}}</style>
+<style id="expense-custom-select-style">
+#page-expenses .mps-native-select-source{
+ position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;
+ padding:0!important;margin:0!important;opacity:0!important;pointer-events:none!important;
+ clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;overflow:hidden!important;
+}
+#page-expenses .mps-custom-select{position:relative;display:block;width:100%;min-width:0}
+#page-expenses .mps-custom-select-trigger{
+ width:100%;min-width:0;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ padding:9px 12px;border:1px solid #dfe3ea;border-radius:11px;background:linear-gradient(180deg,#fff,#fbfbfc);
+ color:#252a35;text-align:left;font:600 12px 'DM Sans',sans-serif;box-shadow:0 1px 2px rgba(20,25,35,.035);
+ transition:border-color .18s,box-shadow .18s,background .18s;
+}
+#page-expenses .mps-custom-select-trigger:hover{border-color:#e6a0a6;background:#fff}
+#page-expenses .mps-custom-select-trigger:focus-visible,
+#page-expenses .mps-custom-select.open .mps-custom-select-trigger{outline:none;border-color:#d52b3b;box-shadow:0 0 0 3px rgba(213,43,59,.10)}
+#page-expenses .mps-custom-select-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#page-expenses .mps-custom-select-caret{width:16px;height:16px;flex:0 0 16px;color:#788292;transition:transform .18s}
+#page-expenses .mps-custom-select.open .mps-custom-select-caret{transform:rotate(180deg);color:#c91f32}
+
+#page-expenses .mps-custom-select > button.mps-custom-select-trigger{background:#fff!important;color:#252a35!important;min-height:46px;padding:11px 14px;font-size:14px;border-radius:12px;cursor:pointer;touch-action:manipulation;}
+#page-expenses .mps-custom-select.open > button.mps-custom-select-trigger{border-color:#d52b3b!important;box-shadow:0 0 0 3px #d52b3b19!important;}
+@media(max-width:620px){#page-expenses .mps-custom-select-trigger{min-height:44px;font-size:13px}}
+</style>
+<style>
+#page-expenses .expense-entry{margin-bottom:18px;border:1px solid #e5e7eb;border-radius:20px;box-shadow:0 6px 24px #18223509;overflow:visible;background:#fff}
+#page-expenses .expense-entry-head{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:20px 24px;border-bottom:1px solid #f0e4e7;background:linear-gradient(110deg,#fff5f6,#fff 80%);border-radius:20px 20px 0 0}
+#page-expenses .expense-entry-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;background:#b90f39;color:white;border-radius:14px;box-shadow:0 4px 12px #b90f3926}
+#page-expenses .expense-entry-icon svg{width:25px;height:25px}
+#page-expenses .expense-entry-head h3{font-size:19px;font-weight:750;margin:0;color:#202633}
+#page-expenses .expense-entry-head p{font-size:12px;color:#687180;margin:4px 0 0}
+#page-expenses .expense-entry-tag{margin-left:auto;font-size:10px;letter-spacing:1px;font-weight:750;color:#a31437;background:#fce9ee;padding:8px 12px;border-radius:20px;white-space:nowrap}
+#page-expenses .expense-entry .panelbody{padding:24px}
+#expenseForm .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+#expenseForm .field.full{grid-column:1/-1}
+#expenseForm .field label{font-size:13px;font-weight:650;color:#343b49;margin-bottom:8px}
+#expenseForm .field input:not(#expenseAmount),#expenseForm .field textarea,#expenseForm .mps-custom-select-trigger,#expenseForm select:not(.mps-native-select-source){width:100%;min-height:46px;border:1px solid #dce1e7;border-radius:11px;background:#fff;color:#222b38;font-size:14px;box-shadow:none}
+#expenseForm .field textarea{resize:vertical;min-height:82px;padding:12px}
+#expenseForm .field input:focus,#expenseForm .field textarea:focus,#expenseForm .mps-custom-select-trigger:focus-visible{outline:2px solid #c51c4540;outline-offset:1px;border-color:#c51c45}
+#expenseForm .expense-value-wrap{display:flex;align-items:center;gap:10px;border:1px solid #e9c4cf;border-radius:11px;background:#fff8fa;padding:0 13px;min-height:46px;color:#b90f39;font-size:20px;font-weight:750}
+#expenseForm #expenseAmount{flex:1;min-width:0;width:100%;border:0!important;background:transparent!important;box-shadow:none!important;padding:8px 0;font-size:21px;font-weight:750;color:#9f1239;outline:none!important;appearance:textfield}
+#expenseForm #expenseAmount::-webkit-inner-spin-button,#expenseForm #expenseAmount::-webkit-outer-spin-button{appearance:none;margin:0}
+#expenseForm .expense-value-wrap:focus-within{outline:2px solid #c51c4540;border-color:#c51c45}
+#expenseForm .expense-currency{font-size:11px;letter-spacing:1px;color:#a65a70}
+#expenseForm .expense-entry-footer{display:flex;justify-content:flex-end;border-top:1px solid #eef0f3;margin-top:22px;padding-top:18px}
+#expenseForm #expenseSave{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 25px;border-radius:11px;font-size:14px;font-weight:700;background:linear-gradient(110deg,#ce1745,#a90e32);color:#fff;box-shadow:0 5px 14px #b90f3926}
+#expenseForm #expenseSave:disabled{opacity:.55;cursor:not-allowed}
+#page-expenses .expense-entry #expenseMessage:empty{display:none}
+@media(max-width:680px){#page-expenses .expense-entry-head{padding:16px;gap:10px}#page-expenses .expense-entry-head h3{font-size:17px}#page-expenses .expense-entry-tag{display:none}#page-expenses .expense-entry .panelbody{padding:16px}#expenseForm .formgrid{grid-template-columns:minmax(0,1fr);gap:16px}#expenseForm #expenseSave{width:100%}}
+</style><style id="mps-unified-money-style">
+.mps-money-field{display:flex;align-items:center;gap:7px;box-sizing:border-box;width:100%;min-width:0;min-height:38px;padding:0 10px;border:1px solid #e9c4cf;border-radius:11px;background:#fff8fa;color:#b90f39;font-weight:750}
+.mps-money-field:focus-within{outline:2px solid #c51c4540;border-color:#c51c45}
+body .mps-money-field > input:is(#rPrice,#rPartsCost,#pCost,#pPrice,#cashOpAmount,#serviceCatalogCommission,#serviceCatalogCost,#miOpeningAmount){flex:1 1 0;min-width:0;width:100%;max-width:100%;min-height:36px;margin:0!important;padding:4px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:none!important;color:#9f1239!important;font-size:16px!important;font-weight:750!important;line-height:1.3;appearance:textfield;text-align:left}
+.mps-money-field input::placeholder{color:#9297a3;opacity:1}
+.mps-money-field input::-webkit-inner-spin-button,.mps-money-field input::-webkit-outer-spin-button{appearance:none;margin:0}
+.mps-money-prefix{flex:none;font-size:16px;color:#b90f39}
+.mps-money-currency{flex:none;font-size:10px;letter-spacing:1px;color:#a65a70}
+.mps-money-field:has(input:disabled){opacity:.65}
+@media(max-width:480px){.mps-money-field{padding:0 10px;gap:7px}body .mps-money-field > input:is(#rPrice,#rPartsCost,#pCost,#pPrice,#cashOpAmount,#serviceCatalogCommission,#serviceCatalogCost,#miOpeningAmount){font-size:16px!important}}
+</style>
+<style id="mps-money-final-fix">
+html body .mps-money-field,html body #expenseForm .expense-value-wrap{display:flex!important;align-items:center!important;gap:7px!important;min-height:38px!important;padding:0 10px!important;background:#fff8fa!important;border:1px solid #e9c4cf!important;border-radius:11px!important;box-shadow:none!important;outline:none!important;overflow:hidden}
+html body .mps-money-field:focus-within,html body #expenseForm .expense-value-wrap:focus-within{border-color:#c51c45!important;box-shadow:0 0 0 2px #c51c451a!important}
+html body .mps-money-field .mps-money-prefix{font-size:16px!important;font-weight:750!important;color:#b90f39!important;flex:none}
+html body .mps-money-field.mps-has-dollar .mps-money-prefix{display:none!important}
+html body .mps-money-field .mps-money-currency{font-size:10px!important;font-weight:750!important;color:#a65a70!important;letter-spacing:1px;flex:none}
+</style><script id="mps-money-final-sync">(()=>{const style={background:'transparent',border:'0',borderRadius:'0',boxShadow:'none',outline:'none',padding:'4px 0',margin:'0',fontSize:'16px',fontWeight:'650',color:'#9f1239',minWidth:'0',width:'100%',minHeight:'36px',flex:'1 1 0',textAlign:'left',appearance:'textfield'};const desc=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');document.querySelectorAll('.mps-money-field > input, #expenseForm #expenseAmount').forEach(input=>{Object.entries(style).forEach(([k,v])=>input.style.setProperty(k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),v,'important'));const sync=()=>{const wrap=input.closest('.mps-money-field');if(wrap)wrap.classList.toggle('mps-has-dollar',/^\s*\$/.test(input.value)||(!input.value&&/^\s*\$/.test(input.placeholder)));};if(desc&&desc.get&&desc.set&&!Object.getOwnPropertyDescriptor(input,'value'))Object.defineProperty(input,'value',{configurable:true,enumerable:desc.enumerable,get(){return desc.get.call(this)},set(v){desc.set.call(this,v);sync()}});['input','focus','blur','change'].forEach(e=>input.addEventListener(e,sync));sync();});})();</script>
+<style id="mps-money-compact-expense">html body #expenseForm .expense-value-wrap{font-size:16px!important;font-weight:650!important}html body #expenseForm .expense-currency{font-size:10px!important}</style>
+<style id="mps-repair-summary-compact-final">
+html body #page-repairs .toolbar:has(#repairProfitMonth){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important;gap:12px!important;padding:14px!important;height:auto!important;min-height:0!important}
+html body #page-repairs .toolbar:has(#repairProfitMonth)>.filters{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,220px)!important;align-items:center!important;gap:10px!important;width:100%!important;max-width:none!important;min-width:0!important}
+html body #page-repairs .repair-month-summary{grid-column:1/-1!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2fr)!important;align-items:center!important;align-self:start!important;gap:12px!important;width:100%!important;max-width:none!important;height:auto!important;min-height:0!important;padding:12px 16px!important;box-sizing:border-box!important}
+html body #page-repairs .repair-month-summary-head{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:center!important;gap:6px!important;padding:0!important;border:0!important;grid-column:auto!important;height:auto!important;min-height:0!important}
+html body #page-repairs .repair-month-picker{display:block!important;flex:0 0 auto!important;width:100%!important;max-width:210px!important;height:auto!important;margin:0!important}
+html body #page-repairs #repairProfitMonth{height:34px!important;min-height:34px!important;font-size:13px!important;padding:4px 8px!important}
+html body #page-repairs .repair-month-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;min-width:0!important;height:auto!important;min-height:0!important}
+html body #page-repairs .repair-month-metric{min-height:0!important;height:auto!important;gap:5px!important;padding:4px 12px!important;border-top:0!important;border-left:1px solid #d8e5dc!important}
+html body #page-repairs .repair-month-metric strong{font-size:18px!important;white-space:normal!important;overflow-wrap:anywhere;color:#176b48!important}
+html body #page-repairs .repair-month-metric+.repair-month-metric strong{color:#344b68!important}
+@media(max-width:850px){html body #page-repairs .toolbar:has(#repairProfitMonth){grid-template-columns:minmax(0,1fr)!important}html body #page-repairs #exportRepairs{justify-self:end!important}}
+@media(max-width:620px){html body #page-repairs .toolbar:has(#repairProfitMonth)>.filters{grid-template-columns:minmax(0,1fr)!important}html body #page-repairs .repair-month-summary{grid-template-columns:minmax(0,1fr)!important;padding:12px!important}html body #page-repairs .repair-month-metric:first-child{border-left:0!important;padding-left:0!important}html body #page-repairs #exportRepairs{width:100%!important}}
+</style>
+<style id="mps-expense-compact-fields">
+html body #page-expenses .expense-entry .panelbody{padding:14px 18px!important}
+html body #expenseForm .formgrid{gap:10px 16px!important}
+html body #expenseForm .field{gap:4px!important;margin-bottom:0!important;min-width:0!important}
+html body #expenseForm .field label{font-size:12px!important;margin-bottom:4px!important}
+html body #expenseForm .field input:not(#expenseAmount),html body #expenseForm .mps-custom-select-trigger,html body #expenseForm select:not(.mps-native-select-source){box-sizing:border-box!important;height:34px!important;min-height:34px!important;padding:5px 10px!important;font-size:13px!important;border-radius:8px!important}
+html body #expenseForm .expense-value-wrap{box-sizing:border-box!important;height:34px!important;min-height:34px!important;border-radius:8px!important;font-size:14px!important}
+html body #expenseForm #expenseAmount{height:30px!important;min-height:0!important;font-size:14px!important;padding:3px 0!important}
+html body #expenseForm .field textarea{box-sizing:border-box!important;height:58px!important;min-height:58px!important;padding:8px 10px!important;font-size:13px!important;border-radius:8px!important}
+html body #expenseForm .expense-entry-footer{margin-top:12px!important;padding-top:10px!important}
+html body #expenseForm #expenseSave{min-height:34px!important;padding:7px 16px!important;font-size:12px!important;border-radius:8px!important}
+@media(max-width:680px){html body #page-expenses .expense-entry .panelbody{padding:12px!important}html body #expenseForm .formgrid{gap:10px!important;grid-template-columns:minmax(0,1fr)!important}html body #expenseForm .field input:not(#expenseAmount),html body #expenseForm .mps-custom-select-trigger,html body #expenseForm select:not(.mps-native-select-source),html body #expenseForm .expense-value-wrap{height:38px!important;min-height:38px!important}}
+</style>
+<style id="mps-expense-history-compact">
+html body #page-expenses .expense-history{min-width:0!important;overflow:hidden;border-radius:12px!important}
+html body #page-expenses .expense-history .panelhead{padding:12px 16px!important;min-height:0!important}
+html body #page-expenses .expense-history .panelhead h3{font-size:14px!important;margin:0!important}
+html body #page-expenses .expense-history .panelbody{padding:12px 16px!important}
+html body #expenseDates:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,190px))!important;gap:10px!important;justify-content:start!important}
+html body #expenseDates[hidden]{display:none!important}
+html body #expenseDates .field{min-width:0!important;margin:0!important;gap:4px!important}
+html body #expenseDates label{font-size:12px!important;margin-bottom:3px!important}
+html body #expenseDates input{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:34px!important;min-height:34px!important;padding:5px 9px!important;font-size:12px!important;border-radius:8px!important}
+html body #expenseStatus{font-size:12px!important;margin:8px 0 0!important;line-height:1.4!important}
+html body #page-expenses .expense-history .tablewrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+html body #page-expenses .expense-history table{width:100%!important;min-width:720px!important;border-collapse:collapse!important}
+html body #page-expenses .expense-history th{font-size:10px!important;padding:9px 10px!important;background:#fcf1f4!important;color:#8d2441!important;white-space:nowrap!important}
+html body #page-expenses .expense-history td{font-size:12px!important;padding:8px 10px!important;line-height:1.4!important;vertical-align:middle!important}
+html body #page-expenses .expense-history td:nth-child(4){font-weight:650!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+html body #page-expenses .expense-history tbody tr:hover td{background:#fff8fa!important;color:#263142!important}
+html body #expenseRows .btn{min-height:28px!important;padding:4px 9px!important;font-size:11px!important;border-radius:7px!important}
+@media(max-width:600px){html body #page-expenses .expense-history .panelhead,html body #page-expenses .expense-history .panelbody{padding:10px 12px!important}html body #expenseDates:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}html body #expenseDates input{min-height:38px!important}html body #expenseRows .btn{min-height:36px!important}}
+</style>
+<style id="mps-supplier-table-compact-final">
+html body #page-suppliers .panel{min-width:0!important;min-height:0!important;height:auto!important;padding-bottom:0!important}
+html body #page-suppliers .tablewrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;border-radius:12px!important}
+html body #page-suppliers table{width:100%!important;min-width:680px!important;border-collapse:collapse!important;table-layout:auto!important}
+html body #page-suppliers table thead th{padding:9px 12px!important;font-size:10px!important;line-height:1.35!important;letter-spacing:.07em!important;white-space:nowrap!important;background:#fae9ed!important;color:#a51d35!important}
+html body #page-suppliers table tbody tr{height:auto!important;min-height:0!important}
+html body #page-suppliers table tbody td{padding:7px 12px!important;height:auto!important;min-height:0!important;font-size:12px!important;line-height:1.4!important;vertical-align:middle!important;overflow-wrap:anywhere}
+html body #page-suppliers table tbody td b{font-size:12px!important;font-weight:650!important}
+html body #page-suppliers table tbody tr:hover td,html body #page-suppliers table tbody tr:focus-within td{background:#fff5f7!important;color:#303847!important}
+html body #page-suppliers .supplier-icon-actions{gap:6px!important}
+html body #page-suppliers .supplier-icon-btn{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;border-radius:8px!important;box-shadow:0 1px 4px #2029380d!important}
+html body #page-suppliers .supplier-icon-btn svg{width:16px!important;height:16px!important}
+@media(max-width:620px){html body #page-suppliers table tbody td{padding:7px 9px!important}html body #page-suppliers .supplier-icon-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}}
+</style>
+
+<style id="mps-movements-light-hover-corrected">
+/* Los IDs corresponden a tbody, no a table. */
+html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr,
+html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr > td {
+ background:#fff!important;color:#344054!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;filter:none!important;text-shadow:none!important;
+}
+html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr:is(:hover,:active,:focus,:focus-within,.selected,[aria-selected="true"]),
+html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr:is(:hover,:active,:focus,:focus-within,.selected,[aria-selected="true"]) > td {
+ background:#fff3f5!important;color:#344054!important;-webkit-text-fill-color:currentColor!important;box-shadow:none!important;filter:none!important;
+}
+html body #page-movements :is(#movementsTable,#cashOpsMovementTable) > tr > td[colspan] {background:#fff!important;color:#667085!important;-webkit-text-fill-color:currentColor!important;}
+</style>
+
+<style id="mps-cash-history-compact-final">
+#page-cashHistory .pagehead{gap:8px;margin-bottom:10px}
+#page-cashHistory .panel{border-radius:12px!important;margin-bottom:10px!important}
+#page-cashHistory .panelhead,#page-cashHistory .panelbody{padding:10px 12px!important}
+#page-cashHistory .panelhead h3{font-size:14px!important;margin:0 0 3px!important}
+#page-cashHistory .panelhead p,#page-cashHistory .pagehead p,#cashHistoryRangeLabel{font-size:11px!important;line-height:1.4}
+#page-cashHistory .cash-history-filters{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+#page-cashHistory .field{gap:4px!important;margin:0!important;min-width:0}
+#page-cashHistory .field label{font-size:11px!important}
+#page-cashHistory input[type=date],#page-cashHistory .btn{height:34px!important;min-height:34px!important;padding:5px 10px!important;font-size:12px!important;border-radius:8px!important}
+#page-cashHistory input[type=date]{width:100%;min-width:0;box-sizing:border-box}
+#page-cashHistory .cash-history-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin-bottom:10px!important}
+#page-cashHistory .cash-history-stats .stat{padding:10px 12px!important;min-height:0!important;height:auto!important;border-radius:12px!important;gap:4px!important}
+#page-cashHistory .stathead{font-size:11px!important;margin-bottom:4px!important}
+#page-cashHistory .statvalue{font-size:17px!important;line-height:1.25!important;margin:0!important}
+#page-cashHistory .cash-history-monthly-grid,#page-cashHistory .cash-history-detail-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:8px!important}
+#page-cashHistory .mi-close-simple-card,#page-cashHistory .cash-history-detail-grid>span{padding:9px 10px!important;min-height:0!important;height:auto!important;border-radius:9px!important;gap:4px!important;min-width:0;overflow-wrap:anywhere}
+#page-cashHistory .mi-close-simple-card strong,#page-cashHistory .cash-history-detail-grid b{font-size:15px!important;line-height:1.3!important}
+#page-cashHistory .mi-close-simple-card span,#page-cashHistory .mi-close-simple-card small,#page-cashHistory .cash-history-detail-grid small{font-size:11px!important;line-height:1.4!important}
+#page-cashHistory .cash-history-panel table{min-width:760px!important;width:100%!important}
+#page-cashHistory .cash-history-panel th,#page-cashHistory .cash-history-panel td{padding:8px 10px!important;font-size:12px!important;vertical-align:middle!important;line-height:1.4!important}
+#page-cashHistory .cash-history-panel th{font-size:10px!important;letter-spacing:.04em!important;background:#fae9ec!important;color:#a51c39!important}
+#page-cashHistory .cash-history-panel tbody tr:hover td{background:#fff6f8!important;color:#354155!important}
+#page-cashHistory .cash-history-panel .btn-sm{height:28px!important;min-height:28px!important;padding:3px 9px!important;font-size:11px!important}
+#page-cashHistory .cash-history-detail-row[hidden]{display:none!important}
+@media(max-width:700px){#page-cashHistory .cash-history-filters,#page-cashHistory .cash-history-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-cashHistory input[type=date],#page-cashHistory .btn{height:40px!important;min-height:40px!important}#page-cashHistory .cash-history-monthly-grid,#page-cashHistory .cash-history-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#page-cashHistory .cash-history-panel .tablewrap{overflow-x:auto!important}}
+</style>
 </body>
 </html>
-
 
