@@ -5776,7 +5776,7 @@ function mpsRequestCharts(){
   <div class="repair-month-metric"><span>Compra de repuestos</span><strong id="repairMonthlyPartsCost">$0</strong></div>
  </div>
 </div></div><button class="btn btn-light" id="exportRepairs">⇩ Exportar Excel</button></div>
-<div class="panel"><div class="tablewrap"><table><thead><tr><th>Ingreso</th><th>Cliente</th><th>Equipo</th><th>Marca / modelo</th><th>Problema reportado</th><th>Estado</th><th id="repairAmountHeader">Total del servicio</th><th>Compra de repuesto</th><th>Ganancia</th><th>Acciones</th></tr></thead><tbody id="repairsTable"></tbody></table></div><div class="empty hidden" id="repairsEmpty"><span>🛠</span>No hay equipos registrados. Agrega el primer servicio técnico.</div><div id="repairsPagination" class="repairs-pagination" aria-label="Paginación de servicios técnicos"></div></div>
+<div class="panel repair-card-panel"><div id="repairCards" class="repair-cards"></div><div class="tablewrap repair-legacy-table" hidden><table><thead><tr><th>Ingreso</th><th>Cliente</th><th>Equipo</th><th>Marca / modelo</th><th>Problema reportado</th><th>Estado</th><th id="repairAmountHeader">Total del servicio</th><th>Compra de repuesto</th><th>Ganancia</th><th>Acciones</th></tr></thead><tbody id="repairsTable"></tbody></table></div><div class="empty hidden" id="repairsEmpty"><span>🛠</span>No hay equipos registrados. Agrega el primer servicio técnico.</div><div id="repairsPagination" class="repairs-pagination" aria-label="Paginación de servicios técnicos"></div></div>
 </section>
 
 <style id="mps-movements-custom-dropdown-style">
@@ -6193,7 +6193,31 @@ function registeredName(row, fallback='Usuario') {
 let sb = null, currentUser = null, currentProfile = null, products = [], sales = [], movements = [], suppliers = [], profiles = [], saleItems = [], cancellations = [], salesChart = null, categoryChart = null, saleReports = [], cashOperations = [], serviceCatalog = [], serviceSales = [];
 let serviceCatalogReady = false, serviceSalesReady = false;
 let repairs = [], repairFinancials = [], repairsTableReady = false, repairFinanceReady = false;
-let repairCurrentPage=1; const REPAIRS_PER_PAGE=5;
+let repairLoadError = null, repairLoadPending = false, repairLoadOwner = null, repairLoadSeq = 0;
+async function reloadRepairCards(){
+ const uid=currentUser?.id;if(!uid)return;
+ if(repairLoadPending && repairLoadOwner===uid)return;
+ const seq=++repairLoadSeq; if(repairLoadOwner!==uid){repairs=[];repairFinancials=[];repairsTableReady=false;} repairLoadOwner=uid;repairLoadPending=true;repairLoadError=null;renderRepairs();
+ try{const rr=await sb.from("repairs").select("*").order("created_at",{ascending:false}).limit(2000);if(seq!==repairLoadSeq||currentUser?.id!==uid)return;if(rr.error)throw rr.error;repairs=rr.data||[];repairsTableReady=true;
+ const rf=await sb.from("repair_financials").select("repair_id,service_value,parts_sale_value,parts_cost");if(seq!==repairLoadSeq||currentUser?.id!==uid)return;if(!rf.error){repairFinancials=rf.data||[];repairFinanceReady=true;}else console.warn("Servicio técnico: valores financieros",rf.error);
+ }catch(e){if(seq===repairLoadSeq&&currentUser?.id===uid){repairLoadError=e.message||"Error de conexión";console.error("Servicio técnico:",e);}}finally{if(seq===repairLoadSeq){repairLoadPending=false;if(currentUser?.id===uid)renderRepairs();}}
+}
+let repairCurrentPage=1; let REPAIRS_PER_PAGE=4;
+function repairAdaptivePageSize(){
+ const grid=$('repairCards'); if(!grid||!grid.clientWidth)return REPAIRS_PER_PAGE;
+ const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).filter(x=>/^\d+(?:\.\d+)?px$/.test(x)).length;
+ return Math.max(1,columns)*2;
+}
+let repairGridObserver;
+function observeRepairGrid(){
+ const grid=$('repairCards'); if(!grid||repairGridObserver||!window.ResizeObserver)return;
+ repairGridObserver=new ResizeObserver(()=>{
+  if(!grid.clientWidth)return;
+  const size=repairAdaptivePageSize();
+  if(size!==REPAIRS_PER_PAGE){repairCurrentPage=Math.floor((repairCurrentPage-1)*REPAIRS_PER_PAGE/size)+1;REPAIRS_PER_PAGE=size;renderRepairs();}
+ });
+ repairGridObserver.observe(grid);
+}
 let inventoryCurrentPage=1; const INVENTORY_PER_PAGE=10;
 let cashOperationsReady = false;
 function openCashOperationCart(){
@@ -6289,7 +6313,7 @@ function productCell(p){
 }
 function emptyRow(cols,msg){return `<tr><td colspan="${cols}" style="text-align:center;padding:32px;color:#8b98a9">${esc(msg)}</td></tr>`}
 function showEmpty(id,show){$(id)?.classList.toggle('hidden',!show)}
-function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],expenses:['OPERACIÓN','Salidas de caja'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs')renderRepairs();if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory();if(page==='expenses')loadExpenses()}
+function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],expenses:['OPERACIÓN','Salidas de caja'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs'){renderRepairs();reloadRepairCards();}if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory();if(page==='expenses')loadExpenses()}
 
 let cashHistoryRows=[];
 function cashHistoryMoney(value){return money(Number(value||0))}
@@ -6488,7 +6512,7 @@ async function refreshAll(){
  if(cx.error){cancellations=[];console.warn('No se pudieron consultar las anulaciones. Ejecuta MIPHONE_STORE_CORREGIR_ACUMULADOS.sql en Supabase:',cx.error.message)}
  else cancellations=isAdmin()?(cx.data||[]):(cx.data||[]).map(row=>({sale_id:row.sale_id}));
  if(sr.error){saleReports=[];console.warn('No se pudieron cargar los avisos de venta. Ejecuta el SQL complementario sale_reports_setup.sql en Supabase:',sr.error.message)}else saleReports=sr.data||[];
- repairsTableReady=!rr.error;repairs=rr.data||[];
+ if(!rr.error){repairsTableReady=true;repairs=rr.data||[];repairLoadError=null;}else{repairLoadError=rr.error.message;console.error("Servicio técnico:",rr.error);}
  repairFinanceReady=!rf.error;repairFinancials=rf.data||[];
  if(rf.error)console.warn('No se pudieron cargar los valores financieros de servicio técnico. Revisa los permisos de repair_financials:',rf.error.message);
  cashOperationsReady=!co.error;cashOperations=(co.data||[]).filter(o=>o.operation_type!=='gasto');
@@ -6509,7 +6533,7 @@ function updateRepairProfitPreview(){const total=parseCOP($('rPrice')?.value||0)
 function renderRepairs(){
  const count=s=>repairs.filter(r=>r.status===s).length;
  if($('repairReceived'))$('repairReceived').textContent=count('recibido');if($('repairInProcess'))$('repairInProcess').textContent=count('en_proceso')+count('espera_repuesto');if($('repairReady'))$('repairReady').textContent=count('listo');if($('repairDelivered'))$('repairDelivered').textContent=count('entregado');
- const note=$('repairSetupNote');if(note){note.style.display=repairsTableReady?'none':'block';if(!repairsTableReady)note.innerHTML='Para activar el módulo de servicio técnico, ejecuta <b>myihonestore_servicio_tecnico.sql</b> en Supabase → SQL Editor. Este módulo usa una tabla nueva y no modifica tus productos ni ventas.'}
+ const note=$('repairSetupNote');if(note){note.style.display='none';}
  const financeNote=$('repairFinanceSetupNote');if(financeNote)financeNote.style.display=isAdmin()&&!repairFinanceReady?'block':'none';
  document.querySelectorAll('.admin-only-repair-finance').forEach(el=>el.classList.remove('hidden'));
  const q=($('repairSearch')?.value||'').toLowerCase(),st=$('repairStatusFilter')?.value||'';
@@ -6521,16 +6545,26 @@ function renderRepairs(){
  if($('repairMonthlyProfit'))$('repairMonthlyProfit').textContent=money(monthlyProfit);
  if($('repairMonthlyPartsCost'))$('repairMonthlyPartsCost').textContent=money(monthlyPartsCost);
  const list=repairs.filter(r=>(!q||[r.customer_name,r.customer_phone,r.device_type,r.brand,r.model,r.serial_number,r.issue_reported].some(v=>String(v||'').toLowerCase().includes(q)))&&(!st||r.status===st));
+ observeRepairGrid();
+ const adaptiveSize=repairAdaptivePageSize();
+ if(adaptiveSize!==REPAIRS_PER_PAGE){repairCurrentPage=Math.floor((repairCurrentPage-1)*REPAIRS_PER_PAGE/adaptiveSize)+1;REPAIRS_PER_PAGE=adaptiveSize;}
  const totalPages=Math.max(1,Math.ceil(list.length/REPAIRS_PER_PAGE));
  repairCurrentPage=Math.min(Math.max(1,repairCurrentPage),totalPages);
  const pageStart=(repairCurrentPage-1)*REPAIRS_PER_PAGE;
  const pageRows=list.slice(pageStart,pageStart+REPAIRS_PER_PAGE);
- $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span></td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}" aria-label="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Eliminar registro" aria-label="Eliminar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0);
+ $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span></td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}" aria-label="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Eliminar registro" aria-label="Eliminar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0||!!repairLoadError);const empty=$('repairsEmpty');if(empty){empty.textContent=repairLoadPending?'Consultando equipos registrados…':repairLoadError?'No se pudieron consultar los equipos: '+repairLoadError:!repairsTableReady?'Pendiente de consultar los equipos.':repairs.length?'No hay equipos que coincidan con los filtros.':'No hay equipos registrados. Agrega el primer servicio técnico.';}
+ $('repairCards').innerHTML=pageRows.map(r=>{
+ const status=esc(r.status||'recibido'), id=esc(r.id), device=[r.brand,r.model].filter(Boolean).join(' ')||r.device_type||'Equipo';
+ const phone=String(r.customer_phone||'').replace(/\D/g,''); const normalized=phone.length===10?'57'+phone:phone;
+ const wa=/^57\d{10}$/.test(normalized)?`<a class="rc-action rc-wa" href="https://wa.me/${normalized}" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5A8 8 0 1 1 20 11.5Z"/></svg></a>`:'';
+ const computer=/comput|port.til|laptop/i.test(r.device_type||'');
+ return `<article class="rc-card rc-${status}"><header class="rc-head"><span class="rc-device"><svg viewBox="0 0 24 24">${computer?'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/>':'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'}</svg></span><div><strong>${esc(device)}</strong><small>${esc(r.device_type||'')}</small></div></header><span class="rc-status">${repairStatusLabels[r.status]||status}</span><div class="rc-info"><small>Cliente</small><b>${esc(r.customer_name||'—')}</b><small>Trabajo solicitado</small><span>${esc(r.issue_reported||'—')}</span><small>Entrega: ${esc(r.promised_at?repairDateFmt(r.promised_at):'Por definir')}</small><small>Total del servicio</small><strong class="rc-price">${money(repairServiceValue(r)||r.price||0)}</strong><small>Compra: ${money(repairPartsCost(r.id))} · Ganancia: ${money(repairProfit(r))}</small></div><footer class="rc-actions">${wa}<button type="button" class="rc-action" data-edit-repair="${id}" title="Editar / detalles" aria-label="Editar / detalles"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button><button type="button" class="rc-action" data-edit-repair="${id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="rc-action rc-delete" data-delete-repair="${id}" title="Eliminar" aria-label="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</footer></article>`;
+ }).join('');
  const pager=$('repairsPagination');
  if(pager){
   if(list.length>REPAIRS_PER_PAGE){
-   const visiblePages=Array.from({length:Math.min(4,totalPages)},(_,i)=>i+1);
-   if(repairCurrentPage>4&&!visiblePages.includes(repairCurrentPage))visiblePages.push(repairCurrentPage);
+   const firstPage=Math.max(1,Math.min(repairCurrentPage-1,totalPages-3));
+   const visiblePages=Array.from({length:Math.min(4,totalPages)},(_,i)=>firstPage+i);
    pager.innerHTML=`<div class="repairs-pagination-info">Mostrando ${pageStart+1}–${Math.min(pageStart+REPAIRS_PER_PAGE,list.length)} de ${list.length} servicios</div><div class="repairs-pagination-buttons">${repairCurrentPage>1?`<button type="button" data-repair-page="${repairCurrentPage-1}">Anterior</button>`:''}${visiblePages.map(n=>`<button type="button" data-repair-page="${n}" class="${n===repairCurrentPage?'active':''}" aria-current="${n===repairCurrentPage?'page':'false'}">${n}</button>`).join('')}${repairCurrentPage<totalPages?`<button type="button" data-repair-page="${repairCurrentPage+1}">Siguiente</button>`:''}</div>`;
   }else pager.innerHTML='';
  }
@@ -15251,6 +15285,38 @@ html body #saleModal #saleInlineMatches .mps-inline-price{font-size:12px!importa
 })();
 </script>
 
+<style id="repair-cards-responsive-final">
+#page-repairs .repair-legacy-table{display:none!important}
+#page-repairs .repair-card-panel{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+#page-repairs .repair-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:14px;align-items:stretch}
+#page-repairs .rc-card{--rc-soft:#eaf0ff;--rc-tone:#4059a5;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px;background:#fff!important;color:#202632!important;border:1px solid #e1e5eb;border-radius:18px;box-shadow:0 4px 16px #17203308;overflow:hidden}
+#page-repairs .rc-en_proceso{--rc-soft:#fff4dc;--rc-tone:#946715}#page-repairs .rc-listo{--rc-soft:#e5f5eb;--rc-tone:#237a53}#page-repairs .rc-entregado{--rc-soft:#f1e9fa;--rc-tone:#8051a6}#page-repairs .rc-espera_repuesto{--rc-soft:#f6efdb;--rc-tone:#80601b}#page-repairs .rc-devuelto_cliente,#page-repairs .rc-no_reparado{--rc-soft:#ffe5e9;--rc-tone:#a52c42}
+#page-repairs .rc-head{display:flex;align-items:center;gap:10px;width:100%;min-width:0}#page-repairs .rc-head div{min-width:0}#page-repairs .rc-head strong{display:block;font-size:15px;overflow-wrap:anywhere;color:#202632!important}#page-repairs .rc-head small,#page-repairs .rc-info small{display:block;color:#667085!important;font-size:11px;overflow-wrap:anywhere}#page-repairs .rc-device{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--rc-soft);color:var(--rc-tone)}#page-repairs .rc-card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#page-repairs .rc-status{margin:10px 0;padding:5px 8px;border-radius:8px;background:var(--rc-soft);color:var(--rc-tone);font-size:11px;font-weight:700;overflow-wrap:anywhere}#page-repairs .rc-info{width:100%;border-top:1px solid #e7e9ee;padding:12px 0;display:grid;gap:6px;flex:1;overflow-wrap:anywhere;font-size:13px}#page-repairs .rc-info b,#page-repairs .rc-info span{color:#202632!important}#page-repairs .rc-price{font-size:20px;color:#202632!important;overflow-wrap:anywhere}#page-repairs .rc-actions{display:flex;justify-content:space-between;gap:2px;width:100%;border-top:1px solid #e7e9ee;padding-top:8px}#page-repairs .rc-action{display:grid;place-items:center;flex:1;min-width:0;min-height:36px;background:transparent!important;color:#64748b!important;border-radius:8px;border:0;padding:3px}#page-repairs .rc-action:hover{background:var(--rc-soft)!important;color:var(--rc-tone)!important}#page-repairs .rc-wa{color:#168354!important}#page-repairs .rc-delete{color:#c43b4e!important}
+@media(max-width:760px){#page-repairs .repair-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-repairs .rc-card{padding:10px;border-radius:14px}#page-repairs .rc-head{gap:6px}#page-repairs .rc-device{width:30px;height:34px;border-radius:9px}#page-repairs .rc-head strong{font-size:12px}#page-repairs .rc-price{font-size:16px}#page-repairs .rc-info{font-size:12px}#page-repairs .rc-card svg{width:17px;height:17px}}
+</style>
+<style id="repair-cards-compact-final">
+#page-repairs .repair-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:9px;justify-content:start}
+#page-repairs .rc-card{padding:10px;border-radius:13px;line-height:1.25}
+#page-repairs .rc-head{gap:7px}
+#page-repairs .rc-device{width:30px;height:30px;border-radius:9px}
+#page-repairs .rc-head strong{font-size:13px}
+#page-repairs .rc-head small,#page-repairs .rc-info small{font-size:10px;line-height:1.25}
+#page-repairs .rc-status{margin:6px 0;padding:3px 6px;font-size:10px}
+#page-repairs .rc-info{padding:7px 0;gap:3px;font-size:11px;flex:0 0 auto;line-height:1.3}
+#page-repairs .rc-price{font-size:16px;line-height:1.2}
+#page-repairs .rc-actions{padding-top:4px;margin-top:auto}
+#page-repairs .rc-action{min-height:32px;padding:2px}
+#page-repairs .rc-card svg{width:16px;height:16px}
+
+@media(max-width:760px){#page-repairs .repair-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:7px}#page-repairs .rc-card{padding:8px;max-width:none}#page-repairs .rc-head strong{font-size:12px}#page-repairs .rc-device{width:27px;height:27px}#page-repairs .rc-info{font-size:11px}#page-repairs .rc-action{min-height:34px}}
+</style>
+<style id="repair-card-status-background">
+#page-repairs .rc-card{background:var(--rc-soft)!important;border-color:color-mix(in srgb,var(--rc-tone) 22%,var(--rc-soft))!important}
+#page-repairs .rc-espera_repuesto{--rc-soft:#ffecd9;--rc-tone:#a65c24}
+#page-repairs .rc-card .rc-device,#page-repairs .rc-card .rc-status{background:color-mix(in srgb,var(--rc-tone) 12%,var(--rc-soft))!important;color:var(--rc-tone)!important}
+#page-repairs .rc-card .rc-info,#page-repairs .rc-card .rc-actions{border-color:color-mix(in srgb,var(--rc-tone) 19%,var(--rc-soft))!important}
+#page-repairs .rc-card .rc-action:hover{background:color-mix(in srgb,var(--rc-tone) 12%,var(--rc-soft))!important}
+</style>
 </body>
 </html>
 
