@@ -6838,10 +6838,7 @@ function renderDashboard(){
  const cashCommissions=serviceCommissions+operationCommissions;
  const salesAmount=productSalesAmount+serviceSalesAmount+cashNetAmount;
  $('statProducts').textContent=products.length.toLocaleString('es-CO');$('statValue').textContent=isAdmin()?money(value):'—';$('statLow').textContent=low.length.toLocaleString('es-CO');$('statSales').textContent=money(salesAmount);$('statSalesCount').textContent=`Productos: ${money(productSalesAmount)} · Servicios: ${money(serviceSalesAmount)} · ${todays.length} venta(s) y ${todaysServiceSales.length} servicio(s)`;
- // Monto operado neto: conserva el valor cobrado al cliente y descuenta únicamente el costo pagado a la plataforma.
- const cashOperationsNetToday=cashToday.reduce((sum,x)=>sum+Math.max(0,Number(x.amount||0)-Number(x.cost||0)),0);
- if($('cashOpsAmountToday'))$('cashOpsAmountToday').textContent=money(cashOperationsNetToday);
- if($('cashOpsCommissionToday'))$('cashOpsCommissionToday').textContent=money(cashCommissions);
+ renderServiceDailyTotals();
  renderRecentProductsPage();
  $('alertCount').textContent=`${low.length} alerta${low.length===1?'':'s'}`;renderInventoryAlertPage(low);
  drawSalesChart();
@@ -7335,10 +7332,13 @@ function renderCashOperations(){
   if($('cashOpsTable'))$('cashOpsTable').innerHTML=rows;
   if($('cashOpsMovementTable'))$('cashOpsMovementTable').innerHTML=rows;
   showEmpty('cashOpsEmpty',list.length===0);showEmpty('cashOpsMovementEmpty',list.length===0);
+  renderServiceDailyTotals();
+}
+function renderServiceDailyTotals(){
   const dailyToday=todayKeyBogota();
   const dailyCash=cashOperations.filter(o=>dateKeyBogota(o.created_at)===dailyToday);
   const dailyServices=serviceSales.filter(s=>dateKeyBogota(s.created_at)===dailyToday);
-  const dailyAmount=dailyCash.reduce((sum,o)=>sum+Number(o.amount||0),0)+dailyServices.reduce((sum,s)=>sum+Math.max(0,Number(s.amount||0)-Number(s.cost||0)),0);
+  const dailyAmount=dailyCash.reduce((sum,o)=>sum+Math.max(0,Number(o.amount||0)-Number(o.cost??o.commission??0)),0)+dailyServices.reduce((sum,s)=>sum+Math.max(0,Number(s.amount||0)-Number(s.cost||0)),0);
   const dailyCommission=dailyCash.reduce((sum,o)=>sum+Number(o.commission||0),0)+dailyServices.reduce((sum,s)=>sum+Number(s.cost||0),0);
   if($('cashOpsAmountToday'))$('cashOpsAmountToday').textContent=money(dailyAmount);
   if($('cashOpsCommissionToday'))$('cashOpsCommissionToday').textContent=money(dailyCommission);
@@ -15483,7 +15483,7 @@ html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform :is(sp
    if(work.has('products')||work.has('catalog')||work.has('categories')){renderProducts();renderServiceCatalog();const a=$('saleProduct')?.value,b=$('moveProduct')?.value;populateProductSelects();if(a&&Array.from($('saleProduct').options).some(o=>o.value===a))$('saleProduct').value=a;if(b&&Array.from($('moveProduct').options).some(o=>o.value===b))$('moveProduct').value=b;updateSaleCalc();}
    if(work.has('suppliers')){renderSuppliers();if($('pBrand'))populateProductSupplierSelect($('pBrand').value)}
    if(work.has('movements'))renderMovements();if(work.has('operations')){renderCashOperations();if(lastSelectedPage==='expenses')await loadExpenses()}
-   if(work.has('services'))renderServiceSales();if(work.has('repairs'))renderRepairs();
+   if(work.has('services')){renderServiceSales();renderCashOperations();}if(work.has('repairs'))renderRepairs();
    renderDashboard();if(lastSelectedPage==='reports'&&isAdmin())renderReports();if(work.has('cash')&&lastSelectedPage==='cashHistory'&&isAdmin())await loadCashHistory();
   }catch(e){if(valid())work.forEach(g=>dirty.add(g));console.warn('Sincronización pendiente',e?.message)}finally{busy=false}
  }
