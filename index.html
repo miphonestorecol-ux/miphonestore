@@ -6127,7 +6127,7 @@ function mpsRequestCharts(){
 <section class="mi-cash-live" aria-label="Apertura y cierre de caja">
 <div class="mi-cash-open-panel">
 <h3>Estado de tu caja</h3><div id="miCashStatus" class="mi-cash-status">Consultando caja...</div>
-<div id="miCashOpenForm" class="mi-cash-fields" hidden><p class="mi-cash-base">Apertura automática con la próxima venta o servicio. Base inicial: $0.</p></div>
+<div id="miCashOpenForm" class="mi-cash-fields" hidden><p class="mi-cash-base">Apertura automática diaria al ingresar. Base inicial: $0.</p></div>
 <div id="miCashCloseForm" class="mi-cash-fields" hidden>
 <div class="mi-cash-base" id="miCashOpeningInfo"></div>
 <div id="miCloseSummary" class="mi-close-simple-summary" aria-live="polite">
@@ -6137,9 +6137,9 @@ function mpsRequestCharts(){
 </div>
 <button class="cash-close-calculate" id="miCloseCashBtn" type="button">Cerrar caja</button></div>
 </div>
-<div aria-live="polite" class="mi-tool-result cash-close-result" id="miCloseResult">La caja se abrirá automáticamente con la próxima venta o servicio.</div>
+<div aria-live="polite" class="mi-tool-result cash-close-result" id="miCloseResult">La caja se abrirá automáticamente al ingresar, si corresponde.</div>
 </section>
-<p class="cash-close-note">La caja es compartida entre administrador y empleado. Se abre automáticamente con la primera venta o servicio y se cierra manualmente. Las salidas requieren una caja abierta.</p>
+<p class="cash-close-note">La caja es compartida entre administrador y empleado. Se abre automáticamente al ingresar y se cierra manualmente. No se reabre el mismo día. Las salidas requieren una caja abierta.</p>
 </div>
 </div>
 <div hidden="" id="miReceiptPrint"></div>
@@ -6393,6 +6393,7 @@ async function loadAppInternal(){
  try{
   const namesPromise=Promise.resolve(sb.from('profiles').select('id,full_name')).catch(error=>({error}));
   const {data:profile,error}=await sb.from('profiles').select('*').eq('id',user.id).single();if(error)throw error;currentProfile=profile;
+  window.miDailyCashStart?.();
    // Consultar nombres vigentes del equipo para que los historiales usen profiles.full_name.
    try{
     const {data:namesData,error:namesError}=await namesPromise;
@@ -8593,6 +8594,18 @@ document.addEventListener('click', function(e){
  const byId=id=>document.getElementById(id);
  const fmt=n=>money(Number(n)||0);
  let activeCashRegister=null,loading=false,syncTimer=null;
+ let cashChannel=null,cashUser=null,cashDay=null,cashState='',cashPending=false;
+ const bogotaDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ function startDailyCash(){
+  if(!currentUser||!currentProfile||!sb)return;
+  if(cashUser!==currentUser.id){
+   if(cashChannel)sb.removeChannel(cashChannel);
+   cashUser=currentUser.id;cashDay=null;cashState='';activeCashRegister=null;
+   cashChannel=sb.channel('mi-caja-diaria').on('postgres_changes',{event:'*',schema:'public',table:'cajas'},()=>loadMyCashRegister()).subscribe();
+  }
+  loadMyCashRegister();
+ }
+ window.miDailyCashStart=startDailyCash;
 
  function renderCashSummary(data){
   // El renglón principal representa únicamente efectivo:
@@ -8638,31 +8651,45 @@ document.addEventListener('click', function(e){
   }catch(_){}
  }
  async function loadMyCashRegister(){
-  if(typeof sb==='undefined'||!sb||typeof currentUser==='undefined'||!currentUser||loading)return;
+  if(!sb||!currentUser||!currentProfile)return;
+  if(loading){cashPending=true;return;}
   loading=true;
+  const uid=currentUser.id;
   try{
+   const day=bogotaDay();
    const {data,error}=await sb.from('cash_registers').select('*').eq('status','open').order('opened_at',{ascending:false}).limit(1).maybeSingle();
    if(error)throw error;
+   if(currentUser?.id!==uid)return;
    activeCashRegister=data||null;
+   if(activeCashRegister){cashState=bogotaDayOf(activeCashRegister.opened_at)===day?'open':'previous';cashDay=day;}
+   else if(cashDay!==day||cashState!=='closed'){
+    const result=await sb.rpc('open_my_cash_register',{p_opening_amount:0,p_shift_name:'Diario',p_notes:'Apertura automática al ingresar'});
+    if(currentUser?.id!==uid)return;
+    if(result.error){
+     const msg=result.error.message||'';
+     if(msg.includes('ya fue cerrada por hoy')){cashState='closed';cashDay=day;}
+     else if(msg.includes('día anterior')){cashState='previous';cashDay=day;}
+     else throw result.error;
+    }else{activeCashRegister=Array.isArray(result.data)?result.data[0]:result.data;if(!activeCashRegister?.id)throw new Error('No se recibió la caja abierta.');cashState='open';cashDay=day;}
+   }
    const status=byId('miCashStatus'),open=byId('miCashOpenForm'),close=byId('miCashCloseForm');
    if(activeCashRegister){
-    status.textContent='Caja compartida abierta · '+(activeCashRegister.shift_name||'Diaria');
+    status.textContent=cashState==='previous'?'Caja del día anterior · Debes cerrarla antes de continuar':'Caja compartida abierta · '+(activeCashRegister.shift_name||'Diaria');
     open.hidden=true;close.hidden=false;
     byId('miCashOpeningInfo').textContent='Base inicial: $0 · Apertura: '+dateFmt(activeCashRegister.opened_at)+' · Abierta por: '+(activeCashRegister.opened_by_name||'Usuario');
-    try{await refreshCashSummary({useCache:false})}catch(summaryError){console.error('No se pudo actualizar el resumen de caja:',summaryError);toast('No se pudieron cargar los valores del día: '+(summaryError.message||summaryError),true)}
+    if(byId('miToolsModal')?.classList.contains('open'))try{await refreshCashSummary({useCache:false})}catch(e){console.warn('Resumen de caja:',e)}
    }else{
-    status.textContent='Caja cerrada · Apertura automática';
+    status.textContent=cashState==='closed'?'Caja cerrada por hoy · Apertura mañana':'Debes cerrar la caja del día anterior.';
     open.hidden=false;close.hidden=true;
-    // No borrar el comprobante recién generado: el empleado también debe poder verlo
-    // después de que loadMyCashRegister detecta que la caja ya quedó cerrada.
-    const closeResult=byId('miCloseResult');
-    if(closeResult && !closeResult.querySelector('.mi-close-receipt')){
-     closeResult.textContent='La próxima venta o servicio abrirá la caja automáticamente.';
-    }
+    open.querySelector('p').textContent=status.textContent;
+    const receipt=byId('miCloseResult');
+    if(receipt&&!receipt.querySelector('.mi-close-receipt'))receipt.textContent=status.textContent;
    }
-  }catch(e){byId('miCashStatus').textContent='No se pudo consultar la caja: '+(e.message||e)}
-  finally{loading=false}
+  }catch(e){activeCashRegister=null;cashState='';byId('miCashStatus').textContent='No se pudo consultar la caja: '+(e.message||e);byId('miCashCloseForm').hidden=true;}
+  finally{loading=false;if(cashPending){cashPending=false;setTimeout(loadMyCashRegister,500);}}
  }
+ function bogotaDayOf(value){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));}
+
  function confirmCashClose(){
   return new Promise(resolve=>{
    const previous=document.getElementById('miCashConfirmOverlay');
@@ -8744,7 +8771,8 @@ document.addEventListener('click', function(e){
  byId('miCloseCashBtn')?.addEventListener('click',closeCash);
  byId('miToolsModal')?.addEventListener('click',e=>{if(e.target===byId('miToolsModal')){byId('miToolsModal').classList.remove('open');byId('miToolsModal').setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadMyCashRegister()});
- window.addEventListener('focus',loadMyCashRegister);
+ window.addEventListener('focus',startDailyCash);
+ window.addEventListener('online',startDailyCash);
  // El manejador de apertura visual dispara este evento incluso cuando otro listener
  // intercepta el clic del menú; así se consulta la caja apenas se abre el modal.
  document.addEventListener('mi-phone-store:cash-opened',()=>{
@@ -8756,7 +8784,9 @@ document.addEventListener('click', function(e){
  // Mientras el cuadre está abierto, refresca cada 4 segundos. En segundo plano
  // conserva una comprobación ligera cada 30 segundos.
  syncTimer=setInterval(()=>{
-  if(typeof currentUser==='undefined'||!currentUser||typeof sb==='undefined'||!sb||document.hidden)return;
+  if(!currentUser){if(cashChannel&&sb)sb.removeChannel(cashChannel);cashChannel=null;cashUser=null;cashDay=null;cashState='';activeCashRegister=null;return;}
+  if(!sb||document.hidden)return;
+  if(cashUser!==currentUser.id){startDailyCash();return;}
   const modal=byId('miToolsModal');
   const isOpen=!!modal&&modal.classList.contains('open');
   if(isOpen){if(!loading)loadMyCashRegister()}
