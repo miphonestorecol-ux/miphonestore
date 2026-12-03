@@ -16325,15 +16325,16 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
  function render(card){
   const admin=!!currentUser && currentProfile?.role==='admin';
   const employee=!!currentUser && currentProfile?.role==='employee';
-  const visible=admin||(employee&&card.revealed);
+  const toggleable=card.button.id==='expectedCashToggle'||card.button.id==='statSalesToggle';
+  const visible=toggleable?((admin||employee)&&card.revealed):admin;
   card.value.hidden=card.note.hidden=!visible;
-  card.button.disabled=!employee;
+  card.button.disabled=!(toggleable&&(admin||employee));
   card.button.setAttribute('aria-expanded',String(visible));
-  card.button.setAttribute('aria-label',admin?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
-  card.button.title=admin?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
+  card.button.setAttribute('aria-label',!toggleable?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
+  card.button.title=!toggleable?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
  }
  window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[3].note.textContent='Total registrado hoy';};
- cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&currentProfile?.role==='employee'){const reveal=!card.revealed;cards.forEach(other=>{other.revealed=other===card&&reveal;render(other);});}});render(card);});
+ cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&['admin','employee'].includes(currentProfile?.role)&&['expectedCashToggle','statSalesToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
 })();
 </script>
 <style id="dashboard-privacy-centered">
