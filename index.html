@@ -6012,8 +6012,8 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="field full"><label>Diagnóstico técnico</label><textarea id="rDiagnosis" maxlength="3000" placeholder="Causa identificada o pruebas realizadas" rows="2"></textarea></div>
 
 <div class="field"><label>Estado del servicio *</label><select id="rStatus" required=""><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Garantía</option><option value="no_reparado">No Reparado</option></select></div>
-<div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
-<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Valor que le costó al negocio comprarlo.</small></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Total del servicio − costo de compra del repuesto.</small></div></div></div>
+<div class="field" id="rWarrantyWrap" style="display:none"><label for="rWarrantyDays">Garantía del servicio *</label><select id="rWarrantyDays" disabled><option value="30">30 días</option><option value="60">60 días</option><option value="90" selected>90 días</option><option value="180">180 días</option><option value="365">1 año</option><option value="custom">Personalizada</option></select></div><div class="field" id="rWarrantyCustomWrap" hidden><label for="rWarrantyCustom">Cantidad de días *</label><input id="rWarrantyCustom" inputmode="numeric" type="number" min="1" max="36500" step="1" placeholder="Ej. 120" disabled></div><div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
+<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div></div></div>
 <div class="field full"><label>Observaciones adicionales</label><textarea id="rNotes" maxlength="2000" placeholder="Estado físico al recibirlo, accesorios entregados, garantía, etc." rows="2"></textarea></div>
 <div class="field full" id="returnObservationWrap" style="display:none"><label>Motivo de garantía *</label><textarea id="rReturnObservation" maxlength="1500" placeholder="Explique el motivo de la garantía y qué problema presenta el equipo." rows="3"></textarea><small class="muted">Esta observación quedará guardada en el servicio para que el técnico pueda consultarla.</small></div>
 <div class="field full" id="adminReturnObservationView" style="display:none"><label>Motivo de garantía (registrado por el empleado)</label><textarea aria-readonly="true" id="rAdminReturnObservation" placeholder="El empleado aún no ha registrado un motivo." readonly="" rows="3"></textarea><small class="muted">Solo lectura: muestra el motivo guardado por el empleado en este servicio.</small></div>
@@ -6209,6 +6209,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_-eW11R8ujkgFtf05PnZXTQ_tRUXvBDZ";
 function conectarSupabaseEspanol(url,key){
  const client=window.supabase.createClient(url,key);
  const mapa={"tablas":{"cash_operations":"operaciones_caja","cash_register_closures":"cierres_caja","cash_registers":"cajas","financial_operations":"operaciones_financieras","inventory_categories":"categorias_inventario","pos_held_sales":"ventas_en_espera","products":"productos","profiles":"perfiles","repair_financials":"finanzas_reparaciones","repairs":"reparaciones","sale_cancellation_adjustments":"ajustes_anulaciones","sale_cancellations":"anulaciones_ventas","sale_items":"detalle_ventas","sale_reports":"reportes_ventas","sales":"ventas","service_catalog":"catalogo_servicios","service_sales":"ventas_servicios","stock_movements":"movimientos_inventario","suppliers":"proveedores"},"columnas":{"id":"id","operation_type":"tipo_operacion","platform":"plataforma","amount":"monto","commission":"comision","customer_name":"nombre_cliente","reference":"referencia","notes":"notas","created_by":"creado_por","created_by_name":"nombre_creador","created_at":"fecha_creacion","cash_register_id":"id_caja","direction":"direccion","cash_effect":"efecto_caja","payment_method":"metodo_pago","cost":"costo","closed_by":"cerrado_por","closed_by_name":"nombre_usuario_cierre","cash_sales":"ventas_efectivo","transfer_sales":"ventas_transferencia","cash_services":"servicios_efectivo","transfer_services":"servicios_transferencia","cash_operations_in":"entradas_efectivo","cash_operations_out":"salidas_efectivo","digital_operations_in":"entradas_digitales","digital_operations_out":"salidas_digitales","commissions":"comisiones","expected_cash":"efectivo_esperado","counted_cash":"efectivo_contado","difference":"diferencia","closing_notes":"notas_cierre","closed_at":"fecha_cierre","card_sales":"ventas_tarjeta","card_services":"servicios_tarjeta","user_id":"id_usuario","opened_by":"abierto_por","opened_by_name":"nombre_usuario_apertura","status":"estado","opening_amount":"monto_apertura","shift_name":"nombre_turno","opening_notes":"notas_apertura","opened_at":"fecha_apertura","channel":"canal","account_name":"nombre_cuenta","gain_amount":"valor_ganancia","name":"nombre","is_default":"es_predeterminado","is_active":"es_activo","updated_at":"fecha_actualizacion","cart":"carrito","version":"version","sku":"sku","category":"categoria","brand":"marca","cost_price":"precio_costo","sale_price":"precio_venta","stock":"existencias","min_stock":"existencias_minimas","image_url":"url_imagen","description":"descripcion","full_name":"nombre_completo","role":"rol","repair_id":"id_reparacion","parts_cost":"costo_repuestos","service_value":"valor_servicio","parts_sale_value":"valor_venta_repuestos","device_type":"tipo_dispositivo","model":"modelo","serial_number":"numero_serie","customer_phone":"telefono_cliente","received_at":"fecha_recepcion","promised_at":"fecha_prometida","delivered_at":"fecha_entrega","issue_reported":"falla_reportada","diagnosis":"diagnostico","work_done":"trabajo_realizado","price":"precio","cancellation_id":"id_anulacion","sale_id":"id_venta","original_cash_register_id":"id_caja_original","sale_number":"numero_venta","reason":"motivo","refund_status":"estado_reembolso","canceled_by":"anulado_por","canceled_by_name":"nombre_usuario_anulacion","product_id":"id_producto","product_name_snapshot":"nombre_producto_historico","sku_snapshot":"sku_historico","quantity":"cantidad","unit_price":"precio_unitario","unit_cost":"costo_unitario","line_total":"total_linea","product_sku_snapshot":"sku_producto_historico","planned_date":"fecha_programada","note":"nota","reviewed_at":"fecha_revision","reviewed_by":"revisado_por","total":"total","barcode":"codigo_barras","active":"activo","provider":"proveedor","service_id":"id_servicio","service_name":"nombre_servicio","transaction_id":"id_transaccion","movement_type":"tipo_movimiento","stock_after":"existencias_posteriores","contact_name":"nombre_contacto","phone":"telefono","email":"correo"},"funciones":{"admin_delete_sale_restore_stock":"eliminar_venta_restaurar_inventario","admin_list_user_emails":"listar_correos_usuarios","admin_save_repair_financials":"guardar_finanzas_reparacion_admin","admin_update_user_role":"actualizar_rol_usuario","attach_open_cash_register":"asociar_caja_abierta","cancel_sale_multi":"anular_venta","close_cash_register_secure":"cerrar_caja_segura","close_my_cash_register":"cerrar_caja_interna","create_inventory_product_secure":"crear_producto_seguro","create_mixed_sale_multi":"crear_venta_mixta","create_sale":"crear_venta","create_sale_multi":"crear_venta_multiple","get_canceled_sale_ids":"consultar_ventas_anuladas","get_products_secure":"consultar_productos_seguro","is_admin":"es_administrador","is_repair_finance_admin":"es_admin_finanzas_reparacion","open_my_cash_register":"abrir_caja","pos_held_sales_touch_updated_at":"actualizar_fecha_venta_espera","preview_cash_register_summary":"consultar_resumen_caja","preview_my_cash_register":"consultar_caja_interna","protect_employee_repair_update":"proteger_actualizacion_reparacion","protect_repair_price_sync":"proteger_sincronizacion_precio","record_stock_movement":"registrar_movimiento_inventario","register_sale_cancellation_adjustment":"registrar_ajuste_anulacion","save_repair_financials":"guardar_finanzas_reparacion","set_repairs_updated_at":"actualizar_fecha_reparacion","validate_service_sale_security":"validar_venta_servicio"}};
+ mapa.columnas.warranty_days="garantia_dias";
  const columnas=mapa.columnas, tablas=mapa.tablas, funciones=mapa.funciones;
  const inverso=Object.fromEntries(Object.entries({...columnas,...tablas}).map(([a,b])=>[b,a]));
  const traducir=(s)=>typeof s==='string'?s.replace(/[A-Za-z_][A-Za-z_0-9]*/g,k=>tablas[k]||columnas[k]||k):s;
@@ -6599,7 +6600,7 @@ async function refreshAll(){
   isAdmin()?sb.from('suppliers').select('*').order('name'):canAddInventory()?sb.from('suppliers').select('id,name').order('name'):Promise.resolve({data:[],error:null}),
   cancellationQuery,
   sb.from('sale_reports').select('*').order('created_at',{ascending:false}).limit(1000),
-  sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at').order('created_at',{ascending:false}).limit(2000),
+  sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').order('created_at',{ascending:false}).limit(2000),
   sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),
   financeQuery,
   sb.from('service_catalog').select('*').order('name'),
@@ -6653,13 +6654,13 @@ function renderRepairs(){
  repairCurrentPage=Math.min(Math.max(1,repairCurrentPage),totalPages);
  const pageStart=(repairCurrentPage-1)*REPAIRS_PER_PAGE;
  const pageRows=list.slice(pageStart,pageStart+REPAIRS_PER_PAGE);
- $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span></td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}" aria-label="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Eliminar registro" aria-label="Eliminar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0||!!repairLoadError);const empty=$('repairsEmpty');if(empty){empty.textContent=repairLoadPending?'Consultando equipos registrados…':repairLoadError?'No se pudieron consultar los equipos: '+repairLoadError:!repairsTableReady?'Pendiente de consultar los equipos.':repairs.length?'No hay equipos que coincidan con los filtros.':'No hay equipos registrados. Agrega el primer servicio técnico.';}
+ $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span>${r.status==='entregado'&&r.warranty_days?`<small style="display:block;margin-top:4px">Garantía: ${Number(r.warranty_days)} días</small>`:''}</td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}" aria-label="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Eliminar registro" aria-label="Eliminar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0||!!repairLoadError);const empty=$('repairsEmpty');if(empty){empty.textContent=repairLoadPending?'Consultando equipos registrados…':repairLoadError?'No se pudieron consultar los equipos: '+repairLoadError:!repairsTableReady?'Pendiente de consultar los equipos.':repairs.length?'No hay equipos que coincidan con los filtros.':'No hay equipos registrados. Agrega el primer servicio técnico.';}
  $('repairCards').innerHTML=pageRows.map(r=>{
  const status=esc(r.status||'recibido'), id=esc(r.id), device=[r.brand,r.model].filter(Boolean).join(' ')||r.device_type||'Equipo';
  const phone=String(r.customer_phone||'').replace(/\D/g,''); const normalized=phone.length===10?'57'+phone:phone;
  const wa=/^57\d{10}$/.test(normalized)?`<a class="rc-action rc-wa" href="https://wa.me/${normalized}" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5A8 8 0 1 1 20 11.5Z"/></svg></a>`:'';
  const computer=/comput|port.til|laptop/i.test(r.device_type||'');
- return `<article class="rc-card rc-${status}"><header class="rc-head"><span class="rc-device"><svg viewBox="0 0 24 24">${computer?'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/>':'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'}</svg></span><div><strong>${esc(device)}</strong><small>${esc(r.device_type||'')}</small></div></header><span class="rc-status">${repairStatusLabels[r.status]||status}</span><div class="rc-info"><small>Cliente</small><b>${esc(r.customer_name||'—')}</b><small>Trabajo solicitado</small><span>${esc(r.issue_reported||'—')}</span><small>Entrega: ${esc(r.promised_at?repairDateFmt(r.promised_at):'Por definir')}</small><small>Total del servicio</small><strong class="rc-price">${money(repairServiceValue(r)||r.price||0)}</strong><small>Compra: ${money(repairPartsCost(r.id))} · Ganancia: ${money(repairProfit(r))}</small></div><footer class="rc-actions">${wa}<button type="button" class="rc-action" data-edit-repair="${id}" title="Editar / detalles" aria-label="Editar / detalles"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button><button type="button" class="rc-action" data-edit-repair="${id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="rc-action rc-delete" data-delete-repair="${id}" title="Eliminar" aria-label="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</footer></article>`;
+ return `<article class="rc-card rc-${status}"><header class="rc-head"><span class="rc-device"><svg viewBox="0 0 24 24">${computer?'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/>':'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'}</svg></span><div><strong>${esc(device)}</strong><small>${esc(r.device_type||'')}</small></div></header><span class="rc-status">${repairStatusLabels[r.status]||status}</span><div class="rc-info">${r.status==='entregado'&&r.warranty_days?`<small>Garantía: ${Number(r.warranty_days)} días</small>`:''}<small>Cliente</small><b>${esc(r.customer_name||'—')}</b><small>Trabajo solicitado</small><span>${esc(r.issue_reported||'—')}</span><small>Entrega: ${esc(r.promised_at?repairDateFmt(r.promised_at):'Por definir')}</small><small>Total del servicio</small><strong class="rc-price">${money(repairServiceValue(r)||r.price||0)}</strong><small>Compra: ${money(repairPartsCost(r.id))} · Ganancia: ${money(repairProfit(r))}</small></div><footer class="rc-actions">${wa}<button type="button" class="rc-action" data-edit-repair="${id}" title="Editar / detalles" aria-label="Editar / detalles"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button><button type="button" class="rc-action" data-edit-repair="${id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="rc-action rc-delete" data-delete-repair="${id}" title="Eliminar" aria-label="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</footer></article>`;
  }).join('');
  const pager=$('repairsPagination');
  if(pager){
@@ -6733,7 +6734,14 @@ function fillRepair(r=null){
    field.min=day;field.max=day;
    field.value=delivered?day:'';
  };
- $('rStatus').onchange=()=>{updateReturnVisibility();updateDeliveryDate();};
+ const warranty=$('rWarrantyDays');
+ const savedDays=Number(r?.warranty_days);
+ const custom=$('rWarrantyCustom');
+ warranty.value=savedDays>0?(['30','60','90','180','365'].includes(String(savedDays))?String(savedDays):'custom'):'90';
+ custom.value=warranty.value==='custom'?String(savedDays):'';
+ const updateWarranty=()=>{const show=$('rStatus').value==='entregado';$('rWarrantyWrap').style.display=show?'':'none';warranty.disabled=!show;warranty.required=show;const manual=show&&warranty.value==='custom';$('rWarrantyCustomWrap').hidden=!manual;custom.disabled=!manual;custom.required=manual;warranty.dispatchEvent(new Event('mps-refresh-select'));};
+ warranty.onchange=updateWarranty;
+ $('rStatus').onchange=()=>{updateReturnVisibility();updateDeliveryDate();updateWarranty();};
  updateReturnVisibility();
  // El empleado puede editar falla reportada, diagnóstico, cualquiera de los estados,
  // fecha prometida, motivo de devolución y valores mediante RPC.
@@ -6756,6 +6764,7 @@ function fillRepair(r=null){
  }
  updateReturnVisibility();
  updateDeliveryDate();
+ updateWarranty();
  $('rProfit').disabled=true;
  if(!isAdmin()){$('rPartsPrice').disabled=true;}
  $('rStatus').setAttribute('aria-label','Estado del servicio');
@@ -6811,6 +6820,11 @@ if(['entregado','no_reparado'].includes(payload.status)){
 }else if(['devuelto_cliente'].includes(payload.status)&&!(id&&!isAdmin()&&previous)&&previous?.status!==payload.status){
  payload.delivered_at=new Date().toISOString();
 }
+if(payload.status==='entregado'){
+ const days=Number($('rWarrantyDays').value==='custom'?$('rWarrantyCustom').value:$('rWarrantyDays').value);
+ if(!Number.isInteger(days)||days<1||days>36500){toast('Selecciona la garantía del servicio.',true);return;}
+ payload.warranty_days=days;
+}
 // Para empleados, payload puede contener solo el estado; recuperamos los datos del servicio previo.
 const repairForNotice=previous?{...previous,...payload}:payload;
 // WhatsApp: avisar al ingresar un equipo (Recibido) y al quedar Listo para entregar.
@@ -6819,7 +6833,8 @@ const repairForNotice=previous?{...previous,...payload}:payload;
 const shouldNotifyReceived=Boolean(String(payload.status)==='recibido' && (!previous || String(previous.status)!=='recibido') && String(repairForNotice.customer_phone||'').trim());
 const shouldNotifyReady=Boolean(previous && String(previous.status)!=='listo' && String(payload.status)==='listo' && String(repairForNotice.customer_phone||'').trim());
 const shouldNotifyInProcess=Boolean(String(payload.status)==='en_proceso' && (!previous || String(previous.status)!=='en_proceso') && String(repairForNotice.customer_phone||'').trim());
-const shouldNotify=shouldNotifyReceived||shouldNotifyReady||shouldNotifyInProcess;
+const shouldNotifyDelivered=Boolean(payload.status==='entregado'&&previous?.status!=='entregado'&&String(repairForNotice.customer_phone||'').trim());
+const shouldNotify=shouldNotifyReceived||shouldNotifyReady||shouldNotifyInProcess||shouldNotifyDelivered;
 let waWindow=null;
 if(shouldNotify){try{waWindow=window.open('about:blank','_blank')}catch(_){waWindow=null}}
 try{
@@ -6855,7 +6870,10 @@ try{
   const equipment=[repairForNotice.device_type,repairForNotice.brand,repairForNotice.model].filter(Boolean).join(' ');
   const totalToCharge=parseCOP($('rPrice').value);
   const price=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(totalToCharge);
-  const message=shouldNotifyReceived
+  const warrantyEnd=()=>{const day=dateKeyBogota(repairForNotice.delivered_at||new Date());const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(repairForNotice.warranty_days));return d.toISOString().slice(0,10);};
+  const message=shouldNotifyDelivered
+   ? `🎉 *¡Gracias por elegir MI PHONE STORE!*\n\nHola, *${repairForNotice.customer_name||'cliente'}*.\n\nTe confirmamos que tu equipo *${equipment||'equipo'}* ha sido entregado satisfactoriamente. ✅\n\n💰 *TOTAL DEL SERVICIO:* ${price}\n\n🛡️ *INFORMACIÓN DE GARANTÍA*\n\n• Duración: ${repairForNotice.warranty_days} días.\n• Vigencia desde la fecha de entrega.\n• Fecha de vencimiento: ${warrantyEnd().split('-').reverse().join('/')}.\n• Aplica al trabajo realizado y a los repuestos cubiertos por la garantía.\n• No cubre daños ocasionados por golpes, humedad, mal uso o intervenciones de terceros que afecten la reparación, sin perjuicio de tus derechos legales.\n\nSi presentas algún inconveniente con el servicio realizado, comunícate con nosotros. Estaremos atentos para ayudarte.\n\n¡Gracias por confiar en nosotros! 💙📱\n\n*MI PHONE STORE — Tecnologia servicio y confianza.*`
+   : shouldNotifyReceived
    ? `👋 *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*\n\nTe damos la bienvenida a *MI PHONE STORE*. 💙📱\n\nTe confirmamos que hemos recibido tu equipo y ya quedó registrado para revisión en nuestro servicio técnico.\n\n🧾 *DATOS DE RECEPCIÓN*\n📱 *Equipo:* ${equipment||'Equipo recibido'}\n📅 *Fecha de ingreso:* ${repairForNotice.received_at||'Hoy'}\n📝 *Falla reportada:* ${repairForNotice.issue_reported||'Pendiente de evaluación'}\n🔵 *Estado:* RECIBIDO\n\n🔧 Nuestro equipo realizará la revisión correspondiente para identificar el inconveniente. Te mantendremos informado sobre el diagnóstico y los próximos pasos.\n\n¡Gracias por confiar en nosotros! Estamos para ayudarte. 🤝\n\n*MI PHONE STORE — Tecnología y servicio con confianza.*`
    : shouldNotifyInProcess
    ? `👋 *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*
@@ -13704,7 +13722,7 @@ html body #app:not(.hidden){
 
 <script id="mps-category-provider-custom-dropdown-js">
 (()=>{
- const ids=['expenseConcept','expenseMethod','raModule','pCategory','pBrand','repairStatusFilter','reportPeriod','productRankingOrder','categoryFilter','stockFilter','cashOpsTypeFilter','cashOpsPlatformFilter','movementType','teamAccountRole','rStatus','miShiftName','reportProduct','serviceCatalogName','serviceCatalogPlatform'];
+ const ids=['expenseConcept','expenseMethod','raModule','pCategory','pBrand','repairStatusFilter','reportPeriod','productRankingOrder','categoryFilter','stockFilter','cashOpsTypeFilter','cashOpsPlatformFilter','movementType','teamAccountRole','rStatus','rWarrantyDays','miShiftName','reportProduct','serviceCatalogName','serviceCatalogPlatform'];
  let active=null,pop=null;
  const caret='<svg class="mps-custom-select-caret" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -13771,7 +13789,7 @@ html body #app:not(.hidden){
   pop=document.createElement('div');
   pop.className='mps-select-popover';
   pop.setAttribute('role','listbox');
-  pop.setAttribute('aria-label',item.select.id==='expenseConcept'?'Concepto':item.select.id==='expenseMethod'?'Método de pago':item.select.id==='raModule'?'Módulo de administración':item.select.id==='serviceCatalogName'?'Tipo de operación':item.select.id==='serviceCatalogPlatform'?'Plataforma':item.select.id==='miShiftName'?'Turno de caja':item.select.id==='reportProduct'?'Producto de venta prevista':item.select.id==='pCategory'?'Categorías':item.select.id==='repairStatusFilter'?'Estados del servicio técnico':item.select.id==='reportPeriod'?'Periodos del reporte':item.select.id==='productRankingOrder'?'Orden de productos más vendidos':item.select.id==='categoryFilter'?'Categorías del inventario':item.select.id==='stockFilter'?'Estados del inventario':item.select.id==='cashOpsTypeFilter'?'Tipos de operación':item.select.id==='cashOpsPlatformFilter'?'Plataformas de servicio':item.select.id==='movementType'?'Tipos de movimiento':item.select.id==='teamAccountRole'?'Rol del usuario':item.select.id==='rStatus'?'Estado de la reparación':item.select.hasAttribute('data-role-select')?'Rol asignado':'Proveedores');
+  pop.setAttribute('aria-label',item.select.id==='expenseConcept'?'Concepto':item.select.id==='expenseMethod'?'Método de pago':item.select.id==='raModule'?'Módulo de administración':item.select.id==='serviceCatalogName'?'Tipo de operación':item.select.id==='serviceCatalogPlatform'?'Plataforma':item.select.id==='miShiftName'?'Turno de caja':item.select.id==='reportProduct'?'Producto de venta prevista':item.select.id==='pCategory'?'Categorías':item.select.id==='repairStatusFilter'?'Estados del servicio técnico':item.select.id==='reportPeriod'?'Periodos del reporte':item.select.id==='productRankingOrder'?'Orden de productos más vendidos':item.select.id==='categoryFilter'?'Categorías del inventario':item.select.id==='stockFilter'?'Estados del inventario':item.select.id==='cashOpsTypeFilter'?'Tipos de operación':item.select.id==='cashOpsPlatformFilter'?'Plataformas de servicio':item.select.id==='movementType'?'Tipos de movimiento':item.select.id==='teamAccountRole'?'Rol del usuario':item.select.id==='rWarrantyDays'?'Garantía del servicio':item.select.id==='rStatus'?'Estado de la reparación':item.select.hasAttribute('data-role-select')?'Rol asignado':'Proveedores');
 
   [...item.select.options].forEach(opt=>{
    const b=document.createElement('button');
@@ -15481,7 +15499,7 @@ html body #saleModal #saleInlineMatches .mps-inline-price{font-size:12px!importa
 #page-repairs .repair-card-panel{background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
 #page-repairs .repair-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:14px;align-items:stretch}
 #page-repairs .rc-card{--rc-soft:#eaf0ff;--rc-tone:#4059a5;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:16px;background:#fff!important;color:#202632!important;border:1px solid #e1e5eb;border-radius:18px;box-shadow:0 4px 16px #17203308;overflow:hidden}
-#page-repairs .rc-en_proceso{--rc-soft:#fff4dc;--rc-tone:#946715}#page-repairs .rc-listo{--rc-soft:#e5f5eb;--rc-tone:#237a53}#page-repairs .rc-entregado{--rc-soft:#f1e9fa;--rc-tone:#8051a6}#page-repairs .rc-espera_repuesto{--rc-soft:#f6efdb;--rc-tone:#80601b}#page-repairs .rc-devuelto_cliente,#page-repairs .rc-no_reparado{--rc-soft:#ffe5e9;--rc-tone:#a52c42}
+#page-repairs .rc-en_proceso{--rc-soft:#fff4dc;--rc-tone:#946715}#page-repairs .rc-listo{--rc-soft:#f1e9fa;--rc-tone:#8051a6}#page-repairs .rc-entregado{--rc-soft:#e5f5eb;--rc-tone:#237a53}#page-repairs .rc-espera_repuesto{--rc-soft:#f6efdb;--rc-tone:#80601b}#page-repairs .rc-devuelto_cliente,#page-repairs .rc-no_reparado{--rc-soft:#ffe5e9;--rc-tone:#a52c42}
 #page-repairs .rc-head{display:flex;align-items:center;gap:10px;width:100%;min-width:0}#page-repairs .rc-head div{min-width:0}#page-repairs .rc-head strong{display:block;font-size:15px;overflow-wrap:anywhere;color:#202632!important}#page-repairs .rc-head small,#page-repairs .rc-info small{display:block;color:#667085!important;font-size:11px;overflow-wrap:anywhere}#page-repairs .rc-device{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--rc-soft);color:var(--rc-tone)}#page-repairs .rc-card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#page-repairs .rc-status{margin:10px 0;padding:5px 8px;border-radius:8px;background:var(--rc-soft);color:var(--rc-tone);font-size:11px;font-weight:700;overflow-wrap:anywhere}#page-repairs .rc-info{width:100%;border-top:1px solid #e7e9ee;padding:12px 0;display:grid;gap:6px;flex:1;overflow-wrap:anywhere;font-size:13px}#page-repairs .rc-info b,#page-repairs .rc-info span{color:#202632!important}#page-repairs .rc-price{font-size:20px;color:#202632!important;overflow-wrap:anywhere}#page-repairs .rc-actions{display:flex;justify-content:space-between;gap:2px;width:100%;border-top:1px solid #e7e9ee;padding-top:8px}#page-repairs .rc-action{display:grid;place-items:center;flex:1;min-width:0;min-height:36px;background:transparent!important;color:#64748b!important;border-radius:8px;border:0;padding:3px}#page-repairs .rc-action:hover{background:var(--rc-soft)!important;color:var(--rc-tone)!important}#page-repairs .rc-wa{color:#168354!important}#page-repairs .rc-delete{color:#c43b4e!important}
 @media(max-width:760px){#page-repairs .repair-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-repairs .rc-card{padding:10px;border-radius:14px}#page-repairs .rc-head{gap:6px}#page-repairs .rc-device{width:30px;height:34px;border-radius:9px}#page-repairs .rc-head strong{font-size:12px}#page-repairs .rc-price{font-size:16px}#page-repairs .rc-info{font-size:12px}#page-repairs .rc-card svg{width:17px;height:17px}}
 </style>
@@ -15609,7 +15627,7 @@ html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform :is(sp
    if(work.has('suppliers')&&(isAdmin()||canAddInventory()))jobs.push(read(isAdmin()?sb.from('suppliers').select('*').order('name'):sb.from('suppliers').select('id,name').order('name'),d=>suppliers=d));
    if(work.has('movements')&&isAdmin())jobs.push(read(sb.from('stock_movements').select('*, products(name,sku)').order('created_at',{ascending:false}).limit(1000),d=>movements=d));
    if(work.has('operations'))jobs.push(read(sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),d=>{cashOperations=d;cashOperationsReady=true}));
-   if(work.has('repairs')){jobs.push(read(sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at').order('created_at',{ascending:false}).limit(2000),d=>{repairs=d;repairsTableReady=true;repairLoadError=null}));jobs.push(read(sb.from('repair_financials').select('repair_id,service_value,parts_sale_value,parts_cost'),d=>{repairFinancials=d;repairFinanceReady=true}));}
+   if(work.has('repairs')){jobs.push(read(sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').order('created_at',{ascending:false}).limit(2000),d=>{repairs=d;repairsTableReady=true;repairLoadError=null}));jobs.push(read(sb.from('repair_financials').select('repair_id,service_value,parts_sale_value,parts_cost'),d=>{repairFinancials=d;repairFinanceReady=true}));}
    const results=await Promise.allSettled(jobs);if(!valid())return;
    if(results.some(r=>r.status==='rejected')){work.forEach(g=>dirty.add(g));console.warn('Sincronización parcial; se reintentará.');}
    if(editing()){work.forEach(g=>dirty.add(g));return;}
@@ -16328,15 +16346,16 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
   const admin=!!currentUser && currentProfile?.role==='admin';
   const employee=!!currentUser && currentProfile?.role==='employee';
   const toggleable=card.button.id==='expectedCashToggle'||card.button.id==='statSalesToggle';
-  const visible=toggleable?((admin||employee)&&card.revealed):admin;
+  const visible=admin||(toggleable&&employee&&card.revealed);
+  card.button.closest(".stat").classList.toggle("admin-stat-fixed",admin);
   card.value.hidden=card.note.hidden=!visible;
-  card.button.disabled=!(toggleable&&(admin||employee));
+  card.button.disabled=!(toggleable&&employee);
   card.button.setAttribute('aria-expanded',String(visible));
-  card.button.setAttribute('aria-label',!toggleable?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
-  card.button.title=!toggleable?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
+  card.button.setAttribute('aria-label',(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
+  card.button.title=(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
  }
  window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[3].note.textContent='Total registrado hoy';};
- cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&['admin','employee'].includes(currentProfile?.role)&&['expectedCashToggle','statSalesToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
+ cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&currentProfile?.role==='employee'&&['expectedCashToggle','statSalesToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
 })();
 </script>
 <style id="dashboard-privacy-centered">
@@ -16459,6 +16478,77 @@ html body #saleModal #saleForm > .modalbody {min-height:0!important; flex:1 1 au
 #mpsNoticeDialog #mpsNoticeTitle, #mpsNoticeDialog .notice-row strong { color:#252831 !important; -webkit-text-fill-color:#252831 !important; opacity:1 !important; text-shadow:none !important; }
 #mpsNoticeDialog small, #mpsNoticeDialog .notice-row small { color:#566174 !important; -webkit-text-fill-color:#566174 !important; opacity:1 !important; }
 #mpsNoticeDialog .notice-number { color:#a32643 !important; -webkit-text-fill-color:#a32643 !important; opacity:1 !important; }
+</style>
+<style id="admin-fixed-dashboard-cards">
+#page-dashboard .stats > .stat.admin-stat-fixed, #page-dashboard .stats > .stat.admin-stat-fixed:hover, #page-dashboard .stats > .stat.admin-stat-fixed .staticon {transform:none!important;animation:none!important;transition:none!important;}
+#page-dashboard .stats > .stat.admin-stat-fixed .staticon {cursor:default!important;opacity:1!important;}
+#page-repairs #repairsTable tbody tr.repair-row-listo > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tbody tr.repair-row-listo:hover > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tbody tr.repair-row-listo:active > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tbody tr.repair-row-listo:focus-within > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tbody tr.repair-row-listo.selected > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo:hover > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo:active > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo:focus-within > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo.selected > td {background:#efe5fc!important;color:#65339a!important;}
+#page-repairs #repairsTable tr.repair-row-listo > td:first-child {border-left-color:#a477d3!important;}
+.repair-status.listo, #page-repairs #repairsTable .repair-status.listo {background:#7946b5!important;color:#fff!important;border-color:#a477d3!important;}
+#page-repairs #repairsTable tbody tr.repair-row-entregado > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tbody tr.repair-row-entregado:hover > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tbody tr.repair-row-entregado:active > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tbody tr.repair-row-entregado:focus-within > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tbody tr.repair-row-entregado.selected > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado:hover > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado:active > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado:focus-within > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado.selected > td {background:#dff5e8!important;color:#17653d!important;}
+#page-repairs #repairsTable tr.repair-row-entregado > td:first-child {border-left-color:#39a66b!important;}
+.repair-status.entregado, #page-repairs #repairsTable .repair-status.entregado {background:#16834e!important;color:#fff!important;border-color:#39a66b!important;}
+</style>
+<style id="mps-warranty-compact-layout">
+#rWarrantyWrap {grid-column:auto!important;min-width:0;}
+#rWarrantyCustom {appearance:textfield;-moz-appearance:textfield;}
+#rWarrantyCustom::-webkit-inner-spin-button,#rWarrantyCustom::-webkit-outer-spin-button {-webkit-appearance:none;margin:0;}
+@media(max-width:600px){#rWarrantyWrap{grid-column:1/-1!important;}}
+</style>
+
+<style id="mps-repair-warranty-alignment">
+#repairModal .formgrid > .field:has(#rStatus),
+#repairModal .formgrid > #rWarrantyWrap,
+#repairModal .formgrid > .field:has(#rPrice) {align-self:start!important;align-content:start!important;grid-auto-rows:max-content!important;gap:8px!important;}
+#repairModal .formgrid > .field:has(#rStatus) > label,
+#repairModal #rWarrantyWrap > label,
+#repairModal #rWarrantyCustomWrap > label,
+#repairModal .formgrid > .field:has(#rPrice) > label {margin:0 0 4px!important;line-height:1.4!important;}
+#repairModal #rWarrantyCustomWrap:not([hidden]) {display:grid;gap:8px;margin-top:4px!important;}
+#repairModal #rWarrantyCustomWrap[hidden] {display:none!important;}
+#repairModal #rWarrantyWrap:has(#rWarrantyCustomWrap:not([hidden])) {grid-column:auto!important;}
+</style>
+<style id="mps-warranty-two-rows">
+#repairModal .formgrid > #rWarrantyWrap {grid-column:auto!important;}
+#repairModal .formgrid > #rWarrantyCustomWrap:not([hidden]) {display:grid!important;align-self:start!important;align-content:start!important;grid-auto-rows:max-content!important;gap:8px!important;margin:0!important;min-width:0;}
+#repairModal .formgrid > #rWarrantyCustomWrap[hidden] {display:none!important;}
+@media(max-width:600px){#repairModal .formgrid > #rWarrantyWrap,#repairModal .formgrid > #rWarrantyCustomWrap {grid-column:auto!important;}}
+</style>
+<style id="mps-warranty-equal-height">
+#repairModal .formgrid > #rWarrantyCustomWrap:not([hidden]),
+#repairModal .formgrid > .field:has(#rPrice) {align-self:start!important;align-content:start!important;display:grid!important;grid-auto-rows:max-content!important;gap:8px!important;}
+#repairModal #rWarrantyCustom,
+#repairModal .field:has(#rPrice) > .mps-money-field {box-sizing:border-box!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;}
+#repairModal #rWarrantyCustom {padding:0 13px!important;}
+</style>
+
+<style id="mps-repair-summary-status-colors">
+#page-repairs .repair-grid .stat:has(#repairReady){--tint:#eee5f8;--tone:#7544a5;background:#eee5f8!important;border-color:#d9c7eb!important;}
+#page-repairs .repair-grid .stat:has(#repairDelivered){--tint:#e1f4e8;--tone:#18754d;background:#e1f4e8!important;border-color:#bce2cc!important;}
+#page-repairs .repair-grid .stat:has(#repairReady) :is(.stathead,.statvalue,.statfoot){color:#7544a5!important;text-shadow:none!important;}
+#page-repairs .repair-grid .stat:has(#repairDelivered) :is(.stathead,.statvalue,.statfoot){color:#18754d!important;text-shadow:none!important;}
+#page-repairs .repair-grid .stat:has(#repairReady):after{background:#d9c7eb!important;}
+#page-repairs .repair-grid .stat:has(#repairDelivered):after{background:#bce2cc!important;}
+#page-repairs .repair-grid .stat:has(#repairReady):before{background:linear-gradient(145deg,#a579d2,#7544a5)!important;box-shadow:0 7px 18px #7544a533!important;}
+#page-repairs .repair-grid .stat:has(#repairDelivered):before{background:linear-gradient(145deg,#42b981,#18754d)!important;box-shadow:0 7px 18px #18754d33!important;}
 </style>
 </body>
 </html>
