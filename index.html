@@ -5818,7 +5818,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="stat"><div class="stathead">Entregados</div><div class="statvalue" id="repairDelivered">0</div><div class="statfoot">Servicios finalizados</div></div>
 </div>
 <div class="repair-note" id="repairSetupNote">Para activar este módulo, primero ejecuta el archivo <b>myihonestore_servicio_tecnico.sql</b> en el SQL Editor de Supabase. Luego recarga esta página.</div><div class="repair-note" id="repairFinanceSetupNote" style="display:none">Falta configurar la protección de valores financieros. El administrador debe ejecutar el SQL complementario <b>MI_PHONE_STORE_PROTECCION_FINANCIERA_REPARACIONES.sql</b> en Supabase y volver a cargar la aplicación. No guardes costos de repuestos hasta completar este paso.</div>
-<div class="toolbar"><div class="filters"><input id="repairSearch" placeholder="Buscar cliente, equipo o referencia..."/><select id="repairStatusFilter"><option value="">Todos los estados</option><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="espera_repuesto">Esperando repuesto</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Devuelto por cliente</option><option value="no_reparado">No Reparado</option></select><div class="repair-month-summary" aria-live="polite">
+<div class="toolbar"><div class="filters"><input id="repairSearch" placeholder="Buscar cliente, equipo o referencia..."/><select id="repairStatusFilter"><option value="">Todos los estados</option><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Garantía</option><option value="no_reparado">No Reparado</option></select><div class="repair-month-summary" aria-live="polite">
  <div class="repair-month-summary-head"><span>Resumen mensual</span><label class="repair-month-picker"><input type="month" id="repairProfitMonth" aria-label="Seleccionar mes del resumen" lang="es-CO"/></label></div>
  <div class="repair-month-metrics">
   <div class="repair-month-metric"><span>Ganancia del mes</span><strong id="repairMonthlyProfit">$0</strong></div>
@@ -6011,12 +6011,12 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="field full"><label>Falla reportada por el cliente *</label><textarea id="rIssue" maxlength="2000" placeholder="¿Qué problema presenta el equipo?" required="" rows="2"></textarea></div>
 <div class="field full"><label>Diagnóstico técnico</label><textarea id="rDiagnosis" maxlength="3000" placeholder="Causa identificada o pruebas realizadas" rows="2"></textarea></div>
 
-<div class="field"><label>Estado del servicio *</label><select id="rStatus" required=""><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="espera_repuesto">Esperando repuesto</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Devuelto por cliente</option><option value="no_reparado">No Reparado</option></select></div>
+<div class="field"><label>Estado del servicio *</label><select id="rStatus" required=""><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Garantía</option><option value="no_reparado">No Reparado</option></select></div>
 <div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
 <div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Valor que le costó al negocio comprarlo.</small></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Total del servicio − costo de compra del repuesto.</small></div></div></div>
 <div class="field full"><label>Observaciones adicionales</label><textarea id="rNotes" maxlength="2000" placeholder="Estado físico al recibirlo, accesorios entregados, garantía, etc." rows="2"></textarea></div>
-<div class="field full" id="returnObservationWrap" style="display:none"><label>Motivo de devolución del cliente *</label><textarea id="rReturnObservation" maxlength="1500" placeholder="Explique por qué el cliente devuelve el equipo y qué problema presenta." rows="3"></textarea><small class="muted">Esta observación quedará guardada en el servicio para que el técnico pueda consultarla.</small></div>
-<div class="field full" id="adminReturnObservationView" style="display:none"><label>Motivo de devolución del cliente (registrado por el empleado)</label><textarea aria-readonly="true" id="rAdminReturnObservation" placeholder="El empleado aún no ha registrado un motivo." readonly="" rows="3"></textarea><small class="muted">Solo lectura: muestra el motivo guardado por el empleado en este servicio.</small></div>
+<div class="field full" id="returnObservationWrap" style="display:none"><label>Motivo de garantía *</label><textarea id="rReturnObservation" maxlength="1500" placeholder="Explique el motivo de la garantía y qué problema presenta el equipo." rows="3"></textarea><small class="muted">Esta observación quedará guardada en el servicio para que el técnico pueda consultarla.</small></div>
+<div class="field full" id="adminReturnObservationView" style="display:none"><label>Motivo de garantía (registrado por el empleado)</label><textarea aria-readonly="true" id="rAdminReturnObservation" placeholder="El empleado aún no ha registrado un motivo." readonly="" rows="3"></textarea><small class="muted">Solo lectura: muestra el motivo guardado por el empleado en este servicio.</small></div>
 </div></div><div class="modalfoot"><button class="btn btn-light" data-close="repairModal" type="button">Cancelar</button><button class="btn btn-primary" id="saveRepairBtn" type="submit">Guardar servicio</button></div></form></div></div>
 <!-- PRODUCT MODAL -->
 <div aria-labelledby="productModalTitle" aria-modal="true" class="modalback" id="productModal" role="dialog"><div class="modal"><div class="modalhead"><div><h3 id="productModalTitle">Agregar producto</h3><span class="product-subtitle">Completa la información para mantener tu catálogo organizado.</span></div><button aria-label="Cerrar formulario" class="xbtn" data-close="productModal" type="button">×</button></div><form id="productForm"><div class="modalbody"><input id="productId" type="hidden"/><div class="formgrid"><div class="product-section-title"><span>01</span> Información del producto</div>
@@ -6623,7 +6623,7 @@ async function refreshAll(){
  if(!serviceCatalogReady||!serviceSalesReady)console.warn('No se pudieron cargar catálogo/servicios registrados. Ejecuta MI_PHONE_STORE_CATALOGO_SERVICIOS.sql en Supabase.');
  renderDashboard();renderProducts();renderSales();renderSaleReports();renderMovements();renderCashOperations();renderServiceCatalog();renderServiceSales();renderSuppliers();if(lastSelectedPage==='reports'&&isAdmin())renderReports();renderRepairs();populateProductSelects();
 }
-const repairStatusLabels={recibido:'Recibido',en_proceso:'En proceso',espera_repuesto:'Esperando repuesto',listo:'Listo para entregar',entregado:'Entregado',devuelto_cliente:'Devuelto por cliente',no_reparado:'No Reparado'};
+const repairStatusLabels={recibido:'Recibido',en_proceso:'En proceso',espera_repuesto:'Esperando repuesto',listo:'Listo para entregar',entregado:'Entregado',devuelto_cliente:'Garantía',no_reparado:'No Reparado'};
 const repairDateFmt = d => { if(!d) return '—'; const raw=String(d); const dateOnly=raw.match(/^\d{4}-\d{2}-\d{2}/)?.[0]; const dt=dateOnly?new Date(dateOnly+'T12:00:00'):new Date(d); return Number.isNaN(dt.getTime())?'—':dt.toLocaleDateString('es-CO',{year:'numeric',month:'short',day:'numeric'}); };
 function repairFinancialRow(repairId){return repairFinancials.find(x=>String(x.repair_id)===String(repairId))||null}
 function repairServiceValue(r){const row=repairFinancialRow(r?.id);return Number(row?.service_value??r?.price??0)}
@@ -6690,13 +6690,15 @@ function fillRepair(r=null){
  $('rDiagnosis').value=r?.diagnosis||'';
  
  const status=$('rStatus');
- const allStatuses=[['recibido','Recibido'],['en_proceso','En proceso'],['espera_repuesto','Esperando repuesto'],['listo','Listo para entregar'],['entregado','Entregado'],['devuelto_cliente','Devuelto por cliente'],['no_reparado','No Reparado']];
+ const allStatuses=[['recibido','Recibido'],['en_proceso','En proceso'],['listo','Listo para entregar'],['entregado','Entregado'],['devuelto_cliente','Garantía'],['no_reparado','No Reparado']];
  const employeeExistingService=Boolean(r&&!isAdmin());
  const currentStatus=r?.status||'recibido';
  // El empleado puede actualizar el estado dentro de las opciones normales del servicio.
  // Todos los estados quedan disponibles para el empleado y para el administrador.
+ if(currentStatus==='espera_repuesto') allStatuses.push(['espera_repuesto','Esperando repuesto (estado anterior)']);
  status.innerHTML=allStatuses.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
  status.disabled=false;
+ if(currentStatus==='espera_repuesto') status.querySelector('option[value="espera_repuesto"]').disabled=true;
  status.value=(r?.status&&allStatuses.some(([value])=>value===r.status))?r.status:'recibido';
 
  $('rPriceLabel').textContent=isAdmin()?'Total del servicio (COP)':'Total del servicio (COP)';
@@ -6787,7 +6789,7 @@ if(id&&!isAdmin()&&!previous){toast('No se encontró el servicio técnico que in
 
 const returnMarker='[[DEVOLUCION_CLIENTE]]:';
 const returnObservation=$('rReturnObservation').value.trim();
-if($('rStatus').value==='devuelto_cliente'&&!returnObservation){toast('Escribe el motivo por el que el cliente devuelve el equipo.',true);$('rReturnObservation').focus();return}
+if($('rStatus').value==='devuelto_cliente'&&!returnObservation){toast('Escribe el motivo de la garantía.',true);$('rReturnObservation').focus();return}
 const cleanNotes=$('rNotes').value.trim();
 let storedNotes=cleanNotes||null;
 if($('rStatus').value==='devuelto_cliente'&&returnObservation)storedNotes=[cleanNotes,returnMarker+' '+returnObservation].filter(Boolean).join('\n\n');
@@ -6868,7 +6870,7 @@ Nuestro equipo técnico está trabajando para brindarte la mejor solución. Te i
 
 *MI PHONE STORE*
 Tecnología y Servicio Técnico.`
-   : `✨ *¡Buenas noticias, ${repairForNotice.customer_name||'cliente'}!* ✨\n\nTe saludamos de *MI PHONE STORE*. Nos alegra informarte que tu equipo *${equipment||'equipo en reparación'}* ya está *LISTO PARA ENTREGAR*. 🛠️✅\n\n${repairForNotice.diagnosis?`📋 *Diagnóstico:* ${repairForNotice.diagnosis}\n`:''}💰 *TOTAL DEL SERVICIO:* ${price}\n\nPuedes acercarte a nuestro local para recogerlo. Si deseas confirmar el horario o tienes alguna pregunta, responde a este mensaje.\n\n¡Gracias por confiar en nosotros! 💙📱\n*MI PHONE STORE — Tecnología y servicio con confianza.*`;
+   : `✨ *¡Buenas noticias, ${repairForNotice.customer_name||'cliente'}!* ✨\n\nTe saludamos de *MI PHONE STORE*. Nos alegra informarte que tu equipo *${equipment||'equipo en reparación'}* ya está *LISTO PARA ENTREGAR*. 🛠️✅\n\n${repairForNotice.diagnosis?`📋 *Diagnóstico:* ${repairForNotice.diagnosis}\n`:''}💰 *TOTAL DEL SERVICIO:* ${price}\n\nPuedes acercarte a nuestro local para recogerlo. Si deseas confirmar el horario o tienes alguna pregunta, responde a este mensaje.\n\n¡Gracias por confiar en nosotros! 💙📱\n*MI PHONE STORE — Tecnologia servicio y confianza.*`;
   // Normalizar el texto Unicode y usar el endpoint adecuado para cada dispositivo.
   // En escritorio se abre WhatsApp Web directamente; en móviles se conserva wa.me.
   const normalizedMessage = String(message).normalize('NFC');
