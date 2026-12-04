@@ -6757,7 +6757,7 @@ function fillRepair(r=null){
  // fecha prometida, motivo de devolución y valores mediante RPC.
  const canEdit=!r||isAdmin()||Boolean(currentUser);
  const employeeLimitedEdit=Boolean(r&&!isAdmin()&&canEdit);
- const employeeEditableFields=['rIssue','rDiagnosis','rStatus','rPromisedAt','rReturnObservation','rPrice','rPartsCost'];
+ const employeeEditableFields=['rPhone','rIssue','rDiagnosis','rStatus','rPromisedAt','rReturnObservation','rPrice','rPartsCost'];
  $('repairForm').querySelectorAll('input,select,textarea').forEach(el=>{
    if(el.id==='repairId')return;
    if(!canEdit){el.disabled=true;return;}
@@ -6817,6 +6817,7 @@ const deviceInfo=$('rDeviceInfo').value.trim();const inferredDeviceType=detectRe
 // Seguridad: los valores financieros se actualizan mediante RPC.
 if(id&&!isAdmin()&&previous){
  payload={
+   customer_phone:$('rPhone').value.trim()||null,
    issue_reported:$('rIssue').value.trim(),
    diagnosis:$('rDiagnosis').value.trim()||null,
    status:$('rStatus').value,
