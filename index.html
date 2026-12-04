@@ -6757,11 +6757,11 @@ function fillRepair(r=null){
  // fecha prometida, motivo de devolución y valores mediante RPC.
  const canEdit=!r||isAdmin()||Boolean(currentUser);
  const employeeLimitedEdit=Boolean(r&&!isAdmin()&&canEdit);
- const employeeEditableFields=['rPhone','rIssue','rDiagnosis','rStatus','rPromisedAt','rReturnObservation','rPrice','rPartsCost'];
+ // Los empleados pueden editar los mismos campos del formulario que el administrador.
  $('repairForm').querySelectorAll('input,select,textarea').forEach(el=>{
    if(el.id==='repairId')return;
    if(!canEdit){el.disabled=true;return;}
-   el.disabled=employeeLimitedEdit?!employeeEditableFields.includes(el.id):false;
+   el.disabled=false;
  });
  // Asegura que cualquier empleado autenticado pueda seleccionar cualquiera de los siete estados.
  for(const fieldId of ['rPrice','rPartsCost']){
@@ -6815,20 +6815,17 @@ if($('rStatus').value==='devuelto_cliente'&&returnObservation)storedNotes=[clean
 if(!repairFinanceReady){toast('No se pudieron cargar los permisos financieros. Ejecuta el SQL complementario de Servicio Técnico en Supabase.',true);return}
 const deviceInfo=$('rDeviceInfo').value.trim();const inferredDeviceType=detectRepairDeviceType(deviceInfo,previous?.device_type||'Celular');let payload={device_type:inferredDeviceType,brand:deviceInfo,model:null,serial_number:null,customer_name:$('rCustomer').value.trim(),customer_phone:$('rPhone').value.trim()||null,received_at:$('rReceivedAt').value,promised_at:$('rPromisedAt').value||null,issue_reported:$('rIssue').value.trim(),diagnosis:$('rDiagnosis').value.trim()||null,status:$('rStatus').value,price:parseCOP($('rPrice').value),notes:storedNotes};
 // Seguridad: los valores financieros se actualizan mediante RPC.
-if(id&&!isAdmin()&&previous){
- payload={
-   customer_phone:$('rPhone').value.trim()||null,
-   issue_reported:$('rIssue').value.trim(),
-   diagnosis:$('rDiagnosis').value.trim()||null,
-   status:$('rStatus').value,
-   promised_at:$('rPromisedAt').value||null
- };
- if($('rStatus').value==='devuelto_cliente')payload.notes=[String(previous.notes||'').replace(/\n?\n?\[\[DEVOLUCION_CLIENTE\]\]:[\s\S]*$/,'').trim(),returnMarker+' '+returnObservation].filter(Boolean).join('\n\n')||null;
+// Conservar los datos estructurados del equipo si no se modificó su descripción.
+if(id&&previous&&deviceInfo===[previous.brand,previous.model,previous.serial_number].filter(Boolean).join(' · ')){
+ payload.device_type=previous.device_type;
+ payload.brand=previous.brand;
+ payload.model=previous.model;
+ payload.serial_number=previous.serial_number;
 }
 // Registrar la entrega real una sola vez por transición, para ambos roles.
 if(['entregado','no_reparado'].includes(payload.status)){
  if(!['entregado','no_reparado'].includes(previous?.status)||!previous?.delivered_at)payload.delivered_at=new Date().toISOString();
-}else if(['devuelto_cliente'].includes(payload.status)&&!(id&&!isAdmin()&&previous)&&previous?.status!==payload.status){
+}else if(['devuelto_cliente'].includes(payload.status)&&previous?.status!==payload.status){
  payload.delivered_at=new Date().toISOString();
 }
 if(payload.status==='entregado'){
