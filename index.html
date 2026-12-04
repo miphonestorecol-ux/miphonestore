@@ -5598,6 +5598,15 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 #expectedCashToggle:focus-visible,.dashboard-privacy-toggle:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
 </style>
 <style id="pos-wait-clean-description">#posWaitPanel #posWaitMessage:empty,#posWaitPanel #posWaitList:empty{display:none!important}</style>
+<style id="mps-promo-compact">
+#promoConsent{padding:8px 12px!important;gap:4px!important;min-height:0!important;border-radius:10px!important}
+#promoConsent strong{font-size:13px!important;line-height:1.3!important}
+#promoConsent .promoCheck{font-size:12px!important;line-height:1.35!important;gap:7px!important;align-items:center!important;margin:0!important;padding:0!important}
+#promoConsent input[type=checkbox]{width:16px!important;height:16px!important;min-height:0!important;margin:0!important;padding:0!important}
+#promoConsentStatus:empty{display:none!important}
+#promoConsentStatus{font-size:12px!important;margin:0!important}
+#promoConsent .promoButton{padding:5px 9px!important;min-height:0!important}
+</style>
 </head>
 <body>
 <div aria-describedby="appConfirmMessage" aria-labelledby="appConfirmTitle" aria-modal="true" class="confirm-overlay" id="appConfirm" role="dialog">
@@ -6005,7 +6014,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="field" style="display:none" aria-hidden="true"><select id="rDeviceType"><option value="Celular">Celular</option><option value="Computador">Computador</option></select><input id="rBrand"/><input id="rModel"/><input id="rSerial"/></div>
 <div class="field"><label>Nombre del cliente *</label><input id="rCustomer" maxlength="120" placeholder="Nombre completo" required=""/></div>
 <div class="field"><label>Teléfono del cliente</label><input id="rPhone" type="tel" inputmode="numeric" pattern="[0-9]{0,10}" autocomplete="tel" minlength="0" maxlength="10" placeholder="Solo números"/></div>
-<div class="field full" id="promoConsent"><strong>Promociones por WhatsApp</strong><label class="promoCheck"><input type="checkbox" id="promoOptIn"/> El cliente autoriza recibir promociones de MI PHONE STORE cada seis meses.</label><small id="promoConsentStatus" aria-live="polite">Opcional. Solo activar con autorización expresa del cliente. Puede retirarla en cualquier momento.</small><button type="button" id="promoSaveConsent" class="promoButton" hidden>Guardar autorización</button></div><div class="field"><label>Fecha de recepción *</label><input id="rReceivedAt" required="" type="date" lang="es-CO"/></div>
+<div class="field full" id="promoConsent"><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4.5A8 8 0 1 1 20 11.5Z"/><path d="M9 11h6m-6 3h4"/></svg>Promociones por WhatsApp</strong><label class="promoCheck"><input type="checkbox" id="promoOptIn"/> El cliente autoriza recibir promociones de MI PHONE STORE cada seis meses.</label><small id="promoConsentStatus" aria-live="polite"></small><button type="button" id="promoSaveConsent" class="promoButton" hidden>Guardar autorización</button></div><div class="field"><label>Fecha de recepción *</label><input id="rReceivedAt" required="" type="date" lang="es-CO"/></div>
 <div class="field" hidden style="display:none!important"><label>Fecha estimada</label><input id="rPromisedAt" type="date" lang="es-CO"/></div><div class="field"><label for="rActualDelivery">Fecha de entrega</label><input id="rActualDelivery" type="date" lang="es-CO" readonly disabled aria-label="Fecha real de entrega automática"/></div>
 <div class="product-section-title"><span>02</span> Diagnóstico y reparación</div>
 <div class="field full"><label>Falla reportada por el cliente *</label><textarea id="rIssue" maxlength="2000" placeholder="¿Qué problema presenta el equipo?" required="" rows="2"></textarea></div>
@@ -15481,7 +15490,7 @@ html body #saleModal #saleInlineMatches .mps-inline-price{font-size:12px!importa
  const phone=v=>{let n=String(v||'').replace(/[^0-9]/g,'');if(/^3[0-9]{9}$/.test(n))n='57'+n;return /^573[0-9]{9}$/.test(n)?n:''};
  const rpc=async(name,args)=>{const uid=currentUser?.id;if(!uid||!sb)throw Error('Inicia sesión.');const {data,error}=await sb.rpc(name,args);if(currentUser?.id!==uid)throw Error('La sesión cambió.');if(error)throw Error(error.message);return data};
  const msg=e=>e?.message||'No se pudo completar la operación.';
- async function loadConsent(){const n=++seq;consentId=el('repairId').value;consentPhone=phone(el('rPhone').value);loaded=false;baseline=false;box.checked=false;box.disabled=true;save.hidden=true;status.textContent='Opcional. Activar únicamente con consentimiento expreso.';if(!consentId){box.disabled=!consentPhone;return}try{const d=await rpc('consultar_autorizacion_promociones',{p_id_reparacion:consentId});if(n!==seq)return;baseline=!!d.autorizado;loaded=!!d.telefono_valido&&d.telefono===phone(el('rPhone').value);box.checked=baseline;box.disabled=!loaded;save.hidden=!loaded;status.textContent=loaded?(baseline?'Autorización registrada.':'Sin autorización registrada.'):'Guarda primero el teléfono válido del cliente.'}catch(e){if(n===seq)status.textContent=msg(e)}}
+ async function loadConsent(){const n=++seq;consentId=el('repairId').value;consentPhone=phone(el('rPhone').value);loaded=false;baseline=false;box.checked=false;box.disabled=true;save.hidden=true;status.textContent='';if(!consentId){box.disabled=!consentPhone;return}try{const d=await rpc('consultar_autorizacion_promociones',{p_id_reparacion:consentId});if(n!==seq)return;baseline=!!d.autorizado;loaded=!!d.telefono_valido&&d.telefono===phone(el('rPhone').value);box.checked=baseline;box.disabled=!loaded;save.hidden=!loaded;status.textContent=loaded?(baseline?'Autorización registrada.':'Sin autorización registrada.'):'Guarda primero el teléfono válido del cliente.'}catch(e){if(n===seq)status.textContent=msg(e)}}
  el('rPhone').addEventListener('input',()=>{if(!el('repairId').value){box.checked=false;box.disabled=!phone(el('rPhone').value)}else{++seq;loaded=false;box.checked=false;box.disabled=true;save.hidden=true;status.textContent='Guarda el teléfono y vuelve a abrir el servicio para gestionar la autorización.'}});
  save.addEventListener('click',async()=>{if(!loaded||consentId!==el('repairId').value||consentPhone!==phone(el('rPhone').value)||box.checked===baseline)return;const desired=box.checked;save.disabled=true;box.disabled=true;try{await rpc('autorizar_promociones_cliente',{p_id_reparacion:consentId,p_autorizado:desired});await loadConsent();refresh()}catch(e){status.textContent=msg(e);box.checked=baseline;box.disabled=false}finally{save.disabled=false}});
  async function saveNew(id){if(!box.checked||!phone(el('rPhone').value))return;try{await rpc('autorizar_promociones_cliente',{p_id_reparacion:id,p_autorizado:true});refresh()}catch(e){alert('El servicio fue guardado, pero no la autorización de promociones. Abre el servicio para registrarla. '+msg(e))}}
@@ -16566,6 +16575,15 @@ html body #saleModal #saleForm > .modalbody {min-height:0!important; flex:1 1 au
 #page-repairs .repair-grid .stat:has(#repairReceived) :is(.stathead,.statvalue,.statfoot){color:#a52c42!important;text-shadow:none!important}
 #page-repairs .repair-grid .stat:has(#repairReceived):after{background:#efbdc7!important}
 #page-repairs .repair-grid .stat:has(#repairReceived):before{background:linear-gradient(145deg,#d96b7e,#a52c42)!important;box-shadow:0 7px 18px #a52c4233!important}
+</style>
+<style id="mps-promo-professional">
+#promoConsent{display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:10px 14px!important;gap:8px!important;background:#f4faf7!important;border:1px solid #d6e8df!important;border-radius:12px!important;box-sizing:border-box!important;}
+#promoConsent > strong{display:flex!important;align-items:center!important;gap:9px!important;color:#216447!important;font-size:13px!important;line-height:1.4!important;}
+#promoConsent > strong svg{flex:none;color:#198754;}
+#promoConsent .promoCheck{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding:7px 0 0!important;border-top:1px solid #dcebe2!important;margin:0!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;color:#34463d!important;cursor:pointer;}
+#promoConsent #promoOptIn{appearance:auto!important;-webkit-appearance:checkbox!important;flex:0 0 17px!important;width:17px!important;height:17px!important;min-width:17px!important;max-width:17px!important;min-height:17px!important;max-height:17px!important;margin:0!important;padding:0!important;accent-color:#198754!important;cursor:pointer;}
+#promoConsent #promoOptIn:focus-visible{outline:2px solid #198754;outline-offset:3px;}
+#promoConsentStatus:empty{display:none!important;}
 </style>
 </body>
 </html>
