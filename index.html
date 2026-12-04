@@ -6021,7 +6021,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <!-- PRODUCT MODAL -->
 <div aria-labelledby="productModalTitle" aria-modal="true" class="modalback" id="productModal" role="dialog"><div class="modal"><div class="modalhead"><div><h3 id="productModalTitle">Agregar producto</h3><span class="product-subtitle">Completa la información para mantener tu catálogo organizado.</span></div><button aria-label="Cerrar formulario" class="xbtn" data-close="productModal" type="button">×</button></div><form id="productForm"><div class="modalbody"><input id="productId" type="hidden"/><div class="formgrid"><div class="product-section-title"><span>01</span> Información del producto</div>
 <div class="field"><label>Nombre del producto *</label><input id="pName" maxlength="120" placeholder="Ej. Audífonos Bluetooth" required=""/></div>
-<div class="field"><label>Código de barras (opcional)</label><div class="mps-sku-entry"><input autocomplete="off" id="pSku" maxlength="80" placeholder="Escanea o escribe el código de barras"/></div><small class="muted" id="pSkuHelp">Puedes dejarlo vacío si el producto no tiene código.</small></div>
+<div class="field"><label>Código de barras (opcional)</label><div class="mps-sku-entry"><input autocomplete="off" id="pSku" maxlength="80" placeholder="Escanea o escribe el código de barras" type="text" inputmode="text" autocapitalize="off" spellcheck="false"/></div><small class="muted" id="pSkuHelp">Puedes dejarlo vacío si el producto no tiene código.</small></div>
 <div class="field"><label for="pCategory">Categoría *</label><div class="category-manager"><select id="pCategory" required=""></select><button class="category-action category-add" type="button" id="addProductCategory" title="Agregar categoría" aria-label="Agregar categoría"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="category-action category-remove" type="button" id="removeProductCategory" title="Quitar categoría seleccionada" aria-label="Quitar categoría seleccionada"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div></div>
 <div class="field"><label>Proveedor</label><select id="pBrand"><option value="">Selecciona un proveedor...</option></select><small class="muted">La lista se carga desde la opción Proveedores.</small></div>
 <div class="product-section-title"><span>02</span> Precios e inventario</div>
@@ -6038,7 +6038,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <!-- SALE MODAL -->
 <div class="modalback" id="saleModal"><div class="modal sale-fast-modal"><div class="modalhead"><div><h3>Registrar venta</h3><span class="product-subtitle">Agrega los productos, revisa el total y registra el pago.</span></div><button class="xbtn" aria-label="Cerrar" data-close="saleModal" type="button">×</button></div><form id="saleForm"><div class="pos-sale-tools"><span id="posActiveLabel">Compra nueva</span><div class="pos-sale-actions"><button class="btn btn-light" type="button" id="posHoldBtn">◷ Guardar en espera</button><button class="btn btn-light" type="button" id="posOtherBtn">＋ Otra compra</button></div></div><div class="modalbody"><div class="sale-fast-layout">
 <div class="sale-fast-main">
-<div class="field full"><label>Escanear producto o servicio</label><div class="barcode-search-row"><input autocomplete="off" id="saleBarcode" inputmode="text" placeholder="Escribe el nombre o escanea el código" type="text" aria-label="Nombre o código de producto o servicio"/><button type="button" class="barcode-search-trigger" id="openSaleSearch" aria-label="Buscar producto por nombre, categoría o código" title="Buscar producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escribe el nombre o escanea el código. Selecciona una coincidencia para agregarla directamente.</small><div id="saleInlineMatches" hidden style="max-height:220px;overflow:auto;display:grid;gap:5px;margin-top:6px"></div><div id="saleBarcodeFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
+<div class="field full"><label>Escanear producto o servicio</label><div class="barcode-search-row"><input autocomplete="off" id="saleBarcode" placeholder="Escribe el nombre o escanea el código" aria-label="Nombre o código de producto o servicio" type="text" inputmode="text" autocapitalize="off" spellcheck="false"/><button type="button" class="barcode-search-trigger" id="openSaleSearch" aria-label="Buscar producto por nombre, categoría o código" title="Buscar producto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escribe el nombre o escanea el código. Selecciona una coincidencia para agregarla directamente.</small><div id="saleInlineMatches" hidden style="max-height:220px;overflow:auto;display:grid;gap:5px;margin-top:6px"></div><div id="saleBarcodeFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
 <div class="sale-add-row" hidden style="display:none!important">
 <div class="field sale-smart-search-field sale-hidden-select-wrap"><select id="saleProduct" aria-label="Producto seleccionado" class="sale-hidden-select"></select></div>
 <div class="field sale-qty-field"><label>Cantidad</label><input id="saleQty" min="1" required="" step="1" type="number" value="1"/></div>
@@ -6101,7 +6101,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="modalback" id="cashOpModal"><div class="modal sale-fast-modal"><div class="modalhead"><div><h3>Registrar servicio</h3><span class="product-subtitle">Agrega los servicios, revisa el total y registra la operación.</span></div><button class="xbtn" aria-label="Cerrar" data-close="cashOpModal" type="button">×</button></div>
 <form id="cashOpForm"><div class="modalbody"><div class="sale-fast-layout">
 <div class="sale-fast-main">
- <div class="field full"><label>Escanear código de barras</label><input id="cashOpScanner" autocomplete="off" placeholder="Digita el código o escanea el código de barras" type="text"/><small class="muted">Al digitar un código válido se identifica el servicio automáticamente. Presiona Enter para cargarlo.</small><div id="cashOpScanFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
+ <div class="field full"><label>Escanear código de barras</label><input id="cashOpScanner" autocomplete="off" placeholder="Digita el código o escanea el código de barras" type="text" inputmode="text" autocapitalize="off" spellcheck="false"/><small class="muted">Al digitar un código válido se identifica el servicio automáticamente. Presiona Enter para cargarlo.</small><div id="cashOpScanFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
  <div class="sale-add-row">
   <div class="field"><label>Buscar servicio por código o nombre</label><input id="cashOpServiceSearch" list="cashOpServiceSuggestions" autocomplete="off" placeholder="Escribe el código o tipo de operación"/><datalist id="cashOpServiceSuggestions"></datalist><small class="muted">Escribe o selecciona una sugerencia para cargar el servicio.</small><select id="cashOpServiceSelect" aria-label="Servicio seleccionado" style="margin-top:7px"><option value="">Selecciona un servicio...</option></select></div>
   <div class="field sale-qty-field"><label>Valor de la operación</label><div class="mps-money-field mps-money-native"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="cashOpAmount" min="1" placeholder="Valor (COP)" required step="1" type="number"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
@@ -6126,7 +6126,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
  <div class="field"><label>Categoría</label><div id="serviceCatalogCategory" role="status" aria-live="polite" style="display:inline-flex;align-items:center;align-self:flex-start;width:fit-content;max-width:100%;min-height:28px;padding:5px 12px;border:1px solid #ead5d9;border-radius:8px;background:#fff5f6;color:#9e2337;font-size:12px;font-weight:650;letter-spacing:.3px;overflow-wrap:anywhere;box-sizing:border-box"></div></div>
  <div class="field"><label>Proveedor</label><input id="serviceCatalogProvider" value="PUNTORED" readonly aria-readonly="true" /></div>
  <div class="field"><label>Plataforma *</label><select id="serviceCatalogPlatform" required><option value="">Selecciona la plataforma</option><option value="Nequi">Nequi</option><option value="Billeteras virtuales">Billeteras virtuales</option></select></div>
- <div class="field"><label>Código de barras *</label><input id="serviceCatalogBarcode" maxlength="100" placeholder="Escanea o escribe el código" required/></div>
+ <div class="field"><label>Código de barras *</label><input id="serviceCatalogBarcode" maxlength="100" placeholder="Escanea o escribe el código" required type="text" inputmode="text" autocapitalize="off" spellcheck="false"/></div>
  <div class="field"><label>Precio de venta (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="serviceCatalogCommission" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
  <div class="field" id="serviceCatalogCostField"><label>Pago de plataforma Nequi (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="serviceCatalogCost" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div><small>Este cargo solo aplica cuando la plataforma seleccionada es Nequi.</small></div>
  <div class="field service-status-field">
@@ -6146,7 +6146,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="modalback" id="serviceSaleModal"><div class="modal sale-fast-modal"><div class="modalhead"><div><h3>Registrar servicios</h3><span class="product-subtitle">Agrega los servicios, revisa el total y registra el pago.</span></div><button class="xbtn" aria-label="Cerrar" data-close="serviceSaleModal" type="button">×</button></div>
 <form id="serviceSaleForm"><div class="modalbody"><div class="sale-fast-layout">
 <div class="sale-fast-main">
-<div class="field full"><label>Escanear código de barras</label><div class="barcode-search-row"><input id="serviceSaleScanner" autocomplete="off" inputmode="text" placeholder="Digita o escanea el código de barras" type="text" aria-label="Código de barras del servicio"/><button type="button" class="barcode-search-trigger" id="openServiceSearch" aria-label="Buscar servicio por nombre, plataforma o código" title="Buscar servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escanea el código o usa la lupa para buscar manualmente.</small><div id="serviceSaleScanFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
+<div class="field full"><label>Escanear código de barras</label><div class="barcode-search-row"><input id="serviceSaleScanner" autocomplete="off" placeholder="Digita o escanea el código de barras" aria-label="Código de barras del servicio" type="text" inputmode="text" autocapitalize="off" spellcheck="false"/><button type="button" class="barcode-search-trigger" id="openServiceSearch" aria-label="Buscar servicio por nombre, plataforma o código" title="Buscar servicio"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button></div><small class="muted">Escanea el código o usa la lupa para buscar manualmente.</small><div id="serviceSaleScanFeedback" role="status" aria-live="polite" style="font-size:12px;margin-top:6px;min-height:18px"></div></div>
 <div class="sale-add-row">
 <div class="field sale-smart-search-field sale-hidden-select-wrap"><select id="serviceSaleCatalogSelect" aria-label="Servicio seleccionado" class="sale-hidden-select"><option value="">Selecciona un servicio...</option></select></div>
 <div class="field sale-qty-field"><label>Valor total del servicio</label><div id="serviceSaleCommissionPreview" class="input" style="display:flex;align-items:center;min-height:44px;background:#f8fafc;color:#c51f36;font-weight:800">$0</div><small class="muted">Se muestra el valor completo, sin descontar el cargo de la plataforma.</small></div>
@@ -7281,9 +7281,9 @@ async function saveCatalogService(e){
  if(!serviceCatalogReady)return toast('Ejecuta primero MI_PHONE_STORE_CATALOGO_SERVICIOS.sql en Supabase.',true);
  const id=$('serviceCatalogId').value||null,barcode=$('serviceCatalogBarcode').value.trim(),name=$('serviceCatalogName').value.trim(),price=0;
  if(!barcode||!name)return toast('Revisa el tipo de operación y el código de barras del servicio.',true);
- const normalized=barcode.replace(/\s+/g,'').toLowerCase();
+ const normalized=barcode.trim().toLowerCase();
  if(products.some(p=>String(p.sku||'').replace(/\s+/g,'').toLowerCase()===normalized))return toast('Ese código ya pertenece a un producto del inventario. Usa un código diferente.',true);
- if(serviceCatalog.some(s=>String(s.id)!==String(id||'')&&String(s.barcode||'').replace(/\s+/g,'').toLowerCase()===normalized))return toast('Ya existe un servicio con ese código de barras.',true);
+ if(serviceCatalog.some(s=>String(s.id)!==String(id||'')&&String(s.barcode??'').trim().toLowerCase()===normalized))return toast('Ya existe un servicio con ese código de barras.',true);
  const isDirectNequi=name==='NEQUI';const requiresPlatform=name==='BILLETERA';const platform=isDirectNequi?'Nequi':(name==='PAGO DE FACTURAS'?null:$('serviceCatalogPlatform').value);if(name!=='PAGO DE FACTURAS'&&!platform)return toast('Selecciona la plataforma.',true);const commission=parseCOP($('serviceCatalogCommission').value||0);if(!Number.isInteger(commission)||commission<0)return toast('El precio de venta debe ser un valor entero en COP igual o mayor que cero.',true);const cost=isNequiPlatform(platform)?parseCOP($('serviceCatalogCost').value||0):0;if(!Number.isInteger(cost)||cost<0)return toast('El precio de costo debe ser un valor entero en COP igual o mayor que cero.',true);if(isNequiPlatform(platform)&&cost>commission)return toast('El costo no puede ser mayor que la comisión del servicio.',true);const payload={name,barcode,platform,price,commission,cost,provider:'PUNTORED',active:$('serviceCatalogActive').value==='true'};
  const btn=$('saveCatalogServiceBtn');setBusy(btn,true);
  try{
@@ -7957,7 +7957,7 @@ function resolveSaleBarcode(showToast=false){
  const input=$('saleBarcode'),feedback=$('saleBarcodeFeedback');
  const code=(input?.value||'').trim();
  if(!code){if(feedback)feedback.textContent='';return null}
- const normalizeCode=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es-CO').replace(/[\s-]/g,'').trim();
+ const normalizeCode=value=>String(value??'').trim().toLowerCase();
  const normalized=normalizeCode(code);
  // Aceptar cualquiera de los identificadores disponibles en el catálogo, no únicamente SKU.
  const p=products.find(x=>[x.sku,x.barcode,x.code,x.product_code,x.codigo_barras].some(value=>normalizeCode(value)===normalized));
@@ -7969,11 +7969,11 @@ function resolveSaleBarcode(showToast=false){
  return p;
 }
 function identifyCrossBarcode(raw){
- const code=String(raw||'').replace(/\s+/g,'').toLowerCase();
+ const code=String(raw??'').trim().toLowerCase();
  if(!code)return {error:'Ingresa un código de barras.'};
- const normalizeCross=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const normalizeCross=value=>String(value??'').trim().toLowerCase();
  const pp=products.filter(x=>[x.sku,x.barcode,x.code,x.product_code,x.codigo_barras,x.internal_code].some(v=>normalizeCross(v)===normalizeCross(raw)));
- const ss=serviceCatalog.filter(x=>String(x.barcode||'').replace(/\s+/g,'').toLowerCase()===code);
+ const ss=serviceCatalog.filter(x=>String(x.barcode??'').trim().toLowerCase()===code);
  if(pp.length+ss.length>1)return {error:'Código duplicado en el catálogo. Verifica el inventario.'};
  if(pp.length)return {product:pp[0]};
  if(ss.length&&ss[0].active!==false)return {service:ss[0]};
@@ -8069,7 +8069,7 @@ async function exportStyledExcel(sheetName,title,subtitle,headers,dataRows,filen
 }
 
 function normalizeImportHeader(value){
- return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ return String(value??'').trim().toLowerCase();
 }
 function parseInventoryCsv(text){
  const rows=[];let row=[],cell='',quoted=false;
@@ -10119,9 +10119,7 @@ select option:hover {
   }
 
   function processScannedCode(code) {
-    const normalize = value => String(value ?? '').normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es-CO')
-      .replace(/[^a-z0-9]/g, '');
+    const normalize = value => String(value ?? '').trim().toLowerCase();
     const normalized = normalize(code);
     if (!normalized) return;
 
@@ -10190,6 +10188,7 @@ select option:hover {
   };
   document.addEventListener('keydown', function (event) {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
+    if (['Shift','CapsLock','AltGraph'].includes(event.key)) return;
 
     // Si hay un modal abierto, se respeta el flujo de ese formulario.
     if (document.querySelector('.modalback.show')) {
@@ -10337,17 +10336,17 @@ select option:hover {
    starting=true;setMessage('Preparando cámara trasera…');
    try{
      await loadLibrary();
-     scanner=new Html5Qrcode('cameraScanReader',{verbose:false});
      const formats=[
        Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,
        Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,
-       Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,
+       Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39,Html5QrcodeSupportedFormats.CODE_93,
        Html5QrcodeSupportedFormats.ITF,Html5QrcodeSupportedFormats.CODABAR,
        Html5QrcodeSupportedFormats.QR_CODE,Html5QrcodeSupportedFormats.DATA_MATRIX
      ].filter(v=>v!==undefined);
+     scanner=new Html5Qrcode('cameraScanReader',{verbose:false,formatsToSupport:formats});
      await scanner.start(
        cameraId?{deviceId:{exact:cameraId}}:{facingMode:'environment'},
-       {fps:15,qrbox:(w,h)=>({width:Math.floor(Math.min(w*0.88,420)),height:Math.floor(Math.min(h*0.42,180))}),aspectRatio:1.777,disableFlip:true,formatsToSupport:formats,
+       {fps:15,qrbox:(w,h)=>({width:Math.floor(Math.min(w*0.88,420)),height:Math.floor(Math.min(h*0.42,180))}),aspectRatio:1.777,disableFlip:true,
         videoConstraints:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}},
        decodedText=>deliver(decodedText),
        ()=>{}
@@ -16549,6 +16548,24 @@ html body #saleModal #saleForm > .modalbody {min-height:0!important; flex:1 1 au
 #page-repairs .repair-grid .stat:has(#repairDelivered):after{background:#bce2cc!important;}
 #page-repairs .repair-grid .stat:has(#repairReady):before{background:linear-gradient(145deg,#a579d2,#7544a5)!important;box-shadow:0 7px 18px #7544a533!important;}
 #page-repairs .repair-grid .stat:has(#repairDelivered):before{background:linear-gradient(145deg,#42b981,#18754d)!important;box-shadow:0 7px 18px #18754d33!important;}
+</style>
+<style id="mps-repair-received-warranty-swap">
+#page-repairs .rc-card.rc-recibido{--rc-soft:#ffe5e9;--rc-tone:#a52c42}
+#page-repairs .rc-card.rc-devuelto_cliente{--rc-soft:#eaf0ff;--rc-tone:#4059a5}
+#page-repairs #repairsTable tr.repair-row-recibido{--repair-accent:#d93648!important;--repair-border:#f2a1a8!important;--repair-row-soft:#ffe0e3;--repair-row-hover:#ffc1c8}
+#page-repairs #repairsTable tr.repair-row-devuelto_cliente{--repair-accent:#3b82f6!important;--repair-border:#93c5fd!important;--repair-row-soft:#dceaff;--repair-row-hover:#b9d4ff}
+#page-repairs #repairsTable tr.repair-row-recibido > td{background:#ffe0e3!important;color:#8e1d2d!important}
+#page-repairs #repairsTable tr.repair-row-devuelto_cliente > td{background:#dceaff!important;color:#173e78!important}
+#page-repairs #repairsTable tr.repair-row-recibido:is(:hover,:focus-within,:active,.selected) > td{background:#ffc1c8!important;color:#781725!important}
+#page-repairs #repairsTable tr.repair-row-devuelto_cliente:is(:hover,:focus-within,:active,.selected) > td{background:#b9d4ff!important;color:#123568!important}
+#page-repairs #repairsTable tr.repair-row-recibido > td:first-child{border-left-color:#d93648!important}
+#page-repairs #repairsTable tr.repair-row-devuelto_cliente > td:first-child{border-left-color:#3b82f6!important}
+.repair-status.recibido,#page-repairs #repairsTable .repair-status.recibido{background:#ffe0e2!important;color:#a51e2d!important;border-color:#f2a1a8!important}
+.repair-status.devuelto_cliente,#page-repairs #repairsTable .repair-status.devuelto_cliente{background:#dbeafe!important;color:#174ea6!important;border-color:#93c5fd!important}
+#page-repairs .repair-grid .stat:has(#repairReceived){--tint:#ffe5e9;--tone:#a52c42;background:#ffe5e9!important;border-color:#efbdc7!important}
+#page-repairs .repair-grid .stat:has(#repairReceived) :is(.stathead,.statvalue,.statfoot){color:#a52c42!important;text-shadow:none!important}
+#page-repairs .repair-grid .stat:has(#repairReceived):after{background:#efbdc7!important}
+#page-repairs .repair-grid .stat:has(#repairReceived):before{background:linear-gradient(145deg,#d96b7e,#a52c42)!important;box-shadow:0 7px 18px #a52c4233!important}
 </style>
 </body>
 </html>
