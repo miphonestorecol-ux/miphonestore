@@ -1582,11 +1582,11 @@ body:has(#miToolsModal.open) #miToolsFab{display:none!important}
 <style id="dashboard-stat-cards-soft-colors">
 /* Panel principal: paleta propia, distinta a las tarjetas de Servicio Técnico.
    Solo afecta las cuatro tarjetas de indicadores del dashboard. */
-#page-dashboard .stats > .stat:nth-child(1){
+#page-dashboard .stats > .stat:nth-child(2){
   --dash-bg:#e8f7ef;--dash-border:#c3e4d3;--dash-ink:#18764f;--dash-soft:#b5e5cc;
   background:var(--dash-bg)!important;border:1px solid var(--dash-border)!important;
 }
-#page-dashboard .stats > .stat:nth-child(2){
+#page-dashboard .stats > .stat:nth-child(1){
   --dash-bg:#e4f7f6;--dash-border:#bce7e3;--dash-ink:#167c78;--dash-soft:#b5e5df;
   background:var(--dash-bg)!important;border:1px solid var(--dash-border)!important;
 }
@@ -5665,8 +5665,8 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="welcome"><div class="premium-welcome-copy"><div class="premium-brand">MI PHONE STORE · PANEL COMERCIAL</div><h2><span id="premiumGreeting">¡Hola, </span><span id="welcomeName">bienvenido</span>! 👋</h2><p id="welcomeMessage">Bienvenido a MYIHONESTORE. Aquí tienes el resumen de hoy.</p><div id="premiumCash" class="premium-cash" role="status" data-state="unknown"><span></span><b>Consultando caja…</b></div></div><div class="premium-welcome-actions" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="premium-time"><div class="datechip" id="todayDate">HOY</div><div id="premiumClock" class="premium-clock"></div></div><div class="home-sale-button-stack"><button class="btn btn-primary" id="homeUnifiedSaleBtn" type="button" onclick="showSaleModal()"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M2 3h2l3.2 13h12l3-9H5"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg> Nueva venta</button><button class="btn btn-primary" id="unlistedOpen" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;color:#fff"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4m8 4h1v4"/></svg>Comisión</button></div></div></div>
 <div class="pos-wait-panel" id="posWaitPanel"><div class="pos-wait-head"><div><strong>🛒 Ventas en espera · POS</strong></div><button class="btn btn-light" id="posRefreshBtn" type="button">↻ Actualizar</button></div><div id="posWaitMessage" class="pos-wait-message">Cargando ventas pendientes...</div><div id="posWaitList" class="pos-wait-list"></div></div>
 <div class="stats">
-<div id="expectedCashCard" class="stat" style="--tint:#e4fbf2;--tone:#0b9a72"><div class="stathead">Efectivo esperado <button type="button" id="expectedCashToggle" class="staticon" aria-label="Mostrar efectivo esperado" aria-expanded="false" aria-controls="statExpectedCash statExpectedCashNote" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg></button></div><div class="statvalue" id="statExpectedCash" hidden>—</div><div class="statfoot" id="statExpectedCashNote" hidden>Consultando caja</div></div>
 <div class="stat" style="--tint:#eaf0ff;--tone:#4d70d7"><div class="stathead">Valor del inventario <button type="button" id="statValueToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar valor del inventario" aria-expanded="false" aria-controls="statValue statValueNote" disabled>＄</button></div><div class="statvalue money" id="statValue" hidden>—</div><div class="statfoot" id="statValueNote" hidden>Costo estimado de existencias</div></div>
+<div id="expectedCashCard" class="stat" style="--tint:#e4fbf2;--tone:#0b9a72"><div class="stathead">Efectivo esperado <button type="button" id="expectedCashToggle" class="staticon" aria-label="Mostrar efectivo esperado" aria-expanded="false" aria-controls="statExpectedCash statExpectedCashNote" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg></button></div><div class="statvalue" id="statExpectedCash" hidden>—</div><div class="statfoot" id="statExpectedCashNote" hidden>Consultando caja</div></div>
 <div class="stat" style="--tint:#fff4df;--tone:#bd801b"><div class="stathead">Pagos con tarjeta <button type="button" id="statLowToggle" class="staticon dashboard-privacy-toggle" aria-label="Pagos con tarjeta" aria-expanded="false" aria-controls="statLow statLowNote" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></button></div><div class="statvalue" id="statLow" hidden>—</div><div class="statfoot" id="statLowNote" hidden>Total recibido hoy con tarjeta</div></div>
 <div class="stat" style="--tint:#eaf0ff;--tone:#4d70d7"><div class="stathead">Ventas en efectivo <button type="button" id="statSalesToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar ventas en efectivo" aria-expanded="false" aria-controls="statSales statSalesCount" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg></button></div><div class="statvalue money" id="statSales" hidden>—</div><div class="statfoot" id="statSalesCount" hidden>Total registrado hoy</div></div>
 </div>
@@ -6990,7 +6990,7 @@ function renderDashboard(){
  };
  const cardToday=dashboardPaymentTotals('tarjeta'),cashSalesToday=dashboardPaymentTotals('efectivo');
  $('statValue').textContent=isAdmin()?money(value):'—';
- $('statLow').textContent=money(cardToday.total);$('statLowNote').textContent=`Productos: ${money(cardToday.productTotal)} · Servicios: ${money(cardToday.serviceTotal)}`;
+ if(isAdmin()){ $('statLow').textContent=money(cardToday.total);$('statLowNote').textContent=`Productos: ${money(cardToday.productTotal)} · Servicios: ${money(cardToday.serviceTotal)}`; } else if(!$('statLow').dataset.cashConfirmed){$('statLow').textContent='—';$('statLowNote').textContent='Consultando pagos de caja';}
  $('statSales').textContent=money(cashSalesToday.total);$('statSalesCount').textContent=`Productos: ${money(cashSalesToday.productTotal)} · Servicios: ${money(cashSalesToday.serviceTotal)}`;
  document.dispatchEvent(new Event("mi-phone-store:dashboard-cash-refresh"));
  renderServiceDailyTotals();
@@ -8904,6 +8904,13 @@ document.addEventListener('click', function(e){
   try{data.mi_commission_total=await cashCommissionTotal(cashId)}catch(e){data.mi_commission_total=null;console.warn('Comisiones de caja:',e.message||e)}
   if(activeCashRegister?.id!==cashId)return;
   renderCashSummary(data);
+  if(currentProfile?.role==='employee' && bogotaDayOf(activeCashRegister.opened_at)===bogotaDay()){
+   const p=data.card_sales??data.ventas_tarjeta, v=data.card_services??data.servicios_tarjeta;
+   const el=byId('statLow'), note=byId('statLowNote');
+   if(p!=null&&v!=null&&Number.isFinite(Number(p))&&Number.isFinite(Number(v))){
+    el.textContent=fmt(Number(p)+Number(v));note.textContent='Productos: '+fmt(p)+' · Servicios: '+fmt(v);el.dataset.cashConfirmed='1';
+   }else{delete el.dataset.cashConfirmed;el.textContent='—';note.textContent='Resumen de tarjeta no disponible';}
+  }
   try{
    localStorage.setItem(cacheKey,JSON.stringify({
     cashRegisterId:activeCashRegister.id,
@@ -16368,7 +16375,7 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
  function render(card){
   const admin=!!currentUser && currentProfile?.role==='admin';
   const employee=!!currentUser && currentProfile?.role==='employee';
-  const toggleable=card.button.id==='expectedCashToggle'||card.button.id==='statSalesToggle';
+  const toggleable=['expectedCashToggle','statSalesToggle','statLowToggle'].includes(card.button.id);
   const visible=admin||(toggleable&&employee&&card.revealed);
   card.button.closest(".stat").classList.toggle("admin-stat-fixed",admin);
   card.value.hidden=card.note.hidden=!visible;
@@ -16377,8 +16384,8 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
   card.button.setAttribute('aria-label',(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
   card.button.title=(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
  }
- window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[2].note.textContent='Total recibido hoy con tarjeta';cards[3].note.textContent='Total recibido hoy en efectivo';};
- cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&currentProfile?.role==='employee'&&['expectedCashToggle','statSalesToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
+ window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;delete card.value.dataset.cashConfirmed;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[2].note.textContent='Total recibido hoy con tarjeta';cards[3].note.textContent='Total recibido hoy en efectivo';};
+ cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&currentProfile?.role==='employee'&&['expectedCashToggle','statSalesToggle','statLowToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
 })();
 </script>
 <style id="dashboard-privacy-centered">
