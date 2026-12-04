@@ -5667,8 +5667,8 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="stats">
 <div id="expectedCashCard" class="stat" style="--tint:#e4fbf2;--tone:#0b9a72"><div class="stathead">Efectivo esperado <button type="button" id="expectedCashToggle" class="staticon" aria-label="Mostrar efectivo esperado" aria-expanded="false" aria-controls="statExpectedCash statExpectedCashNote" disabled><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg></button></div><div class="statvalue" id="statExpectedCash" hidden>—</div><div class="statfoot" id="statExpectedCashNote" hidden>Consultando caja</div></div>
 <div class="stat" style="--tint:#eaf0ff;--tone:#4d70d7"><div class="stathead">Valor del inventario <button type="button" id="statValueToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar valor del inventario" aria-expanded="false" aria-controls="statValue statValueNote" disabled>＄</button></div><div class="statvalue money" id="statValue" hidden>—</div><div class="statfoot" id="statValueNote" hidden>Costo estimado de existencias</div></div>
-<div class="stat" style="--tint:#fff4df;--tone:#bd801b"><div class="stathead">Stock bajo <button type="button" id="statLowToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar stock bajo" aria-expanded="false" aria-controls="statLow statLowNote" disabled>⚠</button></div><div class="statvalue" id="statLow" hidden>—</div><div class="statfoot" id="statLowNote" hidden>Productos que requieren atención</div></div>
-<div class="stat" style="--tint:#eaf0ff;--tone:#4d70d7"><div class="stathead">Ventas de hoy <button type="button" id="statSalesToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar ventas de hoy" aria-expanded="false" aria-controls="statSales statSalesCount" disabled>↗</button></div><div class="statvalue money" id="statSales" hidden>—</div><div class="statfoot" id="statSalesCount" hidden>Total registrado hoy</div></div>
+<div class="stat" style="--tint:#fff4df;--tone:#bd801b"><div class="stathead">Pagos con tarjeta <button type="button" id="statLowToggle" class="staticon dashboard-privacy-toggle" aria-label="Pagos con tarjeta" aria-expanded="false" aria-controls="statLow statLowNote" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></button></div><div class="statvalue" id="statLow" hidden>—</div><div class="statfoot" id="statLowNote" hidden>Total recibido hoy con tarjeta</div></div>
+<div class="stat" style="--tint:#eaf0ff;--tone:#4d70d7"><div class="stathead">Ventas en efectivo <button type="button" id="statSalesToggle" class="staticon dashboard-privacy-toggle" aria-label="Mostrar ventas en efectivo" aria-expanded="false" aria-controls="statSales statSalesCount" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg></button></div><div class="statvalue money" id="statSales" hidden>—</div><div class="statfoot" id="statSalesCount" hidden>Total registrado hoy</div></div>
 </div>
 <div class="grid2">
 <div class="panel inventory-alert-compact"><div class="panelhead"><div><h3>Alertas de inventario</h3><p>Productos por reponer</p></div><span class="badge low" id="alertCount">0 alertas</span></div><div class="panelbody"><div class="alertlist" id="alertList"></div><div id="alertPagination" class="alert-pagination" aria-label="Paginación de alertas de inventario"></div></div></div>
@@ -6013,7 +6013,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="field full"><label>Equipo, marca, modelo o serial *</label><input id="rDeviceInfo" maxlength="300" placeholder="Escribe libremente: iPhone 13, Samsung A54, portátil Lenovo, IMEI o serial..." required="" autocomplete="off"/><small>Puedes escribir toda la información del equipo en un solo campo.</small></div>
 <div class="field" style="display:none" aria-hidden="true"><select id="rDeviceType"><option value="Celular">Celular</option><option value="Computador">Computador</option></select><input id="rBrand"/><input id="rModel"/><input id="rSerial"/></div>
 <div class="field"><label>Nombre del cliente *</label><input id="rCustomer" maxlength="120" placeholder="Nombre completo" required=""/></div>
-<div class="field"><label>Teléfono del cliente</label><input id="rPhone" type="tel" inputmode="numeric" pattern="[0-9]{0,10}" autocomplete="tel" minlength="0" maxlength="10" placeholder="Solo números"/></div>
+<div class="field" id="repairPhoneHistoryField"><label>Teléfono del cliente</label><input id="rPhone" type="tel" inputmode="numeric" pattern="[0-9]{0,10}" autocomplete="tel" minlength="0" maxlength="10" placeholder="Solo números"/><div id="repairPhoneHistory" role="status" aria-live="polite" hidden></div></div>
 <div class="field full" id="promoConsent"><strong><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.2-4.5A8 8 0 1 1 20 11.5Z"/><path d="M9 11h6m-6 3h4"/></svg>Promociones por WhatsApp</strong><label class="promoCheck"><input type="checkbox" id="promoOptIn"/> El cliente autoriza recibir promociones de MI PHONE STORE cada seis meses.</label><small id="promoConsentStatus" aria-live="polite"></small><button type="button" id="promoSaveConsent" class="promoButton" hidden>Guardar autorización</button></div><div class="field"><label>Fecha de recepción *</label><input id="rReceivedAt" required="" type="date" lang="es-CO"/></div>
 <div class="field" hidden style="display:none!important"><label>Fecha estimada</label><input id="rPromisedAt" type="date" lang="es-CO"/></div><div class="field"><label for="rActualDelivery">Fecha de entrega</label><input id="rActualDelivery" type="date" lang="es-CO" readonly disabled aria-label="Fecha real de entrega automática"/></div>
 <div class="product-section-title"><span>02</span> Diagnóstico y reparación</div>
@@ -6692,6 +6692,7 @@ function fillRepair(r=null){
  $('rDeviceInfo').value=[r?.brand,r?.model,r?.serial_number].filter(Boolean).join(' · ');
  $('rCustomer').value=r?.customer_name||'';
  $('rPhone').value=r?.customer_phone||'';
+ scheduleRepairPhoneHistory();
  const receptionToday=dateKeyBogota(new Date());
  $('rReceivedAt').removeAttribute('min');
  $('rReceivedAt').value=(r?.received_at||receptionToday).slice(0,10);
@@ -6976,7 +6977,21 @@ function renderDashboard(){
  const operationCommissions=cashToday.reduce((sum,x)=>sum+(isNequiPlatform(x.platform)?Math.max(0,Number(x.commission)||0):0),0);
  const cashCommissions=serviceCommissions+operationCommissions;
  const salesAmount=productSalesAmount+serviceSalesAmount+cashNetAmount;
- $('statValue').textContent=isAdmin()?money(value):'—';$('statLow').textContent=low.length.toLocaleString('es-CO');$('statSales').textContent=money(salesAmount);$('statSalesCount').textContent=`Productos: ${money(productSalesAmount)} · Servicios: ${money(serviceSalesAmount)} · ${todays.length} venta(s) y ${todaysServiceSales.length} servicio(s)`;
+ const dashboardPaymentKind=x=>String(x.payment_method||'').trim().toLowerCase();
+ const dashboardPaymentTotals=kind=>{
+  const matches=x=>kind==='tarjeta'?['tarjeta','tarjeta de crédito','tarjeta de credito','tarjeta de débito','tarjeta de debito'].includes(dashboardPaymentKind(x)):dashboardPaymentKind(x)==='efectivo';
+  const productTotal=todays.filter(matches).reduce((sum,x)=>sum+Number(x.total||0),0);
+  const serviceTotal=todaysServiceSales.filter(x=>matches(x)&&!x.anulado&&!x.canceled&&!isSaleCanceled(x)).reduce((sum,x)=>{
+   const catalogService=serviceCatalog.find(item=>String(item.id)===String(x.service_id));
+   const gross=Number(x.amount||0);
+   return sum+(isNequiPlatform(catalogService?.platform)?Math.max(0,gross-Math.max(0,Number(x.cost)||0)):gross);
+  },0);
+  return {productTotal,serviceTotal,total:productTotal+serviceTotal};
+ };
+ const cardToday=dashboardPaymentTotals('tarjeta'),cashSalesToday=dashboardPaymentTotals('efectivo');
+ $('statValue').textContent=isAdmin()?money(value):'—';
+ $('statLow').textContent=money(cardToday.total);$('statLowNote').textContent=`Productos: ${money(cardToday.productTotal)} · Servicios: ${money(cardToday.serviceTotal)}`;
+ $('statSales').textContent=money(cashSalesToday.total);$('statSalesCount').textContent=`Productos: ${money(cashSalesToday.productTotal)} · Servicios: ${money(cashSalesToday.serviceTotal)}`;
  document.dispatchEvent(new Event("mi-phone-store:dashboard-cash-refresh"));
  renderServiceDailyTotals();
  renderRecentProductsPage();
@@ -16349,7 +16364,7 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
 </style>
 <script id="expected-cash-privacy-script">
 (function(){
- const cards=[['expectedCashToggle','statExpectedCash','statExpectedCashNote','Efectivo esperado'],['statValueToggle','statValue','statValueNote','Valor del inventario'],['statLowToggle','statLow','statLowNote','Stock bajo'],['statSalesToggle','statSales','statSalesCount','Ventas de hoy']].map(([b,v,n,label])=>({button:document.getElementById(b),value:document.getElementById(v),note:document.getElementById(n),label,revealed:false}));
+ const cards=[['expectedCashToggle','statExpectedCash','statExpectedCashNote','Efectivo esperado'],['statValueToggle','statValue','statValueNote','Valor del inventario'],['statLowToggle','statLow','statLowNote','Pagos con tarjeta'],['statSalesToggle','statSales','statSalesCount','Ventas en efectivo']].map(([b,v,n,label])=>({button:document.getElementById(b),value:document.getElementById(v),note:document.getElementById(n),label,revealed:false}));
  function render(card){
   const admin=!!currentUser && currentProfile?.role==='admin';
   const employee=!!currentUser && currentProfile?.role==='employee';
@@ -16362,7 +16377,7 @@ html body #saleModal #openSaleSearch.barcode-search-trigger svg {color:inherit!i
   card.button.setAttribute('aria-label',(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase());
   card.button.title=(!toggleable||admin)?card.label:(visible?'Ocultar ':'Mostrar ')+card.label.toLowerCase();
  }
- window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[3].note.textContent='Total registrado hoy';};
+ window.miResetExpectedCashVisibility=function(){cards.forEach(card=>{card.revealed=false;card.value.textContent='—';render(card);});cards[0].note.textContent='Consultando caja';cards[0].note.title='';cards[2].note.textContent='Total recibido hoy con tarjeta';cards[3].note.textContent='Total recibido hoy en efectivo';};
  cards.forEach(card=>{card.button.addEventListener('click',function(){if(currentUser&&currentProfile?.role==='employee'&&['expectedCashToggle','statSalesToggle'].includes(card.button.id)){card.revealed=!card.revealed;render(card);}});render(card);});
 })();
 </script>
@@ -16584,6 +16599,50 @@ html body #saleModal #saleForm > .modalbody {min-height:0!important; flex:1 1 au
 #promoConsent #promoOptIn{appearance:auto!important;-webkit-appearance:checkbox!important;flex:0 0 17px!important;width:17px!important;height:17px!important;min-width:17px!important;max-width:17px!important;min-height:17px!important;max-height:17px!important;margin:0!important;padding:0!important;accent-color:#198754!important;cursor:pointer;}
 #promoConsent #promoOptIn:focus-visible{outline:2px solid #198754;outline-offset:3px;}
 #promoConsentStatus:empty{display:none!important;}
+</style>
+
+<script id="mps-repair-phone-history">
+let repairPhoneHistoryTimer, repairPhoneHistorySeq=0;
+function scheduleRepairPhoneHistory(){
+ clearTimeout(repairPhoneHistoryTimer); const seq=++repairPhoneHistorySeq;
+ const input=document.getElementById('rPhone'), box=document.getElementById('repairPhoneHistory');
+ const phone=input.value.replace(/\D/g,''); const uid=currentUser?.id;
+ box.hidden=true;box.textContent='';if(phone.length!==10||!uid||!sb)return;
+ function show(kind,title,detail){box.className=kind;box.replaceChildren();const icon=document.createElement('span');icon.className='history-symbol';icon.textContent=kind==='active'?'!':kind==='returning'?'✓':'i';icon.setAttribute('aria-hidden','true');const text=document.createElement('div');const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=detail;text.append(strong,small);box.append(icon,text);box.hidden=false;}
+ show('neutral','Consultando historial…','');
+ repairPhoneHistoryTimer=setTimeout(async()=>{
+ try{
+ const result=await sb.from('repairs').select('id,brand,model,device_type,status,received_at,created_at').eq('customer_phone',phone).order('received_at',{ascending:false,nullsFirst:false}).limit(1000);
+ if(seq!==repairPhoneHistorySeq||currentUser?.id!==uid||input.value.replace(/\D/g,'')!==phone)return;
+ if(result.error)throw result.error;
+ const rows=(result.data||[]).filter(r=>String(r.id)!==document.getElementById('repairId').value);
+ const active=rows.filter(r=>['recibido','en_proceso','espera_repuesto','listo','devuelto_cliente'].includes(r.status));
+ const past=rows.length-active.length;
+ const day=r=>{const v=r.received_at||r.created_at;if(!v)return '';const d=dateKeyBogota(v);return /^\d{4}-\d{2}-\d{2}$/.test(d)?d:'';};
+ const fmt=d=>d?d.split('-').reverse().join('/'):'Fecha no registrada';
+ const today=dateKeyBogota(new Date());
+ const [yy,mm,dd]=today.split('-').map(Number);const cutoff=new Date(Date.UTC(yy,mm-7,1));cutoff.setUTCDate(Math.min(dd,new Date(Date.UTC(cutoff.getUTCFullYear(),cutoff.getUTCMonth()+1,0)).getUTCDate()));const threshold=cutoff.toISOString().slice(0,10);
+ const latest=rows.map(day).filter(Boolean).sort().pop();
+ const visit='Última visita: '+fmt(latest);
+ if(active.length){const old=active.filter(r=>day(r)&&day(r)<=threshold);const ordered=[...old,...active.filter(r=>!old.includes(r))];const names=ordered.map(r=>{const name=[r.brand,r.model].filter(Boolean).join(' ')||r.device_type||'Equipo';return name+' · Ingreso: '+fmt(day(r))+(old.includes(r)?' (6 meses o más)':'');});show('active',old.length?old.length+' equipo(s) pendiente(s) hace 6 meses o más':active.length+' equipo(s) pendiente(s)',names.join(' | ')+(past?' · '+past+' servicio(s) anterior(es)':'')+' · '+visit);}
+ else if(rows.length)show('returning','Cliente recurrente',rows.length+' servicio(s) técnico(s) anterior(es). · '+visit);
+ else show('neutral','Sin otros registros','No se encontraron otros servicios con este número.');
+ }catch(e){if(seq===repairPhoneHistorySeq&&currentUser?.id===uid)show('neutral','Historial no disponible','No fue posible consultar los registros.');}
+ },350);
+}
+document.getElementById('rPhone').addEventListener('input',scheduleRepairPhoneHistory);
+</script>
+<style id="mps-repair-phone-history-style">
+#repairPhoneHistory[hidden]{display:none!important}#repairPhoneHistory{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border:1px solid #d8e4f5;border-radius:10px;background:#edf4ff;color:#365b92;min-width:0}#repairPhoneHistory.active{background:#fff5e5;border-color:#f0d8ad;color:#946019}#repairPhoneHistory.returning{background:#eaf7ef;border-color:#cce8d6;color:#23734c}#repairPhoneHistory .history-symbol{flex:0 0 21px;height:21px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}#repairPhoneHistory strong{display:block;font-size:12px;line-height:1.4}#repairPhoneHistory small{display:block!important;color:inherit!important;font-size:11px;line-height:1.4;overflow-wrap:anywhere;margin:3px 0 0!important}#repairPhoneHistory small:empty{display:none!important}
+</style>
+<style id="mps-repair-phone-history-alignment">
+#repairModal .formgrid > .field:has(#rCustomer),#repairModal #repairPhoneHistoryField{align-self:start!important;align-content:start!important;grid-auto-rows:max-content!important;gap:7px!important;min-width:0;}
+#repairModal .field:has(#rCustomer)>label,#repairModal #repairPhoneHistoryField>label{margin:0 0 4px!important;line-height:1.4!important;}
+#repairModal #rCustomer,#repairModal #rPhone{height:44px!important;min-height:44px!important;max-height:44px!important;box-sizing:border-box!important;margin:0!important;padding:0 13px!important;}
+#repairModal #repairPhoneHistory{padding:6px 9px!important;gap:7px!important;border-radius:9px!important;align-items:center!important;}
+#repairModal #repairPhoneHistory .history-symbol{flex:0 0 18px!important;width:18px!important;height:18px!important;font-size:11px!important;}
+#repairModal #repairPhoneHistory strong{font-size:11px!important;line-height:1.35!important;}
+#repairModal #repairPhoneHistory small{font-size:10px!important;line-height:1.35!important;margin:2px 0 0!important;}
 </style>
 </body>
 </html>
