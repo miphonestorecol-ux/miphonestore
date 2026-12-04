@@ -10503,10 +10503,10 @@ select option:hover {
   const phoneIds = new Set(['rPhone','sPhone']);
   function cleanPhone(el){
     if(!el || !phoneIds.has(el.id)) return;
-    const cleaned = el.value.replace(/\\D/g, '').slice(0,10);
+    const cleaned = el.value.replace(/\D/g, '').slice(0,10);
     if(el.value !== cleaned){
       const start = el.selectionStart;
-      const before = el.value.slice(0, start || 0).replace(/\\D/g, '').slice(0,10).length;
+      const before = el.value.slice(0, start || 0).replace(/\D/g, '').slice(0,10).length;
       el.value = cleaned;
       try { el.setSelectionRange(Math.min(before,10), Math.min(before,10)); } catch(_) {}
     }
@@ -10514,16 +10514,19 @@ select option:hover {
     el.inputMode='numeric';
     el.pattern='[0-9]{0,10}';
   }
+  document.addEventListener('beforeinput', function(e){
+    if(phoneIds.has(e.target.id) && e.inputType === 'insertText' && e.data && /[^0-9]/.test(e.data)) e.preventDefault();
+  }, true);
   document.addEventListener('input', function(e){ cleanPhone(e.target); }, true);
   document.addEventListener('change', function(e){ cleanPhone(e.target); }, true);
   document.addEventListener('paste', function(e){
     const el=e.target;
     if(!el || !phoneIds.has(el.id)) return;
     e.preventDefault();
-    const pasted=(e.clipboardData || window.clipboardData).getData('text').replace(/\\D/g,'');
+    const pasted=(e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'');
     const a=el.selectionStart ?? el.value.length;
     const b=el.selectionEnd ?? el.value.length;
-    el.value=(el.value.slice(0,a)+pasted+el.value.slice(b)).replace(/\\D/g,'').slice(0,10);
+    el.value=(el.value.slice(0,a)+pasted+el.value.slice(b)).replace(/\D/g,'').slice(0,10);
     el.dispatchEvent(new Event('input',{bubbles:true}));
   }, true);
   function initPhoneLimits(){
