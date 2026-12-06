@@ -5607,7 +5607,12 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 #promoConsentStatus{font-size:12px!important;margin:0!important}
 #promoConsent .promoButton{padding:5px 9px!important;min-height:0!important}
 </style>
-</head>
+<style id="mps-calendar-today">#mpsCal .mc-grid button[aria-current="date"]{background:#ffe4e8!important;color:#a51132!important;-webkit-text-fill-color:#a51132!important;border:1px solid #e76b83!important;font-weight:750!important}#mpsCal .mc-grid button[aria-current="date"][aria-selected="true"]{background:#be123c!important;color:white!important;-webkit-text-fill-color:white!important;border-color:#be123c!important}</style><style>body #rPartsVisibility[hidden]{display:none!important}body #rPartsVisibility:not([hidden]){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:0!important;border:1px solid #e6c9d1!important;border-radius:10px;background:#fff5f7!important;color:#a51d38!important;cursor:pointer;box-shadow:none!important}body #rPartsVisibility:hover{background:#fce5eb!important;color:#861334!important}body #rPartsVisibility:focus-visible{outline:2px solid #a51d38;outline-offset:2px}body #rPartsVisibility svg{flex:none;pointer-events:none}body #repairFinancialFields input[type=password]{min-width:0;width:100%;letter-spacing:2px;}</style><style id="mps-compact-parts-eye">
+body #repairFinancialFields #rPartsVisibility:not([hidden]){flex:0 0 26px!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;padding:0!important;margin:0!important;border:0!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+body #repairFinancialFields #rPartsVisibility svg{width:15px!important;height:15px!important;stroke-width:1.7!important}
+body #repairFinancialFields #rPartsVisibility:not([hidden]):hover{background:#fce5eb!important}
+body #repairFinancialFields .mps-money-field:has(#rPartsVisibility:not([hidden])){gap:5px!important;padding-right:7px!important}
+</style></head>
 <body>
 <div aria-describedby="appConfirmMessage" aria-labelledby="appConfirmTitle" aria-modal="true" class="confirm-overlay" id="appConfirm" role="dialog">
 <div class="confirm-card">
@@ -5642,6 +5647,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <button data-page="products"><span class="ico">▣</span>Inventario</button>
 <button data-page="cashOps"><span class="ico">⇄</span>Servicios</button>
 <button data-page="repairs"><span class="ico">🛠</span>Servicio técnico</button>
+
 <button data-page="expenses"><span class="ico">↘</span>Salidas de caja</button>
 <button data-page="movements"><span class="ico">⇄</span>Movimientos</button>
 <button data-page="suppliers"><span class="ico">♧</span>Proveedores</button>
@@ -5655,7 +5661,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="sidebottom"><div class="userline"><div class="avatar" id="userAvatar">U</div><div style="min-width:0"><b id="userName">Usuario</b><small id="userRole">Empleado</small></div></div><button class="btn btn-light" id="logoutBtn" title="Cerrar sesión" aria-label="Cerrar sesión" style="width:100%;margin-top:14px;background:#1a2942;border-color:#2b3a54;color:#d8e2f1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg></button></div>
 </aside>
 <main class="main">
-<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Abrir menú" class="mobilemenu" id="mobileMenu" title="Abrir menú"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div><div class="eyebrow" id="topEyebrow">VISTA GENERAL</div><h1 id="topTitle">Panel de control</h1></div><button type="button" id="mpsFullscreenToggle" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div><div class="top-actions"><button type="button" id="promoBell" title="Promociones pendientes" aria-label="Promociones pendientes"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="promoCount" hidden></span></button><div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Buscar producto..."/></div><button class="btn btn-primary" id="topAddProduct">＋ Nuevo producto</button></div></header>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Abrir menú" class="mobilemenu" id="mobileMenu" title="Abrir menú"><svg aria-hidden="true" focusable="false" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button><div><div class="eyebrow" id="topEyebrow">VISTA GENERAL</div><h1 id="topTitle">Panel de control</h1></div><button type="button" id="mpsFullscreenToggle" title="Pantalla completa" aria-label="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button><button type="button" id="waLaunch" disabled aria-disabled="true" title="WhatsApp integrado temporalmente deshabilitado" aria-label="WhatsApp integrado temporalmente deshabilitado"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.1-4.4A8.5 8.5 0 1 1 20 11.5Z"/><path d="m8 8 2 3-1 1c1 2 2 3 4 3l1-1 3 1"/></svg></button></div><div class="top-actions"><button type="button" id="promoBell" title="Promociones pendientes" aria-label="Promociones pendientes"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="promoCount" hidden></span></button><div class="searchbox"><span>⌕</span><input id="globalSearch" placeholder="Buscar producto..."/></div><button class="btn btn-primary" id="topAddProduct">＋ Nuevo producto</button></div></header>
 <div class="content">
 <section class="page" id="page-expenses"><div class="pagehead"><div><h2>Salidas de caja</h2><p>Registra los pagos y gastos del negocio.</p></div><button class="btn btn-light" id="expenseRefresh" type="button">↻ Actualizar</button></div>
 <div class="stats expense-stats"><div class="stat"><div class="stathead">Salidas en efectivo · período</div><div class="statvalue" id="expenseCash">—</div></div><div class="stat"><div class="stathead">Salidas por transferencia · período</div><div class="statvalue" id="expenseDigital">—</div></div></div>
@@ -5735,11 +5741,11 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <div class="toolbar" role="group" aria-label="Historial de ventas"><button type="button" id="salesGeneralTab" class="btn btn-primary" aria-pressed="true">Ventas</button><button type="button" id="salesCommissionTab" class="btn btn-light" aria-pressed="false">Comisiones</button></div>
 <div id="salesGeneralPane"><div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stathead">Ventas registradas <span class="staticon">↗</span></div><div class="statvalue" id="salesTotalCount">0</div><div class="statfoot">Transacciones del historial cargado</div></div><div class="stat"><div class="stathead">Ingresos acumulados <span class="staticon">＄</span></div><div class="statvalue money" id="salesTotalValue">$0</div><div class="statfoot">Suma de ventas registradas</div></div><div class="stat"><div class="stathead">Unidades vendidas <span class="staticon">▣</span></div><div class="statvalue" id="salesUnits">0</div><div class="statfoot">Según el detalle de ventas</div></div></div>
 
-<div class="toolbar"><div class="filters"><input id="salesSearch" placeholder="Buscar venta o producto..."/><input aria-label="Desde" id="salesFrom" type="date" lang="es-CO"/><input aria-label="Hasta" id="salesTo" type="date" lang="es-CO"/></div><button class="btn btn-light" id="exportSales">⇩ Exportar CSV</button></div>
+<div class="toolbar mps-compact-history"><div class="filters"><input id="salesSearch" placeholder="Buscar venta o producto..."/><input aria-label="Desde" id="salesFrom" type="date" lang="es-CO"/><input aria-label="Hasta" id="salesTo" type="date" lang="es-CO"/></div><button type="button" class="btn btn-primary mps-consult" id="salesConsult">Consultar</button><button class="btn btn-light" id="exportSales">⇩ Exportar CSV</button></div>
 <div class="panel"><div class="tablewrap"><table><thead><tr><th>Tipo de registro</th><th>Fecha</th><th>Registrado por</th><th>Productos</th><th>Pago / Plataforma</th><th>Valor y comisión</th><th>Detalle / Observación</th></tr></thead><tbody id="salesTable"></tbody></table></div><div class="empty hidden" id="salesEmpty"><span>↗</span>Aún no hay ventas registradas.</div></div>
 <div class="panel" style="margin-top:18px"><div class="panelhead"><div><h3>Ventas previstas para mañana</h3><p>Los avisos quedan visibles para el administrador y no descuentan inventario hasta confirmar la venta real.</p></div><button class="btn btn-primary" id="newSaleReportBtn">＋ Reportar venta prevista</button></div><div class="tablewrap"><table><thead><tr><th>Fecha prevista</th><th>Producto</th><th>Cantidad</th><th>Reportado por</th><th>Observación</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="saleReportsTable"></tbody></table></div><div class="empty hidden" id="saleReportsEmpty"><span>◷</span>No hay ventas previstas pendientes.</div></div>
 </div>
-<div id="salesCommissionPane" class="hidden"><div class="toolbar"><div class="filters"><input id="commissionSearch" placeholder="Buscar nombre o usuario..." aria-label="Buscar comisión"><input id="commissionFrom" type="date" aria-label="Desde"><input id="commissionTo" type="date" aria-label="Hasta"></div></div><div class="panel"><div class="panelhead"><div><h3>Historial de comisiones</h3><p id="commissionSummary"></p></div></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Cantidad</th><th>Valor</th><th>Total</th><th>Fecha</th><th>Usuario</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="commissionTable"></tbody></table></div></div></div>
+<div id="salesCommissionPane" class="hidden"><div class="toolbar mps-compact-history"><div class="filters"><input id="commissionSearch" placeholder="Buscar nombre o usuario..." aria-label="Buscar comisión"><input id="commissionFrom" type="date" aria-label="Desde"><input id="commissionTo" type="date" aria-label="Hasta"></div><button type="button" class="btn btn-primary mps-consult" id="commissionConsult">Consultar</button></div><div class="panel"><div class="panelhead"><div><h3>Historial de comisiones</h3><p id="commissionSummary"></p></div></div><div class="tablewrap"><table><thead><tr><th>Nombre</th><th>Cantidad</th><th>Valor</th><th>Total</th><th>Fecha</th><th>Usuario</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="commissionTable"></tbody></table></div></div></div>
 </section>
 
 <style id="mps-cashops-custom-dropdown-style">
@@ -5782,7 +5788,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 <button class="stat cash-stat-action" id="cashOpsAmountCard" title="Ver operaciones de hoy" type="button"><div class="stathead">Monto operado hoy</div><div class="statvalue money" id="cashOpsAmountToday">$0</div><div class="statfoot">Total cobrado menos el pago a la plataforma · Pulsa para ver el detalle</div></button>
 <button class="stat cash-stat-action" id="cashOpsCommissionCard" title="Ver operaciones con comisión de hoy" type="button"><div class="stathead">Descuento de plataforma</div><div class="statvalue money" id="cashOpsCommissionToday">$0</div><div class="statfoot">Valor descontado por la plataforma en las operaciones de hoy</div></button>
 </div>
-<div class="toolbar"><div class="filters"><input id="cashOpsSearch" placeholder="Buscar empleado, plataforma u observaciones..."/><select id="cashOpsTypeFilter"><option value="">Todas las operaciones</option><option value="transferencia">Transferencias</option><option value="retiro">Retiros</option><option value="servicio">Servicios</option></select><select id="cashOpsPlatformFilter"><option value="">Todas las plataformas</option><option value="Nequi">Nequi</option><option value="Billeteras virtuales">Billeteras virtuales</option></select></div><button class="btn btn-light" id="exportCashOps">⇩ Exportar CSV</button></div>
+<div class="toolbar mps-compact-history"><div class="filters"><input id="cashOpsSearch" placeholder="Buscar empleado, plataforma u observaciones..."/><select id="cashOpsTypeFilter"><option value="">Todas las operaciones</option><option value="transferencia">Transferencias</option><option value="retiro">Retiros</option><option value="servicio">Servicios</option></select><select id="cashOpsPlatformFilter"><option value="">Todas las plataformas</option><option value="Nequi">Nequi</option><option value="Billeteras virtuales">Billeteras virtuales</option></select><input aria-label="Desde" id="cashOpsFrom" type="date" lang="es-CO"/><input aria-label="Hasta" id="cashOpsTo" type="date" lang="es-CO"/></div><button type="button" class="btn btn-primary mps-consult" id="cashOpsConsult">Consultar</button><button class="btn btn-light" id="exportCashOps">⇩ Exportar CSV</button></div>
 <div class="panel"><div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Operación</th><th>Plataforma</th><th>Cantidad</th><th>Valor operado</th><th>Descuento plataforma</th><th>Empleado</th></tr></thead><tbody id="cashOpsTable"></tbody></table></div><div class="empty hidden" id="cashOpsEmpty"><span>⇄</span>No hay operaciones ni servicios registrados.</div></div>
 </section>
 
@@ -5868,6 +5874,11 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 }
 </style>
 
+<section id="page-whatsapp" role="dialog" aria-label="WhatsApp" hidden inert>
+<div class="wa-window">
+<div class="pagehead"><div><h2>WhatsApp</h2><p>MI PHONE STORE</p></div><div class="wa-window-actions"><span class="wa-demo-tag">Demostración</span><button type="button" id="waBillingOpen" hidden title="Saldo y consumo">Saldo y consumo</button><button type="button" id="waMin" title="Minimizar" aria-label="Minimizar">−</button><button type="button" id="waMax" title="Maximizar" aria-label="Maximizar">□</button><button type="button" id="waClose" title="Cerrar" aria-label="Cerrar">×</button></div></div>
+<section id="waBillingPanel" hidden aria-label="Saldo y consumo"><div class="wab-head"><div><h3>Saldo y consumo</h3><p>Infobip · Control administrativo · versión saldo V2</p></div><button type="button" id="waBillingClose">Volver al chat</button></div><div class="wab-note" id="waTrialNotice" role="status">Periodo de prueba · datos de la última captura, sin sincronización real.</div><div class="wab-grid wab-activity"><div><small>Periodo gratuito restante · estimado</small><strong id="waTrialDays">14 días</strong><span>Vencimiento estimado: 18/12/2026</span></div><div><small>Mensajes gratuitos disponibles</small><strong>97 de 100</strong><progress value="97" max="100" style="width:100%;accent-color:#16834d"></progress><span>Última captura: 04/12/2026 · 3 utilizados</span></div></div><div class="wab-balance"><small>Saldo disponible</small><strong id="waRealBalance">Sin consultar</strong><span id="waRealBalanceNote">Modalidad prepago · pendiente de conexión</span></div><h4>Control financiero</h4><div class="wab-grid"><div><small>Consumo hoy</small><strong>—</strong></div><div><small>Consumo mensual</small><strong>—</strong></div><div><small>Mensajes facturables</small><strong>—</strong></div><div><small>Total recargado</small><strong>—</strong></div></div><h4>Estadísticas de WhatsApp</h4><div class="wab-grid wab-activity"><div><small>Mensajes recibidos</small><strong>—</strong><span>Estadística independiente del saldo</span></div><div><small>Mensajes enviados</small><strong>—</strong><span>Según tarifa aplicable</span></div></div><h4>Historial de recargas</h4><p>Pendiente de sincronización con Infobip.</p><p id="waSyncStatus" role="status">Sin conexión al saldo real. La actualización automática de pagos requiere integración segura en Supabase.</p><button type="button" id="waRefreshTrial" style="padding:10px;border-radius:10px;border:1px solid #b9d8cb;background:white;cursor:pointer">Actualizar estado local</button> <a href="https://portal.infobip.com/" target="_blank" rel="noopener noreferrer">Consultar o recargar en Infobip ↗</a></section><div class="wa-banner"><span>●</span><div><b>Modo de demostración</b><small>Sin conexión a mensajes reales.</small></div></div>
+<div class="wa-metrics"><div><small>Conversaciones</small><strong id="waCount">3</strong></div><div><small>Por atender</small><strong id="waPending">2</strong></div><div><small>Respondidas</small><strong id="waAnswered">1</strong></div></div><div class="wa-shell"><aside class="wa-side"><div class="wa-sidehead"><b>Conversaciones</b><small>Bandeja de atención</small><input id="waSearchDemo" placeholder="Buscar conversación" aria-label="Buscar conversación"><div class="wa-filters"><button type="button" data-filter="all" class="chosen">Todos</button><button type="button" data-filter="pending">Por atender</button><button type="button" data-filter="answered">Respondidas</button></div></div><div id="waContactsDemo"></div></aside><div class="wa-chat"><header class="wa-chathead"><button type="button" id="waBackDemo" aria-label="Volver a conversaciones">‹</button><div class="wa-avatar" id="waAvatarDemo">C</div><div><b id="waNameDemo"></b><small id="waTopicDemo"></small></div></header><div class="wa-messages" id="waMessagesDemo"></div><div class="wa-quick"><button type="button" data-reply="¡Hola! Gracias por comunicarte con MI PHONE STORE.">Saludo</button><button type="button" data-reply="Con gusto verificamos tu solicitud.">Consultar</button><button type="button" data-reply="Gracias por confiar en nosotros.">Agradecimiento</button></div><form id="waFormDemo" class="wa-compose"><input id="waInputDemo" placeholder="Escribe un mensaje de prueba…" aria-label="Mensaje de prueba" maxlength="1000" autocomplete="off"><button type="submit" aria-label="Simular envío">➤</button></form><div class="wa-foot">Simulación local · Los mensajes no se guardan ni se envían.</div></div></div></div></section>
 <section class="page" id="page-movements">
 <div class="pagehead"><div><h2>Movimientos de inventario</h2><p>Historial de entradas, salidas, ajustes y ventas.</p></div><button class="btn btn-primary" id="newMovementBtn">＋ Nuevo movimiento</button></div>
 <div class="toolbar"><div class="filters"><input id="movementSearch" placeholder="Buscar producto o referencia..."/><select id="movementType"><option value="">Todos los movimientos</option><option value="entrada">Entrada</option><option value="salida">Salida</option><option value="ajuste">Ajuste</option><option value="venta">Venta</option></select></div><button class="btn btn-light" id="exportMovements">⇩ Exportar CSV</button></div>
@@ -6022,7 +6033,7 @@ button[data-cancel-sale]:hover,button.mps-cancel-action:hover{background:#ffe0e4
 
 <div class="field"><label>Estado del servicio *</label><select id="rStatus" required=""><option value="recibido">Recibido</option><option value="en_proceso">En proceso</option><option value="listo">Listo para entregar</option><option value="entregado">Entregado</option><option value="devuelto_cliente">Garantía</option><option value="no_reparado">No Reparado</option></select></div>
 <div class="field" id="rWarrantyWrap" style="display:none"><label for="rWarrantyDays">Garantía del servicio *</label><select id="rWarrantyDays" disabled><option value="30">30 días</option><option value="60">60 días</option><option value="90" selected>90 días</option><option value="180">180 días</option><option value="365">1 año</option><option value="custom">Personalizada</option></select></div><div class="field" id="rWarrantyCustomWrap" hidden><label for="rWarrantyCustom">Cantidad de días *</label><input id="rWarrantyCustom" inputmode="numeric" type="number" min="1" max="36500" step="1" placeholder="Ej. 120" disabled></div><div class="field"><label id="rPriceLabel">Total del servicio (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPrice" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div>
-<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="text" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="text" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div></div></div>
+<div class="field full" id="repairFinancialFields"><div class="product-section-title"><span>03</span> Información financiera · Servicio técnico</div><div class="formgrid"><input id="rPartsPrice" type="hidden" value="0"/><div class="field"><label>Compra de repuesto (COP)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input autocomplete="off" id="rPartsCost" inputmode="numeric" placeholder="0" type="password" value="$ 0"/><span class="mps-money-currency" aria-hidden="true">COP</span><button type="button" id="rPartsVisibility" hidden aria-label="Mostrar costo y ganancia" aria-pressed="false" title="Mostrar costo y ganancia"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.5 5.3A11 11 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.7M6 6C3.5 8 2 12 2 12s4 7 10 7a10 10 0 0 0 4-.8"/></svg></button></div></div><div class="field"><label>Ganancia (automática)</label><div class="mps-money-field"><span class="mps-money-prefix" aria-hidden="true">$</span><input id="rProfit" type="password" value="$ 0" readonly aria-readonly="true"/><span class="mps-money-currency" aria-hidden="true">COP</span></div></div></div></div>
 <div class="field full"><label>Observaciones adicionales</label><textarea id="rNotes" maxlength="2000" placeholder="Estado físico al recibirlo, accesorios entregados, garantía, etc." rows="2"></textarea></div>
 <div class="field full" id="returnObservationWrap" style="display:none"><label>Motivo de garantía *</label><textarea id="rReturnObservation" maxlength="1500" placeholder="Explique el motivo de la garantía y qué problema presenta el equipo." rows="3"></textarea><small class="muted">Esta observación quedará guardada en el servicio para que el técnico pueda consultarla.</small></div>
 <div class="field full" id="adminReturnObservationView" style="display:none"><label>Motivo de garantía (registrado por el empleado)</label><textarea aria-readonly="true" id="rAdminReturnObservation" placeholder="El empleado aún no ha registrado un motivo." readonly="" rows="3"></textarea><small class="muted">Solo lectura: muestra el motivo guardado por el empleado en este servicio.</small></div>
@@ -6258,7 +6269,7 @@ async function reloadRepairCards(){
  const uid=currentUser?.id;if(!uid)return;
  if(repairLoadPending && repairLoadOwner===uid)return;
  const seq=++repairLoadSeq; if(repairLoadOwner!==uid){repairs=[];repairFinancials=[];repairsTableReady=false;} repairLoadOwner=uid;repairLoadPending=true;repairLoadError=null;renderRepairs();
- try{const rr=await sb.from("repairs").select("*").order("created_at",{ascending:false}).limit(2000);if(seq!==repairLoadSeq||currentUser?.id!==uid)return;if(rr.error)throw rr.error;repairs=rr.data||[];repairsTableReady=true;
+ try{const rr=await sb.from("repairs").select("*").eq("eliminado",false).order("created_at",{ascending:false}).limit(2000);if(seq!==repairLoadSeq||currentUser?.id!==uid)return;if(rr.error)throw rr.error;repairs=rr.data||[];repairsTableReady=true;
  const rf=await sb.from("repair_financials").select("repair_id,service_value,parts_sale_value,parts_cost");if(seq!==repairLoadSeq||currentUser?.id!==uid)return;if(!rf.error){repairFinancials=rf.data||[];repairFinanceReady=true;}else console.warn("Servicio técnico: valores financieros",rf.error);
  }catch(e){if(seq===repairLoadSeq&&currentUser?.id===uid){repairLoadError=e.message||"Error de conexión";console.error("Servicio técnico:",e);}}finally{if(seq===repairLoadSeq){repairLoadPending=false;if(currentUser?.id===uid)renderRepairs();}}
 }
@@ -6415,7 +6426,7 @@ function productCell(p){
 }
 function emptyRow(cols,msg){return `<tr><td colspan="${cols}" style="text-align:center;padding:32px;color:#8b98a9">${esc(msg)}</td></tr>`}
 function showEmpty(id,show){$(id)?.classList.toggle('hidden',!show)}
-function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],expenses:['OPERACIÓN','Salidas de caja'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs'){renderRepairs();reloadRepairCards();}if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory();if(page==='expenses')loadExpenses()}
+function setPage(page){if(!isAdmin()&&['movements','suppliers','reports','team','cashHistory','recordAdmin'].includes(page)){toast('Esta sección está disponible solo para el administrador.',true);page='dashboard'}lastSelectedPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page)?.classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={whatsapp:['COMUNICACIONES','WhatsApp'],dashboard:['VISTA GENERAL','Panel de control'],products:['CATÁLOGO','Productos'],sales:['OPERACIÓN','Ventas'],repairs:['SERVICIO TÉCNICO','Servicio técnico'],cashOps:['OPERACIÓN','Servicios'],expenses:['OPERACIÓN','Salidas de caja'],movements:['TRAZABILIDAD','Movimientos'],suppliers:['CONTACTOS','Proveedores'],reports:['ANÁLISIS','Reportes'],team:['ADMINISTRACIÓN','Equipo y accesos'],recordAdmin:['ADMINISTRACIÓN','Administración de registros'],cashHistory:['ADMINISTRACIÓN','Historial de cierres de caja']};$('topEyebrow').textContent=names[page]?.[0]||'MYIHONESTORE';$('topTitle').textContent=names[page]?.[1]||'MYIHONESTORE';$('sidebar')?.classList?.remove('open');if(page==='products')renderProducts();if(page==='sales')renderSales();if(page==='repairs'){renderRepairs();reloadRepairCards();}if(page==='cashOps')renderCashOperations();if(page==='movements')renderMovements();if(page==='suppliers')renderSuppliers();if(page==='reports')renderReports();if(page==='team')renderTeam();if(page==='cashHistory')loadCashHistory();if(page==='expenses')loadExpenses()}
 
 let cashHistoryRows=[];
 function cashHistoryMoney(value){return money(Number(value||0))}
@@ -6609,7 +6620,7 @@ async function refreshAll(){
   isAdmin()?sb.from('suppliers').select('*').order('name'):canAddInventory()?sb.from('suppliers').select('id,name').order('name'):Promise.resolve({data:[],error:null}),
   cancellationQuery,
   sb.from('sale_reports').select('*').order('created_at',{ascending:false}).limit(1000),
-  sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').order('created_at',{ascending:false}).limit(2000),
+  sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').eq('eliminado',false).order('created_at',{ascending:false}).limit(2000),
   sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),
   financeQuery,
   sb.from('service_catalog').select('*').order('name'),
@@ -6663,13 +6674,13 @@ function renderRepairs(){
  repairCurrentPage=Math.min(Math.max(1,repairCurrentPage),totalPages);
  const pageStart=(repairCurrentPage-1)*REPAIRS_PER_PAGE;
  const pageRows=list.slice(pageStart,pageStart+REPAIRS_PER_PAGE);
- $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span>${r.status==='entregado'&&r.warranty_days?`<small style="display:block;margin-top:4px">Garantía: ${Number(r.warranty_days)} días</small>`:''}</td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}" aria-label="${isAdmin()||r.created_by===currentUser.id?'Ver o editar':'Ver detalle'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Eliminar registro" aria-label="Eliminar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0||!!repairLoadError);const empty=$('repairsEmpty');if(empty){empty.textContent=repairLoadPending?'Consultando equipos registrados…':repairLoadError?'No se pudieron consultar los equipos: '+repairLoadError:!repairsTableReady?'Pendiente de consultar los equipos.':repairs.length?'No hay equipos que coincidan con los filtros.':'No hay equipos registrados. Agrega el primer servicio técnico.';}
+ $('repairsTable').innerHTML=pageRows.map(r=>`<tr class="repair-row repair-row-${esc(r.status)}"><td>${repairDateFmt(r.received_at||r.created_at)}</td><td><b>${esc(r.customer_name)}<small style="display:block;color:#8793a4;margin-top:4px">${esc(r.customer_phone||'Sin teléfono')}</small></td><td><span class="badge info">${esc(r.device_type)}</span></td><td><b>${esc(r.brand)}</b><small style="display:block;color:#8793a4;margin-top:4px">${esc(r.model||r.serial_number||'')}</small></td><td style="max-width:230px;white-space:normal">${esc(r.issue_reported)}</td><td><span class="repair-status ${esc(r.status)}">${repairStatusLabels[r.status]||esc(r.status)}</span>${r.status==='entregado'&&r.warranty_days?`<small style="display:block;margin-top:4px">Garantía: ${Number(r.warranty_days)} días</small>`:''}</td><td>${money(repairServiceValue(r)||r.price||0)}</td><td>${money(repairPartsCost(r.id))}</td><td>${money(repairProfit(r))}</td><td><div class="repair-icon-actions"><button type="button" class="repair-icon-btn repair-view-btn" data-view-repair="${r.id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button type="button" class="repair-icon-btn repair-view-btn" data-edit-repair="${r.id}" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button>${isAdmin()?`<button type="button" class="repair-icon-btn repair-delete-btn" data-delete-repair="${r.id}" title="Retirar registro" aria-label="Retirar registro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4h6v2m-9 0 1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</div></td></tr>`).join('');showEmpty('repairsEmpty',list.length===0||!!repairLoadError);const empty=$('repairsEmpty');if(empty){empty.textContent=repairLoadPending?'Consultando equipos registrados…':repairLoadError?'No se pudieron consultar los equipos: '+repairLoadError:!repairsTableReady?'Pendiente de consultar los equipos.':repairs.length?'No hay equipos que coincidan con los filtros.':'No hay equipos registrados. Agrega el primer servicio técnico.';}
  $('repairCards').innerHTML=pageRows.map(r=>{
  const status=esc(r.status||'recibido'), id=esc(r.id), device=[r.brand,r.model].filter(Boolean).join(' ')||r.device_type||'Equipo';
  const phone=String(r.customer_phone||'').replace(/\D/g,''); const normalized=phone.length===10?'57'+phone:phone;
- const wa=/^57\d{10}$/.test(normalized)?`<a class="rc-action rc-wa" href="https://wa.me/${normalized}" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5A8 8 0 1 1 20 11.5Z"/></svg></a>`:'';
+ const wa=/^57\d{10}$/.test(normalized)?`<a class="rc-action rc-wa" href="#" data-mps-wa="${id}" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-12 7L3 20l1.5-5A8 8 0 1 1 20 11.5Z"/></svg></a>`:'';
  const computer=/comput|port.til|laptop/i.test(r.device_type||'');
- return `<article class="rc-card rc-${status}"><header class="rc-head"><span class="rc-device"><svg viewBox="0 0 24 24">${computer?'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/>':'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'}</svg></span><div><strong>${esc(device)}</strong><small>${esc(r.device_type||'')}</small></div></header><span class="rc-status">${repairStatusLabels[r.status]||status}</span><div class="rc-info">${r.status==='entregado'&&r.warranty_days?`<small>Garantía: ${Number(r.warranty_days)} días</small>`:''}<small>Cliente</small><b>${esc(r.customer_name||'—')}</b><small>Trabajo solicitado</small><span>${esc(r.issue_reported||'—')}</span><small>Entrega: ${esc(r.promised_at?repairDateFmt(r.promised_at):'Por definir')}</small><small>Total del servicio</small><strong class="rc-price">${money(repairServiceValue(r)||r.price||0)}</strong><small>Compra: ${money(repairPartsCost(r.id))} · Ganancia: ${money(repairProfit(r))}</small></div><footer class="rc-actions">${wa}<button type="button" class="rc-action" data-edit-repair="${id}" title="Editar / detalles" aria-label="Editar / detalles"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button><button type="button" class="rc-action" data-edit-repair="${id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="rc-action rc-delete" data-delete-repair="${id}" title="Eliminar" aria-label="Eliminar"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</footer></article>`;
+ return `<article class="rc-card rc-${status}"><header class="rc-head"><span class="rc-device"><svg viewBox="0 0 24 24">${computer?'<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/>':'<rect x="7" y="2" width="10" height="20" rx="3"/><path d="M11 18h2"/>'}</svg></span><div><strong>${esc(device)}</strong><small>${esc(r.device_type||'')}</small></div></header><span class="rc-status">${repairStatusLabels[r.status]||status}</span><div class="rc-info">${r.status==='entregado'&&r.warranty_days?`<small>Garantía: ${Number(r.warranty_days)} días</small>`:''}<small>Cliente</small><b>${esc(r.customer_name||'—')}</b><small>Trabajo solicitado</small><span>${esc(r.issue_reported||'—')}</span><small>Entrega: ${esc(r.promised_at?repairDateFmt(r.promised_at):'Por definir')}</small><small>Total del servicio</small><strong class="rc-price">${money(repairServiceValue(r)||r.price||0)}</strong><small>Compra: ${money(repairPartsCost(r.id))} · Ganancia: ${money(repairProfit(r))}</small></div><footer class="rc-actions">${wa}<button type="button" class="rc-action" data-edit-repair="${id}" title="Editar" aria-label="Editar"><svg viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4z"/></svg></button><button type="button" class="rc-action" data-view-repair="${id}" title="Ver detalle" aria-label="Ver detalle"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()?`<button type="button" class="rc-action rc-delete" data-delete-repair="${id}" title="Retirar registro" aria-label="Retirar registro"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></svg></button>`:''}</footer></article>`;
  }).join('');
  const pager=$('repairsPagination');
  if(pager){
@@ -6681,10 +6692,26 @@ function renderRepairs(){
  }
 }
 function detectRepairDeviceType(value, fallback='Celular'){const v=String(value||'').toLowerCase();if(/\b(computador|portatil|portátil|laptop|notebook|pc|macbook|imac|desktop)\b/.test(v))return 'Computador';if(/\b(celular|telefono|teléfono|iphone|samsung|xiaomi|motorola|huawei|oppo|vivo|realme)\b/.test(v))return 'Celular';return fallback==='Computador'?'Computador':'Celular'}
-function fillRepair(r=null){
+function setRepairCostVisibility(show){
+ if(isAdmin())show=true;
+ for(const id of ['rPartsCost','rProfit']){const el=document.getElementById(id);if(el)el.type=show?'text':'password';}
+ const b=document.getElementById('rPartsVisibility');if(!b)return;
+ const label=show?'Ocultar costo y ganancia':'Mostrar costo y ganancia';b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(show));
+ b.querySelector('svg').innerHTML=show?'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>':'<path d="M3 3l18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.5 5.3A11 11 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.7M6 6C3.5 8 2 12 2 12s4 7 10 7a10 10 0 0 0 4-.8"/>';
+}
+document.getElementById('rPartsVisibility')?.addEventListener('click',()=>setRepairCostVisibility(document.getElementById('rPartsCost').type==='password'));
+function fillRepair(r=null,viewOnly=false){
+ const modal=$('repairModal');
+ modal.classList.toggle('mps-repair-view-only',viewOnly);
+ const cancel=modal.querySelector('.modalfoot [data-close]');
+ if(cancel)cancel.textContent=viewOnly?'Cerrar':'Cancelar';
  $('repairForm').reset();
+ const adminCostVisible=isAdmin();
+ setRepairCostVisibility(adminCostVisible);
+ const costToggle=$('rPartsVisibility');
+ if(costToggle){costToggle.hidden=adminCostVisible;costToggle.style.display=adminCostVisible?'none':'';}
  $('repairId').value=r?.id||'';
- $('repairModalTitle').textContent=r?'Actualizar servicio técnico':'Registrar equipo para reparación';
+ $('repairModalTitle').textContent=viewOnly?'Detalle del servicio técnico':r?'Actualizar servicio técnico':'Registrar equipo para reparación';
  $('rDeviceType').value=r?.device_type||'Celular';
  $('rBrand').value=r?.brand||'';
  $('rModel').value=r?.model||'';
@@ -6781,10 +6808,19 @@ function fillRepair(r=null){
  $('saveRepairBtn')?.classList?.toggle('hidden',!canEdit);
  $('saveRepairBtn').textContent=employeeLimitedEdit?'Guardar cambios':'Guardar servicio';
  openModal('repairModal');
+ if(!r&&!isAdmin()){
+   const body=$('repairModal').querySelector('.modalbody');
+   if(body){body.scrollTop=0;requestAnimationFrame(()=>{if($('repairModal').classList.contains('show'))body.scrollTop=0;});}
+ }
  window.mpsPromo?.loadConsent();
+ if(viewOnly){
+ $('repairForm').querySelectorAll('input,select,textarea').forEach(el=>el.disabled=true);
+ $('saveRepairBtn').disabled=true;
+ }else $('saveRepairBtn').disabled=false;
 }
 async function saveRepair(e){
 e.preventDefault();
+if($('repairModal').classList.contains('mps-repair-view-only'))return;
 if(!repairsTableReady){toast('Primero ejecuta myihonestore_servicio_tecnico.sql en Supabase.',true);return}
 const id=$('repairId').value;
 let previous=id?repairs.find(r=>String(r.id)===String(id)):null;
@@ -6793,7 +6829,7 @@ let previous=id?repairs.find(r=>String(r.id)===String(id)):null;
 // cuando la lista está filtrada o todavía no se ha sincronizado.
 if(id&&!previous){
  try{
-  const lookup=await sb.from('repairs').select('*').eq('id',id).maybeSingle();
+  const lookup=await sb.from('repairs').select('*').eq('id',id).eq('eliminado',false).maybeSingle();
   if(lookup.error)throw lookup.error;
   previous=lookup.data||null;
  }catch(lookupError){
@@ -6839,12 +6875,17 @@ const repairForNotice=previous?{...previous,...payload}:payload;
 // Solo se dispara al crear el registro en Recibido o al cambiar a ese estado;
 // editar un servicio que ya estaba Recibido no vuelve a enviar el mensaje.
 const shouldNotifyReceived=Boolean(String(payload.status)==='recibido' && (!previous || String(previous.status)!=='recibido') && String(repairForNotice.customer_phone||'').trim());
-const shouldNotifyReady=Boolean(previous && String(previous.status)!=='listo' && String(payload.status)==='listo' && String(repairForNotice.customer_phone||'').trim());
+const shouldNotifyReady=Boolean(String(payload.status)==='listo' && String(repairForNotice.customer_phone||'').trim());
 const shouldNotifyInProcess=Boolean(String(payload.status)==='en_proceso' && (!previous || String(previous.status)!=='en_proceso') && String(repairForNotice.customer_phone||'').trim());
-const shouldNotifyDelivered=Boolean(payload.status==='entregado'&&previous?.status!=='entregado'&&String(repairForNotice.customer_phone||'').trim());
+// Entregado conserva el compositor manual de WhatsApp como en la version anterior.
+// El cambio de garantia sigue gestionado por su automatizacion independiente.
+const shouldNotifyDelivered=Boolean(String(payload.status)==='entregado' && String(repairForNotice.customer_phone||'').trim());
+const shouldNotifyWarranty=Boolean(shouldNotifyDelivered && previous?.status==='entregado' && Number(previous.warranty_days||0)!==Number(payload.warranty_days));
 const shouldNotify=shouldNotifyReceived||shouldNotifyReady||shouldNotifyInProcess||shouldNotifyDelivered;
-let waWindow=null;
-if(shouldNotify){try{waWindow=window.open('about:blank','_blank')}catch(_){waWindow=null}}
+// Reservar una pestaña durante el gesto del usuario para evitar el bloqueo de ventanas.
+let waTab=null;
+if(shouldNotify){let n=String(repairForNotice.customer_phone||'').replace(/\D/g,'').replace(/^00/,'');if(n.startsWith('0')&&n.length===11)n=n.slice(1);if(n.length===10&&n.startsWith('3'))n='57'+n;if(/^573\d{9}$/.test(n)){try{waTab=window.open('about:blank','_blank');if(waTab)waTab.opener=null;}catch(_) {}}}
+
 try{
  setBusy($('saveRepairBtn'),true);
  let res;
@@ -6856,6 +6897,7 @@ try{
  if(res.error)throw res.error;
  if(!res.data?.id)throw new Error('Supabase no confirmó el registro o la actualización del servicio técnico.');
  const savedRepairId=res.data.id;
+ const noticeTotal=parseCOP($('rPrice').value);
  // Ambos roles guardan los valores mediante la RPC financiera.
  {
    const {error:financeError}=await sb.rpc('save_repair_financials',{
@@ -6869,68 +6911,93 @@ try{
  closeModal('repairModal');
  try{await refreshAll()}catch(refreshErr){console.warn('No se pudo actualizar la vista tras guardar el servicio:',refreshErr)}
  toast(id?'Servicio técnico actualizado.':'Equipo registrado correctamente.');
- if(shouldNotify){
+ if(payload.status==='entregado' && previous?.status!=='entregado'){
+   toast('Equipo entregado. La notificación quedó gestionada por la automatización de Supabase.');
+ }
+ if(shouldNotify && ['recibido','listo','en_proceso','entregado'].includes(String(payload.status))){
   let phone=String(repairForNotice.customer_phone||'').trim().replace(/\D/g,'');
   // Normaliza números colombianos escritos como 300..., 57300... o 0057300...
   if(phone.startsWith('00')) phone=phone.slice(2);
   if(phone.startsWith('0') && phone.length===11) phone=phone.slice(1);
   if(phone.length===10 && phone.startsWith('3')) phone='57'+phone;
   const equipment=[repairForNotice.device_type,repairForNotice.brand,repairForNotice.model].filter(Boolean).join(' ');
-  const totalToCharge=parseCOP($('rPrice').value);
+  const totalToCharge=noticeTotal;
   const price=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(totalToCharge);
   const warrantyEnd=()=>{const day=dateKeyBogota(repairForNotice.delivered_at||new Date());const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+Number(repairForNotice.warranty_days));return d.toISOString().slice(0,10);};
-  const message=shouldNotifyDelivered
-   ? `🎉 *¡Gracias por elegir MI PHONE STORE!*\n\nHola, *${repairForNotice.customer_name||'cliente'}*.\n\nTe confirmamos que tu equipo *${equipment||'equipo'}* ha sido entregado satisfactoriamente. ✅\n\n💰 *TOTAL DEL SERVICIO:* ${price}\n\n🛡️ *INFORMACIÓN DE GARANTÍA*\n\n• Duración: ${repairForNotice.warranty_days} días.\n• Vigencia desde la fecha de entrega.\n• Fecha de vencimiento: ${warrantyEnd().split('-').reverse().join('/')}.\n• Aplica al trabajo realizado y a los repuestos cubiertos por la garantía.\n• No cubre daños ocasionados por golpes, humedad, mal uso o intervenciones de terceros que afecten la reparación, sin perjuicio de tus derechos legales.\n\nSi presentas algún inconveniente con el servicio realizado, comunícate con nosotros. Estaremos atentos para ayudarte.\n\n¡Gracias por confiar en nosotros! 💙📱\n\n*MI PHONE STORE — Tecnologia servicio y confianza.*`
-   : shouldNotifyReceived
-   ? `👋 *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*\n\nTe damos la bienvenida a *MI PHONE STORE*. 💙📱\n\nTe confirmamos que hemos recibido tu equipo y ya quedó registrado para revisión en nuestro servicio técnico.\n\n🧾 *DATOS DE RECEPCIÓN*\n📱 *Equipo:* ${equipment||'Equipo recibido'}\n📅 *Fecha de ingreso:* ${repairForNotice.received_at||'Hoy'}\n📝 *Falla reportada:* ${repairForNotice.issue_reported||'Pendiente de evaluación'}\n🔵 *Estado:* RECIBIDO\n\n🔧 Nuestro equipo realizará la revisión correspondiente para identificar el inconveniente. Te mantendremos informado sobre el diagnóstico y los próximos pasos.\n\n¡Gracias por confiar en nosotros! Estamos para ayudarte. 🤝\n\n*MI PHONE STORE — Tecnología y servicio con confianza.*`
-   : shouldNotifyInProcess
-   ? `👋 *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*
+  const message=shouldNotifyWarranty
+   ? `\u{1F44B} *¡Hola, ${repairForNotice.customer_name||'cliente'}!*
 
-Te saludamos de *MI PHONE STORE*. 🛠️
+Te informamos que hemos actualizado la garantía correspondiente al servicio técnico de tu equipo. \u{1F4F1}
+
+\u{1F6E1}\u{FE0F} *ACTUALIZACIÓN DE GARANTÍA*
+
+\u{1F4F1} *Equipo:* ${equipment||'Equipo'}
+\u{1F4CB} *Garantía anterior:* ${Number(previous.warranty_days)>0?previous.warranty_days+' días':'Sin garantía registrada'}.
+\u{2705} *Nueva garantía:* ${repairForNotice.warranty_days} días.
+\u{1F4C5} *Fecha de entrega:* ${dateKeyBogota(repairForNotice.delivered_at).split('-').reverse().join('/')}
+\u{1F4C5} *Nuevo vencimiento:* ${warrantyEnd().split('-').reverse().join('/')}
+
+\u{1F4D1} *CONDICIONES DE LA GARANTÍA*
+
+• La garantía tiene vigencia desde la fecha de entrega del equipo.
+• Aplica al trabajo realizado y a los repuestos cubiertos por la garantía.
+• No cubre daños ocasionados por golpes, humedad, mal uso o intervenciones de terceros que afecten la reparación, sin perjuicio de tus derechos legales.
+
+Si presentas algún inconveniente con el servicio realizado, comunícate con nosotros. Estaremos atentos para ayudarte.
+
+¡Gracias por confiar en nosotros! \u{1F91D}
+
+*MI PHONE STORE — Tecnología servicio y confianza.*`
+   : shouldNotifyDelivered
+   ? `\u{1F389} *¡Gracias por elegir MI PHONE STORE!*\n\nHola, *${repairForNotice.customer_name||'cliente'}*.\n\nTe confirmamos que tu equipo *${equipment||'equipo'}* ha sido entregado satisfactoriamente. \u{2705}\n\n\u{1F4B0} *TOTAL DEL SERVICIO:* ${price}\n\n\u{1F6E1}\u{FE0F} *INFORMACIÓN DE GARANTÍA*\n\n• Duración: ${repairForNotice.warranty_days} días.\n• Vigencia desde la fecha de entrega.\n• Fecha de vencimiento: ${warrantyEnd().split('-').reverse().join('/')}.\n• Aplica al trabajo realizado y a los repuestos cubiertos por la garantía.\n• No cubre daños ocasionados por golpes, humedad, mal uso o intervenciones de terceros que afecten la reparación, sin perjuicio de tus derechos legales.\n\nSi presentas algún inconveniente con el servicio realizado, comunícate con nosotros. Estaremos atentos para ayudarte.\n\n¡Gracias por confiar en nosotros! \u{1F499}\u{1F4F1}\n\n*MI PHONE STORE — Tecnologia servicio y confianza.*`
+   : shouldNotifyReceived
+   ? `\u{1F44B} *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*\n\nTe damos la bienvenida a *MI PHONE STORE*. \u{1F499}\u{1F4F1}\n\nTe confirmamos que hemos recibido tu equipo y ya quedó registrado para revisión en nuestro servicio técnico.\n\n\u{1F9FE} *DATOS DE RECEPCIÓN*\n\u{1F4F1} *Equipo:* ${equipment||'Equipo recibido'}\n\u{1F4C5} *Fecha de ingreso:* ${repairForNotice.received_at||'Hoy'}\n\u{1F4DD} *Falla reportada:* ${repairForNotice.issue_reported||'Pendiente de evaluación'}\n\u{1F535} *Estado:* RECIBIDO\n\n\u{1F527} Nuestro equipo realizará la revisión correspondiente para identificar el inconveniente. Te mantendremos informado sobre el diagnóstico y los próximos pasos.\n\n¡Gracias por confiar en nosotros! Estamos para ayudarte. \u{1F91D}\n\n*MI PHONE STORE — Tecnología y servicio con confianza.*`
+   : shouldNotifyInProcess
+   ? `\u{1F44B} *¡Hola, ${repairForNotice.customer_name||'estimado cliente'}!*
+
+Te saludamos de *MI PHONE STORE*. \u{1F6E0}\u{FE0F}
 
 Queremos informarte que tu equipo *${equipment||'equipo en reparación'}* se encuentra actualmente en proceso de revisión y reparación.
 
 Nuestro equipo técnico está trabajando para brindarte la mejor solución. Te informaremos cuando tengamos novedades o tu equipo esté listo para entregar.
 
-¡Gracias por tu confianza! ❤️
+¡Gracias por tu confianza! \u{2764}\u{FE0F}
 
 *MI PHONE STORE*
 Tecnología y Servicio Técnico.`
-   : `✨ *¡Buenas noticias, ${repairForNotice.customer_name||'cliente'}!* ✨\n\nTe saludamos de *MI PHONE STORE*. Nos alegra informarte que tu equipo *${equipment||'equipo en reparación'}* ya está *LISTO PARA ENTREGAR*. 🛠️✅\n\n${repairForNotice.diagnosis?`📋 *Diagnóstico:* ${repairForNotice.diagnosis}\n`:''}💰 *TOTAL DEL SERVICIO:* ${price}\n\nPuedes acercarte a nuestro local para recogerlo. Si deseas confirmar el horario o tienes alguna pregunta, responde a este mensaje.\n\n¡Gracias por confiar en nosotros! 💙📱\n*MI PHONE STORE — Tecnologia servicio y confianza.*`;
-  // Normalizar el texto Unicode y usar el endpoint adecuado para cada dispositivo.
-  // En escritorio se abre WhatsApp Web directamente; en móviles se conserva wa.me.
-  const normalizedMessage = String(message).normalize('NFC');
-  const encodedMessage = encodeURIComponent(normalizedMessage);
-  const isDesktopWhatsApp = window.matchMedia && window.matchMedia('(pointer:fine)').matches;
-  const waUrl = isDesktopWhatsApp
-    ? 'https://web.whatsapp.com/send?phone=' + phone + '&text=' + encodedMessage
-    : 'https://wa.me/' + phone + '?text=' + encodedMessage;
-  if(!/^57\d{10}$/.test(phone)){
-    if(waWindow&&!waWindow.closed)waWindow.close();
-    toast('El servicio se guardó, pero revisa el teléfono. Usa el indicativo de país (Colombia: 57 + número móvil).',true);
-  }else if(waWindow&&!waWindow.closed){
-    try{waWindow.location.href=waUrl;waWindow.focus()}catch(_){try{waWindow.location.replace(waUrl)}catch(__){window.location.assign(waUrl)}}
+   : `\u{2728} *¡Buenas noticias, ${repairForNotice.customer_name||'cliente'}!* \u{2728}\n\nTe saludamos de *MI PHONE STORE*. Nos alegra informarte que tu equipo *${equipment||'equipo en reparación'}* ya está *LISTO PARA ENTREGAR*. \u{1F6E0}\u{FE0F}\u{2705}\n\n${repairForNotice.diagnosis?`\u{1F4CB} *Diagnóstico:* ${repairForNotice.diagnosis}\n`:''}\u{1F4B0} *TOTAL DEL SERVICIO:* ${price}\n\nPuedes acercarte a nuestro local para recogerlo. Si deseas confirmar el horario o tienes alguna pregunta, responde a este mensaje.\n\n¡Gracias por confiar en nosotros! \u{1F499}\u{1F4F1}\n*MI PHONE STORE — Tecnologia servicio y confianza.*`;
+  if(!/^573\d{9}$/.test(phone)){
+    toast('Servicio guardado. Revisa el teléfono del cliente.',true);
   }else{
-    // Respaldo para móviles que bloquean la ventana emergente: intentar una pestaña nueva
-    // y, si el navegador lo impide, abrir WhatsApp en la pestaña actual.
-    toast('Abriendo WhatsApp…',false);
-    let fallbackWindow=null;
-    try{fallbackWindow=window.open(waUrl,'_blank')}catch(_){fallbackWindow=null}
-    if(!fallbackWindow)window.location.assign(waUrl);
+    if(['recibido','listo','en_proceso','entregado'].includes(String(payload.status))){
+      try { await window.mpsWhatsApp.open(savedRepairId,shouldNotifyWarranty?'garantia_actualizada':payload.status,phone,message,waTab); waTab=null; } catch(noticeError) { console.error('WhatsApp:',noticeError); toast('Servicio guardado. No se pudo abrir WhatsApp: '+(noticeError.message||noticeError),true); }
+    }
   }
- }else if(payload.status==='en_proceso'&&(!previous||previous.status!=='en_proceso')&&!repairForNotice.customer_phone){toast('Servicio en proceso. Agrega el teléfono del cliente para enviar el aviso por WhatsApp.',true)}else if(['listo','recibido'].includes(payload.status)&&!repairForNotice.customer_phone){toast(payload.status==='recibido'?'Equipo registrado. Agrega el teléfono del cliente para enviar el mensaje de bienvenida por WhatsApp.':'Servicio listo. Agrega el teléfono del cliente para enviar el aviso por WhatsApp.',true)}
-}catch(err){if(waWindow&&!waWindow.closed)waWindow.close();toast('No se pudo guardar el servicio: '+(err.message||err),true)}
-finally{setBusy($('saveRepairBtn'),false)}
+ }else if(payload.status==='en_proceso'&&(!previous||previous.status!=='en_proceso')&&!repairForNotice.customer_phone){toast('Servicio en proceso. Agrega el teléfono del cliente para enviar el aviso por WhatsApp.',true)}else if(['listo','recibido','entregado'].includes(payload.status)&&!repairForNotice.customer_phone){toast(payload.status==='recibido'?'Equipo registrado. Agrega el teléfono del cliente para enviar el mensaje de bienvenida por WhatsApp.':'Servicio listo. Agrega el teléfono del cliente para enviar el aviso por WhatsApp.',true)}
+}catch(err){toast('No se pudo guardar el servicio: '+(err.message||err),true)}
+finally{if(waTab&&!waTab.closed)waTab.close();setBusy($('saveRepairBtn'),false)}
 }
 async function deleteRepair(id){
- if(!isAdmin()){toast('Solo el administrador puede eliminar registros de soporte técnico.',true);return}
+ if(!isAdmin()){toast('Solo el administrador puede retirar registros de servicio técnico.',true);return}
  const r=repairs.find(x=>String(x.id)===String(id));if(!r)return;
  const confirmed=await styledConfirm(
-  `Vas a eliminar el servicio técnico de ${r.customer_name||'este cliente'}. El registro y su información dejarán de aparecer en el sistema. Esta acción no se puede deshacer.\n\n¿Estás seguro de que deseas eliminarlo?`,
-  {title:'Confirmar eliminación',icon:'⚠',acceptText:'Sí, eliminar'}
+  `Vas a retirar del listado activo el servicio técnico de ${r.customer_name||'este cliente'}. La información y sus historiales se conservarán y el administrador podrá restaurarlo posteriormente. No se borrará físicamente ningún dato.\n\n¿Confirmas que deseas retirar este registro?`,
+  {title:'Confirmar retiro',icon:'📦',acceptText:'Sí, retirar registro'}
  );
  if(!confirmed)return;
- try{const {error}=await sb.from('repairs').delete().eq('id',id);if(error)throw error;await refreshAll();toast('Registro de soporte técnico eliminado.')}catch(err){toast('No se pudo eliminar el registro: '+(err.message||err),true)}
+ try{
+  const {data,error}=await sb.rpc('retirar_reparacion',{p_reparacion_id:id});
+  if(error)throw error;
+  if(data?.success===false||data?.exitoso===false){
+   throw new Error(data?.error||data?.mensaje||'La función no confirmó el retiro del registro.');
+  }
+  await refreshAll();
+  await reloadRepairCards();
+  toast(data?.mensaje||'Reparación retirada correctamente. El historial se conservó.');
+ }catch(err){
+  console.error('No se pudo retirar la reparación:',err);
+  toast('No se pudo retirar el registro: '+(err.message||err),true);
+ }
 }
 function exportRepairs(){
  const baseHeaders=['Fecha ingreso','Cliente','Teléfono','Tipo equipo','Marca','Modelo','Serial/IMEI','Falla reportada','Diagnóstico','Estado','Valor total a pagar COP'];
@@ -7067,8 +7134,8 @@ function renderProducts(){
  const q=($('productSearch')?.value||$('globalSearch')?.value||'').toLowerCase(),cat=$('categoryFilter')?.value||'',sf=$('stockFilter')?.value||'';
  const list=products.filter(p=>(!q||[p.name,p.sku,p.brand,p.category].some(v=>String(v||'').toLowerCase().includes(q)))&&(!cat||p.category===cat)&&(!sf||(sf==='out'?Number(p.stock)<=0:sf==='low'?Number(p.stock)>0&&Number(p.stock)<=Number(p.min_stock):Number(p.stock)>Number(p.min_stock))));
  const catalogServices=serviceCatalog.filter(s=>(!q||[s.name,s.barcode,s.platform,s.description].some(v=>String(v||'').toLowerCase().includes(q)))&&(!cat||cat===serviceCategoryName(s))&&(!sf||sf==='ok'&&s.active||sf==='out'&&!s.active));
- const productRows=list.map(p=>`<tr><td>${productCell(p)}</td><td>${esc(typeof correctProductNameAccents==='function'?correctProductNameAccents(p.category):p.category)}</td><td>${esc(p.brand||"Sin proveedor")}</td><td>${money(p.cost_price)}</td><td><b>${money(p.sale_price)}</b></td><td>—</td><td><b>${p.stock}</b></td><td>${fmtStatus(p)}</td><td><div style="display:flex;gap:6px">${isAdmin()?`<button type="button" class="btn btn-light btn-small inventory-row-action view" title="Ver / editar" aria-label="Ver / editar" data-edit-product="${p.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button><button type="button" class="btn btn-danger btn-small inventory-row-action delete" title="Eliminar" aria-label="Eliminar" data-delete-product="${p.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>`:'<span class="muted">—</span>'}</div></td></tr>`);
- const serviceRows=catalogServices.map(s=>{const isNequi=String(s.platform||'').trim().toLowerCase()==='nequi';const saleValue=Number(s.commission)||0;const platformFee=isNequi?Number(s.cost)||0:0;return `<tr class="inventory-service-row"><td><div style="display:flex;align-items:center;gap:10px"><span class="inventory-service-icon" data-service-icon="${s.name==='PAGO DE FACTURAS'?'receipt':'wallet'}">${inventoryIconSvg(s.name==='PAGO DE FACTURAS'?'receipt':'wallet')}</span><div><b>${esc(s.name)}</b><small style="display:block;color:#8791a2">${esc(s.barcode)} · ${esc(s.platform||'Sin plataforma')}</small></div></div></td><td>${esc(serviceCategoryName(s))}</td><td>${esc(String(s.provider||'PUNTORED').toLocaleUpperCase('es-CO'))}</td><td>—</td><td><b>${saleValue>0?money(saleValue):'—'}</b></td><td><b>${platformFee>0?money(platformFee):'—'}</b></td><td>—</td><td><span class="badge ${s.active?'ok':'out'}">${s.active?'Activo':'Inactivo'}</span></td><td>${isAdmin()?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-light btn-small inventory-row-action view" title="Ver / editar" aria-label="Ver / editar" data-edit-catalog-service="${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button><button type="button" class="btn btn-danger btn-small inventory-row-action delete" title="Eliminar" aria-label="Eliminar" data-delete-catalog-service="${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>`:'<span class="muted">—</span>'}</td></tr>`});
+ const productRows=list.map(p=>`<tr><td>${productCell(p)}</td><td>${esc(typeof correctProductNameAccents==='function'?correctProductNameAccents(p.category):p.category)}</td><td>${esc(p.brand||"Sin proveedor")}</td><td>${money(p.cost_price)}</td><td><b>${money(p.sale_price)}</b></td><td>—</td><td><b>${p.stock}</b></td><td>${fmtStatus(p)}</td><td><div style="display:flex;gap:6px">${isAdmin()?`<button type="button" class="btn btn-light btn-small inventory-row-action view" title="Ver / editar" aria-label="Ver / editar" data-edit-product="${p.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button><button type="button" class="btn btn-danger btn-small inventory-row-action delete" title="Retirar registro" aria-label="Retirar registro" data-delete-product="${p.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button>`:'<span class="muted">—</span>'}</div></td></tr>`);
+ const serviceRows=catalogServices.map(s=>{const isNequi=String(s.platform||'').trim().toLowerCase()==='nequi';const saleValue=Number(s.commission)||0;const platformFee=isNequi?Number(s.cost)||0:0;return `<tr class="inventory-service-row"><td><div style="display:flex;align-items:center;gap:10px"><span class="inventory-service-icon" data-service-icon="${s.name==='PAGO DE FACTURAS'?'receipt':'wallet'}">${inventoryIconSvg(s.name==='PAGO DE FACTURAS'?'receipt':'wallet')}</span><div><b>${esc(s.name)}</b><small style="display:block;color:#8791a2">${esc(s.barcode)} · ${esc(s.platform||'Sin plataforma')}</small></div></div></td><td>${esc(serviceCategoryName(s))}</td><td>${esc(String(s.provider||'PUNTORED').toLocaleUpperCase('es-CO'))}</td><td>—</td><td><b>${saleValue>0?money(saleValue):'—'}</b></td><td><b>${platformFee>0?money(platformFee):'—'}</b></td><td>—</td><td><span class="badge ${s.active?'ok':'out'}">${s.active?'Activo':'Inactivo'}</span></td><td>${isAdmin()?`<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-light btn-small inventory-row-action view" title="Ver / editar" aria-label="Ver / editar" data-edit-catalog-service="${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg></button><button type="button" class="btn btn-danger btn-small inventory-row-action delete" title="Retirar registro" aria-label="Retirar registro" data-delete-catalog-service="${s.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg></button></div>`:'<span class="muted">—</span>'}</td></tr>`});
  const allRows=[...productRows,...serviceRows],total=allRows.length,totalPages=Math.max(1,Math.ceil(total/INVENTORY_PER_PAGE));
  inventoryCurrentPage=Math.min(Math.max(1,inventoryCurrentPage),totalPages);
  const pageStart=(inventoryCurrentPage-1)*INVENTORY_PER_PAGE;
@@ -7094,16 +7161,18 @@ function populateProductSelects(){
  updateSaleCalc();
 }
 function renderCommissions(){
- const q=($('commissionSearch').value||'').trim().toLowerCase(),from=$('commissionFrom').value,to=$('commissionTo').value;
- const rows=sales.filter(s=>(isAdmin()||!isSaleCanceled(s))&&(s.sale_items||[]).some(i=>i.es_no_listado)).flatMap(s=>(s.sale_items||[]).filter(i=>i.es_no_listado).map(i=>({s,i}))).filter(({s,i})=>{const d=dateKeyBogota(s.created_at);return (!from||d>=from)&&(!to||d<=to)&&(!q||[i.product_name_snapshot,registeredName(s),s.sale_number].some(v=>String(v||'').toLowerCase().includes(q)));});
+ const q=($('commissionSearch').value||'').trim().toLowerCase(),from=appliedHistoryDates.commissions.from,to=appliedHistoryDates.commissions.to;
+ const rows=sales.filter(s=>(isAdmin()||!isSaleCanceled(s))&&(s.sale_items||[]).some(i=>i.es_no_listado)).flatMap(s=>(s.sale_items||[]).filter(i=>i.es_no_listado).map(i=>({s,i}))).filter(({s,i})=>{const d=dateKeyBogota(s.created_at);return ((!from&&!to)?d===dateKeyBogota(new Date()):(!from||d>=from)&&(!to||d<=to))&&(!q||[i.product_name_snapshot,registeredName(s),s.sale_number].some(v=>String(v||'').toLowerCase().includes(q)));});
  const active=rows.filter(({s})=>!isSaleCanceled(s));
  $('commissionSummary').textContent=active.length+' registros activos · Total: '+money(active.reduce((n,{i})=>n+Number(i.quantity)*Number(i.unit_price),0));
  $('commissionTable').innerHTML=rows.map(({s,i})=>{const canceled=isSaleCanceled(s);return `<tr><td><b>${esc(i.product_name_snapshot)}</b></td><td>${Number(i.quantity)}</td><td>${money(i.unit_price)}</td><td><b>${money(Number(i.quantity)*Number(i.unit_price))}</b></td><td>${dateFmt(s.created_at)}</td><td>${esc(registeredName(s)||'Usuario')}</td><td><span class="badge ${canceled?'out':'ok'}">${canceled?'ANULADA':'REGISTRADA'}</span></td><td><button class="btn btn-light btn-small" data-sale-detail="${esc(s.id)}" title="Ver detalle" aria-label="Ver detalle"><svg class="mps-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>${isAdmin()&&!canceled?` <button class="btn btn-danger btn-small" data-cancel-sale="${esc(s.id)}" title="Anular" aria-label="Anular"><svg class="mps-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>`:''}</td></tr>`;}).join('')||emptyRow(8,'No hay comisiones para mostrar.');
 }
+const appliedHistoryDates={sales:{from:'',to:''},cashOps:{from:'',to:''},commissions:{from:'',to:''}};
+function matchesDailyHistory(value,from,to){const d=dateKeyBogota(value);return !!d&&(!from&&!to?d===todayKeyBogota():(!from||d>=from)&&(!to||d<=to));}
 function renderSales(){
  renderCommissions();
- const q=($('salesSearch')?.value||'').trim().toLowerCase(),from=$('salesFrom')?.value||'',to=$('salesTo')?.value||'';
- const inDateRange=value=>{const d=dateKeyBogota(value);return (!from||d>=from)&&(!to||d<=to)};
+ const q=($('salesSearch')?.value||'').trim().toLowerCase(),from=appliedHistoryDates.sales.from,to=appliedHistoryDates.sales.to;
+ const inDateRange=value=>matchesDailyHistory(value,from,to);
  // El historial de Ventas muestra exclusivamente ventas de productos.
  // Servicios, transferencias y retiros se consultan en la sección Servicios.
  const productSales=sales.filter(s=>(isAdmin()||!isSaleCanceled(s))&&(!q||[s.sale_number,s.note,s.notes,s.payment_method,registeredName(s),...(s.sale_items||[]).map(i=>i.product_name_snapshot)].some(v=>String(v||'').toLowerCase().includes(q)))&&inDateRange(s.created_at));
@@ -7458,8 +7527,10 @@ function renderServiceSales(){
 }
 function renderCashOperations(){
   const q=String($('cashOpsSearch')?.value||'').toLowerCase(),type=$('cashOpsTypeFilter')?.value||'',platform=$('cashOpsPlatformFilter')?.value||'',today=todayKeyBogota();
-  const cashRows=cashOperations.filter(o=>(!q||[registeredName(o),o.notes,o.platform,o.operation_type].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||o.operation_type===type)&&(!platform||o.platform===platform)&&(cashOpsCardFilter!=='today'||dateKeyBogota(o.created_at)===today)&&(cashOpsCardFilter!=='commission'||(dateKeyBogota(o.created_at)===today&&Number(o.commission||0)>0))).map(o=>({...o,_rowType:'cash',_quantity:1}));
-  const serviceRows=serviceSales.filter(s=>(!q||[registeredName(s),s.notes,s.service_name,s.barcode,s.customer_name,s.payment_method].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||type==='servicio')&&(!platform||false)&&(cashOpsCardFilter!=='today'||dateKeyBogota(s.created_at)===today)&&(cashOpsCardFilter!=='commission'||Number(s.cost||0)>0)).map(s=>({...s,_rowType:'service',operation_type:'servicio',platform:s.payment_method||'—',amount:Number(s.amount)||0,commission:Number(s.cost)||0,_quantity:1}));
+  const from=appliedHistoryDates.cashOps.from,to=appliedHistoryDates.cashOps.to;
+  const inDateRange=value=>matchesDailyHistory(value,from,to);
+  const cashRows=cashOperations.filter(o=>inDateRange(o.created_at)&&(!q||[registeredName(o),o.notes,o.platform,o.operation_type].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||o.operation_type===type)&&(!platform||o.platform===platform)&&(cashOpsCardFilter!=='today'||dateKeyBogota(o.created_at)===today)&&(cashOpsCardFilter!=='commission'||(dateKeyBogota(o.created_at)===today&&Number(o.commission||0)>0))).map(o=>({...o,_rowType:'cash',_quantity:1}));
+  const serviceRows=serviceSales.filter(s=>inDateRange(s.created_at)&&(!q||[registeredName(s),s.notes,s.service_name,s.barcode,s.customer_name,s.payment_method].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||type==='servicio')&&(!platform||false)&&(cashOpsCardFilter!=='today'||dateKeyBogota(s.created_at)===today)&&(cashOpsCardFilter!=='commission'||Number(s.cost||0)>0)).map(s=>({...s,_rowType:'service',operation_type:'servicio',platform:s.payment_method||'—',amount:Number(s.amount)||0,commission:Number(s.cost)||0,_quantity:1}));
   // Agrupar solo para presentación: los registros originales permanecen intactos en Supabase.
   // Se agrupa por día, operación/servicio, plataforma, empleado y método de pago.
   const grouped=new Map();
@@ -8378,6 +8449,7 @@ document.addEventListener('click',async e=>{
  const goto=e.target.closest('[data-goto]');if(goto){setPage(goto.dataset.goto);return}
  const act=e.target.closest('[data-action]');if(act){if(act.dataset.action==='product')fillProductForm();if(act.dataset.action==='sale')showSaleModal();if(act.dataset.action==='movement'){if(!products.length)return toast('Registra un producto primero.',true);openModal('movementModal')}if(act.dataset.action==='report')setPage('reports');return}
  const quickReady=e.target.closest('[data-ready-repair]');if(quickReady){const repair=repairs.find(r=>String(r.id)===String(quickReady.dataset.readyRepair));if(!repair)return;fillRepair(repair);if(!isAdmin()&&$('rStatus')){$('rStatus').value='listo';$('rStatus').dispatchEvent(new Event('change',{bubbles:true}));}return}
+ const vr=e.target.closest('[data-view-repair]');if(vr){const r=repairs.find(r=>String(r.id)===String(vr.dataset.viewRepair));if(r)fillRepair(r,true);return}
  const er=e.target.closest('[data-edit-repair]');if(er){fillRepair(repairs.find(r=>r.id===er.dataset.editRepair));return}
  
  const dr=e.target.closest('[data-delete-repair]');if(dr){await deleteRepair(dr.dataset.deleteRepair);return}
@@ -8677,7 +8749,8 @@ $('cashOpServiceSearch')?.addEventListener('input',()=>{const q=$('cashOpService
 $('cashOpScanner')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const code=$('cashOpScanner').value.trim().toLowerCase();const found=serviceCatalog.find(s=>s.active&&String(s.barcode).trim().toLowerCase()===code);if(found){$('cashOpServiceSelect').value=String(found.id);showCashCatalogService(found);$('cashOpAmount').focus();$('cashOpScanFeedback').textContent='Servicio identificado. Ingresa el valor y agrégalo al carrito.';return}const product=products.find(p=>String(p.sku||'').trim().toLowerCase()===code);$('cashOpScanFeedback').textContent=product?'Este código corresponde a un producto. Regístralo desde Registrar venta.':'Código no encontrado en el inventario de servicios.';toast(product?'Este código corresponde a un producto; usa Registrar venta.':'El código no existe en el catálogo de servicios.',true)}});
 $('cashOpCartRows')?.addEventListener('click',e=>{const btn=e.target.closest('[data-remove-cash-cart]');if(btn){cashOperationCart.splice(Number(btn.dataset.removeCashCart),1);renderCashOperationCart()}});
 $('cashOpForm')?.addEventListener('reset',()=>{cashOperationCart=[];});
-$('exportCashOps')?.addEventListener('click',exportCashOperations);$('cashOpsAmountCard')?.addEventListener('click',()=>{cashOpsCardFilter='today';$('cashOpsSearch').value='';$('cashOpsTypeFilter').value='';$('cashOpsPlatformFilter').value='';renderCashOperations();toast('Mostrando las transferencias y retiros de hoy.')});$('cashOpsCommissionCard')?.addEventListener('click',()=>{cashOpsCardFilter='commission';$('cashOpsSearch').value='';$('cashOpsTypeFilter').value='';$('cashOpsPlatformFilter').value='';renderCashOperations();toast('Mostrando las operaciones de hoy que tienen comisión.')});$('cashOpsSearch')?.addEventListener('input',()=>{cashOpsCardFilter='';renderCashOperations()});$('cashOpsTypeFilter')?.addEventListener('change',()=>{cashOpsCardFilter='';renderCashOperations()});$('cashOpsPlatformFilter')?.addEventListener('change',()=>{cashOpsCardFilter='';renderCashOperations()});
+$('cashOpsConsult')?.addEventListener('click',()=>{if($('cashOpsFrom').value&&$('cashOpsTo').value&&$('cashOpsFrom').value>$('cashOpsTo').value){toast('La fecha inicial no puede ser posterior a la final.',true);return;}appliedHistoryDates.cashOps={from:$('cashOpsFrom').value,to:$('cashOpsTo').value};cashOpsCardFilter='';renderCashOperations();});
+$('exportCashOps')?.addEventListener('click',exportCashOperations);$('cashOpsAmountCard')?.addEventListener('click',()=>{cashOpsCardFilter='today';appliedHistoryDates.cashOps={from:'',to:''};$('cashOpsFrom').value='';$('cashOpsTo').value='';$('cashOpsSearch').value='';$('cashOpsTypeFilter').value='';$('cashOpsPlatformFilter').value='';renderCashOperations();toast('Mostrando las transferencias y retiros de hoy.')});$('cashOpsCommissionCard')?.addEventListener('click',()=>{cashOpsCardFilter='commission';appliedHistoryDates.cashOps={from:'',to:''};$('cashOpsFrom').value='';$('cashOpsTo').value='';$('cashOpsSearch').value='';$('cashOpsTypeFilter').value='';$('cashOpsPlatformFilter').value='';renderCashOperations();toast('Mostrando las operaciones de hoy que tienen comisión.')});$('cashOpsSearch')?.addEventListener('input',()=>{cashOpsCardFilter='';renderCashOperations()});$('cashOpsTypeFilter')?.addEventListener('change',()=>{cashOpsCardFilter='';renderCashOperations()});$('cashOpsPlatformFilter')?.addEventListener('change',()=>{cashOpsCardFilter='';renderCashOperations()});
 $('addSupplierBtn')?.addEventListener('click',()=>fillSupplier());$('supplierForm')?.addEventListener('submit',saveSupplier);
 $('addRepairBtn')?.addEventListener('click',()=>fillRepair());$('repairForm')?.addEventListener('submit',saveRepair);$('rPrice')?.addEventListener('focus',()=>{if($('rPrice').readOnly)return;$('rPrice').value=String(parseCOP($('rPrice').value)||'')});$('rPrice')?.addEventListener('blur',()=>{if($('rPrice').readOnly)return;$('rPrice').value=money(parseCOP($('rPrice').value));updateRepairProfitPreview()});$('rPrice')?.addEventListener('input',()=>{$('rPrice').value=$('rPrice').value.replace(/[^0-9]/g,'');updateRepairProfitPreview()});$('rPartsCost')?.addEventListener('focus',()=>{if($('rPartsCost').readOnly)return;$('rPartsCost').value=String(parseCOP($('rPartsCost').value)||'')});$('rPartsCost')?.addEventListener('blur',()=>{if($('rPartsCost').readOnly)return;$('rPartsCost').value=money(parseCOP($('rPartsCost').value));updateRepairProfitPreview()});$('rPartsCost')?.addEventListener('input',()=>{$('rPartsCost').value=$('rPartsCost').value.replace(/[^0-9]/g,'');updateRepairProfitPreview()});$('repairSearch')?.addEventListener('input',()=>{repairCurrentPage=1;renderRepairs()});$('repairStatusFilter')?.addEventListener('change',()=>{repairCurrentPage=1;renderRepairs()});$('repairsPagination')?.addEventListener('click',e=>{const b=e.target.closest('[data-repair-page]');if(!b)return;repairCurrentPage=Number(b.dataset.repairPage)||1;renderRepairs();$('repairsTable').closest('.tablewrap')?.scrollIntoView({behavior:'smooth',block:'start'})});$('repairProfitMonth')?.addEventListener('change',renderRepairs);$('exportRepairs')?.addEventListener('click',exportRepairs);
 function debounceTextFilter(fn,delay=120){let timer;return (...args)=>{clearTimeout(timer);timer=setTimeout(()=>fn(...args),delay)}}
@@ -8688,8 +8761,8 @@ function selectCommissionTab(active){
  if(active)renderCommissions();
 }
 $('salesGeneralTab').addEventListener('click',()=>selectCommissionTab(false));$('salesCommissionTab').addEventListener('click',()=>selectCommissionTab(true));
-$('commissionSearch').addEventListener('input',debounceTextFilter(renderCommissions));$('commissionFrom').addEventListener('change',renderCommissions);$('commissionTo').addEventListener('change',renderCommissions);
-$('salesSearch')?.addEventListener('input',debounceTextFilter(renderSales));$('salesFrom')?.addEventListener('change',renderSales);$('salesTo')?.addEventListener('change',renderSales);$('movementSearch')?.addEventListener('input',debounceTextFilter(renderMovements));$('movementType')?.addEventListener('change',renderMovements);$('supplierSearch')?.addEventListener('input',debounceTextFilter(renderSuppliers));
+$('commissionSearch').addEventListener('input',debounceTextFilter(renderCommissions));$('commissionConsult').addEventListener('click',()=>{const from=$('commissionFrom').value,to=$('commissionTo').value;if(from&&to&&from>to){toast('La fecha inicial no puede ser posterior a la final.',true);return;}appliedHistoryDates.commissions={from,to};renderCommissions();});
+$('salesConsult')?.addEventListener('click',()=>{if($('salesFrom').value&&$('salesTo').value&&$('salesFrom').value>$('salesTo').value){toast('La fecha inicial no puede ser posterior a la final.',true);return;}appliedHistoryDates.sales={from:$('salesFrom').value,to:$('salesTo').value};renderSales();});$('salesSearch')?.addEventListener('input',debounceTextFilter(renderSales));$('movementSearch')?.addEventListener('input',debounceTextFilter(renderMovements));$('movementType')?.addEventListener('change',renderMovements);$('supplierSearch')?.addEventListener('input',debounceTextFilter(renderSuppliers));
 $('exportProducts')?.addEventListener('click',exportProducts);$('reportExport')?.addEventListener('click',exportProducts);$('reportPeriod')?.addEventListener('change',()=>{const custom=$('reportPeriod').value==='custom';$('reportFromWrap').style.display=custom?'block':'none';$('reportToWrap').style.display=custom?'block':'none'});$('reportApply')?.addEventListener('click',renderReports);
 document.getElementById('productRankingOrder')?.addEventListener('change',renderReports);$('exportSales')?.addEventListener('click',exportSales);$('exportMovements')?.addEventListener('click',exportMovements);$('exportSuppliers')?.addEventListener('click',exportSuppliers);
 document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
@@ -13818,7 +13891,7 @@ html body #app:not(.hidden){
   item.wrap.classList.add('open');
   item.button.setAttribute('aria-expanded','true');
   pop=document.createElement('div');
-  pop.className='mps-select-popover';
+  pop.className='mps-select-popover';if(item.select.closest('#page-whatsapp'))pop.classList.add('wa-project-popover');
   pop.setAttribute('role','listbox');
   pop.setAttribute('aria-label',item.select.id==='expenseConcept'?'Concepto':item.select.id==='expenseMethod'?'Método de pago':item.select.id==='raModule'?'Módulo de administración':item.select.id==='serviceCatalogName'?'Tipo de operación':item.select.id==='serviceCatalogPlatform'?'Plataforma':item.select.id==='miShiftName'?'Turno de caja':item.select.id==='reportProduct'?'Producto de venta prevista':item.select.id==='pCategory'?'Categorías':item.select.id==='repairStatusFilter'?'Estados del servicio técnico':item.select.id==='reportPeriod'?'Periodos del reporte':item.select.id==='productRankingOrder'?'Orden de productos más vendidos':item.select.id==='categoryFilter'?'Categorías del inventario':item.select.id==='stockFilter'?'Estados del inventario':item.select.id==='cashOpsTypeFilter'?'Tipos de operación':item.select.id==='cashOpsPlatformFilter'?'Plataformas de servicio':item.select.id==='movementType'?'Tipos de movimiento':item.select.id==='teamAccountRole'?'Rol del usuario':item.select.id==='rWarrantyDays'?'Garantía del servicio':item.select.id==='rStatus'?'Estado de la reparación':item.select.hasAttribute('data-role-select')?'Rol asignado':'Proveedores');
 
@@ -13867,7 +13940,7 @@ html body #app:not(.hidden){
   select.setAttribute('aria-hidden','true');select.tabIndex=-1;
   const button=document.createElement('button');
   button.type='button';button.className='mps-custom-select-trigger';
-  button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-haspopup','listbox');button.setAttribute('aria-expanded','false');if(select.closest('#page-whatsapp'))button.setAttribute('aria-label',select.getAttribute('aria-label')||'Seleccionar opción');
   button.innerHTML='<span class="mps-custom-select-value"></span>'+caret;
   wrap.append(button);
   const item={select,wrap,button,value:button.querySelector('.mps-custom-select-value')};
@@ -13889,6 +13962,7 @@ html body #app:not(.hidden){
  function boot(){
   ids.forEach(id=>init(document.getElementById(id)));
   document.querySelectorAll('#page-team select[data-role-select]').forEach(init);
+  document.querySelectorAll('#page-whatsapp .wa-extra-panel select').forEach(init);
  }
 
  document.addEventListener('pointerdown',e=>{
@@ -15229,7 +15303,7 @@ html body input:is([type="date"],[type="month"],[type="datetime-local"],[type="t
 <style id="mps-calendar-responsive">
 #mpsCal{position:fixed;inset:0;z-index:2147483647;background:#18202d66;display:grid;place-items:center;padding:12px;box-sizing:border-box;color:#252a34;font:14px system-ui,sans-serif}#mpsCal[hidden]{display:none!important}#mpsCal .mc-panel{background:white;border-radius:18px;padding:16px;width:min(100%,340px);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;box-shadow:0 16px 50px #0003}#mpsCal button{font:inherit;color:#252a34;background:white;border:1px solid #e2e5ea;border-radius:9px;min-width:0;min-height:36px;padding:5px;cursor:pointer;box-shadow:none;text-transform:none}#mpsCal button:hover,#mpsCal button:focus-visible{background:#fff0f2;color:#a51132}#mpsCal button:disabled{opacity:.35;cursor:default}#mpsCal .mc-head,#mpsCal .mc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}#mpsCal .mc-head strong{flex:1;text-align:center;color:#252a34!important;-webkit-text-fill-color:#252a34!important;font-weight:700!important;opacity:1!important;text-shadow:none!important}#mpsCal .mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:14px 0}#mpsCal .mc-months{grid-template-columns:repeat(3,minmax(0,1fr))}#mpsCal .mc-grid span{text-align:center;padding:4px 0;color:#687080;font-size:11px}#mpsCal .mc-grid button[aria-selected=true]{background:#be123c;color:white;border-color:#be123c}#mpsCal .mc-foot button{flex:1}#mpsCal .mc-year{width:100%;margin-top:12px;min-height:36px;border:1px solid #ddd;border-radius:8px;background:white;color:#252a34} @media(max-width:350px){#mpsCal{padding:8px}#mpsCal .mc-panel{padding:10px}#mpsCal .mc-grid{gap:3px}}
 </style><style id="mps-calendar-touch-fix">html body dialog#mpsCal{position:fixed!important;inset:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;overflow:auto!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;background:#18202d66!important;padding:12px!important}html body dialog#mpsCal:not([open]),html body dialog#mpsCal[hidden]{display:none!important}#mpsCal::backdrop{background:transparent}#mpsCal .mc-panel{max-width:100%!important;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);touch-action:pan-y}#mpsCal button{touch-action:manipulation}input[data-mc-ready]{touch-action:manipulation}input[data-mc-ready]::-webkit-calendar-picker-indicator{pointer-events:none!important}</style><script id="mps-calendar-script">
-(()=>{const selector='input[type="date"],input[type="month"]';let target=null,year,month,previous;const root=document.createElement('dialog');root.id='mpsCal';root.hidden=true;root.innerHTML='<section class="mc-panel" role="dialog" aria-modal="true" aria-label="Seleccionar fecha"><div class="mc-head"><button type="button" data-act="prev" aria-label="Anterior">‹</button><strong></strong><button type="button" data-act="next" aria-label="Siguiente">›</button></div><select class="mc-year" aria-label="Año"></select><div class="mc-grid" role="grid"></div><div class="mc-foot"><button type="button" data-act="clear">Borrar</button><button type="button" data-act="today">Hoy</button><button type="button" data-act="close">Cerrar</button></div></section>';document.body.append(root);const grid=root.querySelector('.mc-grid'),ys=root.querySelector('select'),heading=root.querySelector('strong');const names=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];const pad=n=>String(n).padStart(2,'0');const val=(y,m,d)=>String(y).padStart(4,'0')+'-'+pad(m+1)+(d===undefined?'':'-'+pad(d));function allowed(v){return (!target.min||v>=target.min)&&(!target.max||v<=target.max)}function close(){root.hidden=true;if(root.open)root.close();target=null;if(previous?.isConnected)previous.focus({preventScroll:true})}function choose(v){if(v&&!allowed(v))return;const t=target;t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));close()}function render(){const isMonth=target.type==='month';heading.textContent=isMonth?String(year):names[month]+' '+year;ys.innerHTML='';for(let y=Math.max(1,year-100);y<=Math.min(9999,year+100);y++){const o=new Option(String(y),String(y));ys.add(o)}ys.value=String(year);grid.className='mc-grid'+(isMonth?' mc-months':'');grid.replaceChildren();function add(label,v){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.value=v;b.disabled=!allowed(v);b.setAttribute('aria-selected',String(target.value===v));grid.append(b)}if(isMonth){names.forEach((n,i)=>add(n.slice(0,3),val(year,i)));return}for(const d of ['DO','LU','MA','MI','JU','VI','SA']){const x=document.createElement('span');x.textContent=d;grid.append(x)}const first=new Date(0);first.setFullYear(year,month,1);first.setHours(12);for(let i=0;i<first.getDay();i++)grid.append(document.createElement('span'));const end=new Date(0);end.setFullYear(year,month+1,0);for(let d=1;d<=end.getDate();d++)add(d,val(year,month,d))}function open(t){if(t.disabled||t.readOnly)return;target=t;previous=t;const now=new Date(),parts=t.value.split('-');year=Number(parts[0])||now.getFullYear();month=parts[1]?Number(parts[1])-1:now.getMonth();if(root.open)return;render();root.hidden=false;root.showModal();root.querySelector('[data-act="prev"]').focus()}function field(e){return e.target.closest?.(selector)||e.target.closest?.('label')?.control?.closest?.(selector)}
+(()=>{const selector='input[type="date"],input[type="month"]';let target=null,year,month,previous;const root=document.createElement('dialog');root.id='mpsCal';root.hidden=true;root.innerHTML='<section class="mc-panel" role="dialog" aria-modal="true" aria-label="Seleccionar fecha"><div class="mc-head"><button type="button" data-act="prev" aria-label="Anterior">‹</button><strong></strong><button type="button" data-act="next" aria-label="Siguiente">›</button></div><select class="mc-year" aria-label="Año"></select><div class="mc-grid" role="grid"></div><div class="mc-foot"><button type="button" data-act="clear">Borrar</button><button type="button" data-act="today">Hoy</button><button type="button" data-act="close">Cerrar</button></div></section>';document.body.append(root);const grid=root.querySelector('.mc-grid'),ys=root.querySelector('select'),heading=root.querySelector('strong');const names=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];const pad=n=>String(n).padStart(2,'0');const val=(y,m,d)=>String(y).padStart(4,'0')+'-'+pad(m+1)+(d===undefined?'':'-'+pad(d));function allowed(v){return (!target.min||v>=target.min)&&(!target.max||v<=target.max)}function close(){root.hidden=true;if(root.open)root.close();target=null;if(previous?.isConnected)previous.focus({preventScroll:true})}function choose(v){if(v&&!allowed(v))return;const t=target;t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));close()}function render(){const isMonth=target.type==='month';heading.textContent=isMonth?String(year):names[month]+' '+year;ys.innerHTML='';for(let y=Math.max(1,year-100);y<=Math.min(9999,year+100);y++){const o=new Option(String(y),String(y));ys.add(o)}ys.value=String(year);grid.className='mc-grid'+(isMonth?' mc-months':'');grid.replaceChildren();function add(label,v){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.value=v;b.disabled=!allowed(v);b.setAttribute('aria-selected',String(target.value===v));const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());if(v===(isMonth?today.slice(0,7):today))b.setAttribute('aria-current','date');grid.append(b)}if(isMonth){names.forEach((n,i)=>add(n.slice(0,3),val(year,i)));return}for(const d of ['DO','LU','MA','MI','JU','VI','SA']){const x=document.createElement('span');x.textContent=d;grid.append(x)}const first=new Date(0);first.setFullYear(year,month,1);first.setHours(12);for(let i=0;i<first.getDay();i++)grid.append(document.createElement('span'));const end=new Date(0);end.setFullYear(year,month+1,0);for(let d=1;d<=end.getDate();d++)add(d,val(year,month,d))}function open(t){if(t.disabled||t.readOnly)return;target=t;previous=t;const now=new Date(),parts=t.value.split('-');year=Number(parts[0])||now.getFullYear();month=parts[1]?Number(parts[1])-1:now.getMonth();if(root.open)return;render();root.hidden=false;root.showModal();root.querySelector('[data-act="prev"]').focus()}function field(e){return e.target.closest?.(selector)||e.target.closest?.('label')?.control?.closest?.(selector)}
 // Open on click, not pointerdown: mobile browsers otherwise retarget the release to the overlay.
 document.addEventListener('click',e=>{const t=field(e);if(t&&!t.disabled&&!t.readOnly){e.preventDefault();e.stopImmediatePropagation();if(!root.open)open(t)}},true);
 root.addEventListener('cancel',e=>{e.preventDefault();close()});
@@ -15658,7 +15732,7 @@ html body #miCashCloseForm .mi-close-simple-card.mi-close-simple-platform :is(sp
    if(work.has('suppliers')&&(isAdmin()||canAddInventory()))jobs.push(read(isAdmin()?sb.from('suppliers').select('*').order('name'):sb.from('suppliers').select('id,name').order('name'),d=>suppliers=d));
    if(work.has('movements')&&isAdmin())jobs.push(read(sb.from('stock_movements').select('*, products(name,sku)').order('created_at',{ascending:false}).limit(1000),d=>movements=d));
    if(work.has('operations'))jobs.push(read(sb.from('cash_operations').select('*').neq('operation_type','gasto').order('created_at',{ascending:false}).limit(2000),d=>{cashOperations=d;cashOperationsReady=true}));
-   if(work.has('repairs')){jobs.push(read(sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').order('created_at',{ascending:false}).limit(2000),d=>{repairs=d;repairsTableReady=true;repairLoadError=null}));jobs.push(read(sb.from('repair_financials').select('repair_id,service_value,parts_sale_value,parts_cost'),d=>{repairFinancials=d;repairFinanceReady=true}));}
+   if(work.has('repairs')){jobs.push(read(sb.from('repairs').select('id,device_type,brand,model,serial_number,customer_name,customer_phone,received_at,promised_at,issue_reported,diagnosis,work_done,status,price,notes,created_by,created_at,delivered_at,warranty_days').eq('eliminado',false).order('created_at',{ascending:false}).limit(2000),d=>{repairs=d;repairsTableReady=true;repairLoadError=null}));jobs.push(read(sb.from('repair_financials').select('repair_id,service_value,parts_sale_value,parts_cost'),d=>{repairFinancials=d;repairFinanceReady=true}));}
    const results=await Promise.allSettled(jobs);if(!valid())return;
    if(results.some(r=>r.status==='rejected')){work.forEach(g=>dirty.add(g));console.warn('Sincronización parcial; se reintentará.');}
    if(editing()){work.forEach(g=>dirty.add(g));return;}
@@ -16620,7 +16694,7 @@ function scheduleRepairPhoneHistory(){
  show('neutral','Consultando historial…','');
  repairPhoneHistoryTimer=setTimeout(async()=>{
  try{
- const result=await sb.from('repairs').select('id,brand,model,device_type,status,received_at,created_at').eq('customer_phone',phone).order('received_at',{ascending:false,nullsFirst:false}).limit(1000);
+ const result=await sb.from('repairs').select('id,brand,model,device_type,status,received_at,created_at').eq('customer_phone',phone).eq('eliminado',false).order('received_at',{ascending:false,nullsFirst:false}).limit(1000);
  if(seq!==repairPhoneHistorySeq||currentUser?.id!==uid||input.value.replace(/\D/g,'')!==phone)return;
  if(result.error)throw result.error;
  const rows=(result.data||[]).filter(r=>String(r.id)!==document.getElementById('repairId').value);
@@ -16651,6 +16725,676 @@ document.getElementById('rPhone').addEventListener('input',scheduleRepairPhoneHi
 #repairModal #repairPhoneHistory .history-symbol{flex:0 0 18px!important;width:18px!important;height:18px!important;font-size:11px!important;}
 #repairModal #repairPhoneHistory strong{font-size:11px!important;line-height:1.35!important;}
 #repairModal #repairPhoneHistory small{font-size:10px!important;line-height:1.35!important;margin:2px 0 0!important;}
+</style>
+
+<style>
+#mpsWaDialog{box-sizing:border-box;width:min(480px,calc(100% - 24px));max-height:90dvh;overflow:auto;border:1px solid #dce5df;border-radius:20px;padding:22px;background:#fff!important;color:#24332b!important;box-shadow:0 20px 80px #0003;font-family:'DM Sans',sans-serif}#mpsWaDialog::backdrop{background:#15251e88}#mpsWaDialog h3{margin:0 0 16px!important;color:#145c3b!important;text-shadow:none!important;font:800 19px/1.3 Manrope,sans-serif!important;display:flex;align-items:center;gap:10px}#mpsWaDialog h3:before{content:'✆';display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e4f5eb;color:#167a49;font-size:24px;flex-shrink:0}#mpsWaDialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 13px/1.65 'DM Sans',sans-serif!important;color:#24332b!important;background:#f2f7f4!important;padding:14px;border:1px solid #e1ebe5;border-radius:12px;max-height:34dvh;overflow:auto;scrollbar-color:#8bbca0 #eef4ef;scrollbar-width:thin;margin:0 0 14px}#mpsWaDialog #mpsWaStatus{font-size:12px!important;line-height:1.6;color:#795510!important;background:#fff8e8;border:1px solid #f0e0ba;padding:11px 13px;border-radius:10px;margin:0 0 16px}#mpsWaDialog button,#mpsWaDialog a{box-sizing:border-box;display:block;width:100%;min-height:42px;padding:11px 14px;margin-top:8px;border-radius:10px;text-align:center;font:700 13px/1.4 'DM Sans',sans-serif!important;text-shadow:none!important;box-shadow:none!important;transform:none!important}#mpsWaDialog #mpsWaApi{background:#167a49!important;color:#fff!important;border:1px solid #167a49!important}#mpsWaDialog #mpsWaApi:disabled{opacity:1!important;background:#eef1ef!important;color:#64736b!important;border:1px solid #dce4df!important;cursor:not-allowed}#mpsWaDialog #mpsWaManual{background:#167a49!important;color:#fff!important;border:1px solid #167a49!important}#mpsWaDialog #mpsWaManual[hidden]{display:none!important}#mpsWaDialog #mpsWaClose{background:#fff!important;color:#52615a!important;border:1px solid #dce4df!important}#mpsWaDialog #mpsWaManual:hover,#mpsWaDialog #mpsWaApi:not(:disabled):hover{background:#11643b!important}#mpsWaDialog #mpsWaClose:hover{background:#f3f6f4!important}@media(max-width:480px){#mpsWaDialog{padding:16px}#mpsWaDialog h3{font-size:16px!important}}
+</style>
+<dialog id="mpsWaDialog"><h3>WhatsApp · MI PHONE STORE</h3><pre id="mpsWaPreview"></pre><p id="mpsWaStatus" role="status"></p><a id="mpsWaManual" target="_blank" rel="noopener noreferrer">Enviar manualmente</a><button type="button" id="mpsWaCopy">Copiar mensaje</button><button type="button" id="mpsWaClose">Cerrar</button></dialog>
+<script>
+(()=>{const d=document.getElementById('mpsWaDialog'),manual=document.getElementById('mpsWaManual'),status=document.getElementById('mpsWaStatus');
+window.mpsWhatsApp={open:async(id,estado,phone,message,reservedTab)=>{if(!/^573\d{9}$/.test(phone))throw Error('Teléfono inválido');const url='https://api.whatsapp.com/send?phone='+encodeURIComponent(phone)+'&text='+encodeURIComponent(message||'');if(reservedTab&&!reservedTab.closed){reservedTab.location.replace(url);return;}let tab=null;try{tab=window.open('about:blank','_blank');if(tab){tab.opener=null;tab.location.replace(url);return;}}catch(_){if(tab&&!tab.closed)tab.close();}manual.href=url;manual.hidden=false;document.getElementById('mpsWaPreview').textContent=message||'Abrir conversación con el cliente.';status.textContent='El navegador bloqueó la apertura automática. Pulsa Enviar manualmente para abrir WhatsApp.';if(!d.open)d.showModal();}};
+document.getElementById('mpsWaCopy').onclick=async()=>{const text=document.getElementById('mpsWaPreview').textContent;try{await navigator.clipboard.writeText(text);toast('Mensaje copiado. Puedes pegarlo en WhatsApp.');}catch(e){const range=document.createRange();range.selectNodeContents(document.getElementById('mpsWaPreview'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);toast('Mensaje seleccionado. Presiona Ctrl+C para copiarlo.');}};document.getElementById('mpsWaClose').onclick=()=>d.close();document.addEventListener('click',e=>{const a=e.target.closest('[data-mps-wa]');if(!a)return;e.preventDefault();const r=repairs.find(x=>String(x.id)===a.dataset.mpsWa);if(!r)return;const phone=String(r.customer_phone||'').replace(/\D/g,'').replace(/^00/,'');const normalized=phone.length===10?'57'+phone:phone;if(!/^573\d{9}$/.test(normalized)){toast('Revisa el teléfono del cliente.',true);return}window.mpsWhatsApp.open(r.id,r.status,normalized,'')});})();
+</script>
+<style>
+#page-whatsapp .wa-demo-tag{font-size:11px;font-weight:800;color:#84621e;background:#fff4d9;border-radius:8px;padding:8px 12px}#page-whatsapp .wa-banner{display:flex;gap:12px;align-items:center;background:#fff8e8;border:1px solid #f1e3bd;border-radius:13px;padding:13px 16px;margin-bottom:16px;color:#805e19}#page-whatsapp small{display:block;font-size:11px;margin-top:5px;line-height:1.5}#page-whatsapp .wa-shell{display:grid;grid-template-columns:minmax(220px,30%) minmax(0,1fr);height: min(650px,72vh);min-height:390px;border:1px solid #dfe8e3;border-radius:18px;overflow:hidden;background:white;box-shadow:0 8px 30px #153c2510}#page-whatsapp .wa-side{border-right:1px solid #e2ebe5;overflow:auto;min-width:0}#page-whatsapp .wa-sidehead{padding:18px;color:#203c31}#page-whatsapp input{min-width:0;border:1px solid #dce6df;background:#fff;color:#263c32;border-radius:10px;padding:11px;outline:none;font-size:13px}#waSearchDemo{width:100%;margin-top:14px}#page-whatsapp .wa-contact{display:flex;align-items:center;gap:10px;text-align:left;width:100%;padding:14px 16px;background:white;color:#203c31;border-top:1px solid #edf2ef}#page-whatsapp .wa-contact.active,#page-whatsapp .wa-contact:hover{background:#eaf6ee!important;color:#145c3b!important}#page-whatsapp .wa-contact div:last-child{min-width:0}#page-whatsapp .wa-contact small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#60756a}#page-whatsapp .wa-avatar{display:grid;place-items:center;flex:0 0 39px;height:39px;border-radius:50%;background:#d8eee0;color:#216c49;font-weight:800}#page-whatsapp .wa-chat{display:flex;flex-direction:column;min-width:0;min-height:0}#page-whatsapp .wa-chathead{display:flex;align-items:center;gap:12px;padding:15px 18px;background:#176b50;color:white}#page-whatsapp .wa-chathead b,#page-whatsapp .wa-chathead small{color:white!important}#waBackDemo{display:none;background:transparent;color:white;font-size:28px}#page-whatsapp .wa-messages{flex:1;min-height:0;overflow:auto;background:#f0f4ef;padding:22px;display:flex;flex-direction:column;gap:12px}#page-whatsapp .wa-bubble{align-self:flex-start;max-width:85%;padding:12px 15px;background:white;color:#253b31;border-radius:4px 13px 13px 13px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;box-shadow:0 2px 5px #00000008}#page-whatsapp .wa-bubble.out{align-self:flex-end;background:#d9f1df;border-radius:13px 4px 13px 13px}#page-whatsapp .wa-bubble small{text-align:right;color:#657a6d;font-size:10px}#page-whatsapp .wa-compose{display:flex;gap:9px;padding:12px;background:white}#page-whatsapp .wa-compose input{flex:1}#page-whatsapp .wa-compose button{background:#16834d;color:white;border-radius:11px;width:44px;font-size:20px}#page-whatsapp .wa-foot{font-size:10px;color:#64776b;text-align:center;padding:0 10px 10px}#page-whatsapp .wa-empty{padding:20px;color:#64776b;font-size:12px}@media(max-width:700px){#page-whatsapp .wa-shell{grid-template-columns:1fr;height:65dvh;min-height:330px}#page-whatsapp .wa-chat{display:none}#page-whatsapp .wa-shell.chat-open .wa-side{display:none}#page-whatsapp .wa-shell.chat-open .wa-chat{display:flex}#waBackDemo{display:block}#page-whatsapp .wa-messages{padding:14px}}
+</style><script>
+(()=>{const get=id=>document.getElementById(id),root=get('page-whatsapp'),shell=root.querySelector('.wa-shell');const contacts=[{name:'Cliente de ejemplo 01',topic:'Servicio técnico',messages:[['in','Buenas tardes, ¿ya está listo mi celular?'],['out','¡Hola! Tu equipo está listo para entregar.']]},{name:'Cliente de ejemplo 02',topic:'Accesorios',messages:[['in','¿Tienen protectores de pantalla?']]},{name:'Cliente de ejemplo 03',topic:'Consulta general',messages:[['in','¿Cuál es el horario de atención?']]}];let selected=0,filter="all";const answered=c=>c.messages.at(-1)[0]==="out";root.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;root.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("chosen",x===b));list()});root.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{get("waInputDemo").value=b.dataset.reply;get("waInputDemo").focus()});function list(){get("waCount").textContent=contacts.length;get("waAnswered").textContent=contacts.filter(answered).length;get("waPending").textContent=contacts.filter(c=>!answered(c)).length;const q=get('waSearchDemo').value.toLowerCase();const target=get('waContactsDemo');target.replaceChildren();contacts.forEach((c,i)=>{if(filter!=="all" && (filter==="answered")!==answered(c))return;if(!c.name.toLowerCase().includes(q)&&!c.topic.toLowerCase().includes(q))return;const b=document.createElement('button');b.type='button';b.className='wa-contact'+(i===selected?' active':'');const avatar=document.createElement('div');avatar.className='wa-avatar';avatar.textContent='C'+(i+1);const copy=document.createElement('div'),name=document.createElement('b'),last=document.createElement('small');name.textContent=c.name;last.textContent=c.messages.at(-1)[1];const tag=document.createElement('span');tag.className='wa-topic-label';tag.textContent=c.topic;tag.dataset.topic=String(i);copy.className='wa-contact-copy';copy.append(name,last,tag);const meta=document.createElement('div');meta.className='wa-contact-meta';const time=document.createElement('span');time.textContent=c.messages.at(-1)[2]||['8:42 p. m.','8:35 p. m.','8:20 p. m.'][i];const state=document.createElement('span');state.className=answered(c)?'wa-demo-check':'wa-unread';state.textContent=answered(c)?'✓✓':'1';state.title=answered(c)?'Respondida en demostración':'Pendiente en demostración';meta.append(time,state);b.append(avatar,copy,meta);b.onclick=()=>{selected=i;shell.classList.add('chat-open');render()};target.append(b)});if(!target.children.length){const e=document.createElement('div');e.className='wa-empty';e.textContent='No hay coincidencias';target.append(e)}}function render(){const c=contacts[selected];get('waNameDemo').textContent=c.name;get('waTopicDemo').textContent=c.topic+' · Demostración';get('waAvatarDemo').textContent='C'+(selected+1);const area=get('waMessagesDemo');area.replaceChildren();const day=document.createElement('div');day.className='wa-day';day.textContent='Hoy · Demostración';area.append(day);c.messages.forEach(([dir,msg,hora],idx)=>{const b=document.createElement('div');b.className='wa-bubble '+dir;b.textContent=msg;const t=document.createElement('small');t.textContent=(hora|| (idx===0?'8:40 p. m.':'8:42 p. m.'))+(dir==='out'?' · ✓✓ Simulado':'');if(dir==='out'){const sender=document.createElement('div');sender.className='wa-sender';sender.textContent='MI PHONE STORE · Asesor';b.prepend(sender)}b.append(t);area.append(b)});area.scrollTop=area.scrollHeight;list()}get('waSearchDemo').addEventListener('input',list);get('waBackDemo').onclick=()=>shell.classList.remove('chat-open');get('waFormDemo').addEventListener('submit',e=>{e.preventDefault();const input=get('waInputDemo'),msg=input.value.trim();if(!msg)return;contacts[selected].messages.push(['out',msg,new Date().toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})]);input.value='';render()});render()})();
+</script>
+<style>
+#waLaunch{display:grid!important;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:#e5f6ec!important;color:#12834d!important;border:1px solid #cce9d8!important;padding:0!important}#waLaunch:hover{background:#d3efdf!important}
+#page-whatsapp[hidden]{display:none!important}#page-whatsapp{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:#10251d66;backdrop-filter:blur(3px)}#page-whatsapp .wa-window{width:min(1080px,100%);max-height:94dvh;display:flex;flex-direction:column;background:white;border-radius:20px;padding:20px;box-shadow:0 24px 90px #10251d55;overflow:hidden}#page-whatsapp .pagehead{flex-direction:row!important;align-items:center!important;margin-bottom:12px!important}#page-whatsapp .pagehead h2{color:#176b50!important;font-size:23px!important}#page-whatsapp .wa-window-actions{display:flex;align-items:center;gap:6px}#page-whatsapp .wa-window-actions button{width:34px;height:34px;background:#edf5ef!important;color:#176b50!important;border-radius:9px;font-size:22px}#page-whatsapp .wa-shell{flex:1;min-height:0;height:min(620px,65dvh)}#page-whatsapp.wa-max .wa-window{width:100%;height:100%;max-height:100%;border-radius:12px}#page-whatsapp.wa-max .wa-shell{height:auto}#page-whatsapp .wa-banner{flex-shrink:0}#page-whatsapp .wa-window{min-height:min(560px,90dvh)}@media(max-width:700px){#page-whatsapp{padding:5px}#page-whatsapp .wa-window{height:94dvh;padding:10px;border-radius:14px}#page-whatsapp .pagehead p{display:none}#page-whatsapp .wa-demo-tag{display:none}#page-whatsapp .wa-banner{padding:8px;margin-bottom:8px}#page-whatsapp .wa-shell{height:auto;min-height:0}#waLaunch{width:34px;height:34px;flex-basis:34px}}
+</style><script>
+(()=>{const w=document.getElementById('page-whatsapp'),b=document.getElementById('waLaunch');document.body.append(w);function close(){w.hidden=true;b.focus()}b.addEventListener('click',()=>{w.hidden=false;document.getElementById('waClose').focus()});document.getElementById('waClose').onclick=close;document.getElementById('waMin').onclick=close;document.getElementById('waMax').onclick=()=>w.classList.toggle('wa-max');w.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});})();
+</script>
+<style id="wa-contrast-fix">
+#page-whatsapp .wa-window {color:#243b32!important;color-scheme:light;}
+#page-whatsapp .pagehead p {color:#52665c!important;text-shadow:none!important;}
+#page-whatsapp .wa-banner b {color:#785416!important;}
+#page-whatsapp .wa-banner small {color:#705d39!important;}
+#page-whatsapp .wa-sidehead b,#page-whatsapp .wa-contact b,#page-whatsapp .wa-contact strong {color:#203c31!important;text-shadow:none!important;opacity:1!important;}
+#page-whatsapp .wa-sidehead small,#page-whatsapp .wa-contact small {color:#52665c!important;opacity:1!important;}
+#page-whatsapp .wa-contact.active b,#page-whatsapp .wa-contact:hover b {color:#125c3d!important;}
+#page-whatsapp .wa-contact {border-radius:0!important;box-shadow:none!important;}
+#page-whatsapp .wa-contact.active {box-shadow:inset 3px 0 #16834d!important;}
+#page-whatsapp .wa-sidehead {background:#fff;border-bottom:1px solid #e2ebe5;}
+#page-whatsapp .wa-bubble small {color:#53675d!important;}
+#page-whatsapp .wa-foot {color:#52665c!important;}
+#page-whatsapp input::placeholder {color:#64746c!important;opacity:1!important;}
+#page-whatsapp .wa-side,#page-whatsapp .wa-messages {scrollbar-width:thin!important;scrollbar-color:#b8cbc0 transparent!important;}
+#page-whatsapp *::-webkit-scrollbar {width:6px!important;height:6px!important;}
+#page-whatsapp *::-webkit-scrollbar-thumb {background:#b8cbc0!important;border-radius:8px!important;border:0!important;}
+#page-whatsapp *::-webkit-scrollbar-track {background:transparent!important;}
+#page-whatsapp .wa-chathead b,#page-whatsapp .wa-chathead small {color:#fff!important;}
+</style>
+<style id="wa-final-contrast">
+html body #page-whatsapp#page-whatsapp .wa-window :is(b,strong,p,small,span,input,button,div,h2){-webkit-text-fill-color:currentColor!important;text-shadow:none!important;opacity:1!important;}
+html body #page-whatsapp#page-whatsapp :is(.wa-sidehead b,.wa-contact b){color:#20382e!important;-webkit-text-fill-color:#20382e!important;}
+html body #page-whatsapp#page-whatsapp :is(.wa-sidehead small,.wa-contact small,.wa-bubble small,.wa-foot,.pagehead p){color:#52645a!important;-webkit-text-fill-color:#52645a!important;}
+html body #page-whatsapp#page-whatsapp .wa-banner b{color:#785416!important;-webkit-text-fill-color:#785416!important;}
+html body #page-whatsapp#page-whatsapp .wa-banner small{color:#705d39!important;-webkit-text-fill-color:#705d39!important;}
+html body #page-whatsapp#page-whatsapp .wa-chathead :is(b,small,button){color:#fff!important;-webkit-text-fill-color:#fff!important;}
+html body #page-whatsapp#page-whatsapp input{color:#263c32!important;-webkit-text-fill-color:#263c32!important;}
+html body #page-whatsapp#page-whatsapp input::placeholder{color:#64746c!important;-webkit-text-fill-color:#64746c!important;opacity:1!important;}
+html body #page-whatsapp#page-whatsapp .wa-compose button{color:white!important;-webkit-text-fill-color:white!important;}
+html body #page-whatsapp#page-whatsapp,html body #page-whatsapp#page-whatsapp *{--mps-scroll-thumb:#b8cbc0!important;--mps-scroll-hover:#78998a!important;--mps-scroll-track:#f1f5f2!important;scrollbar-width:thin!important;scrollbar-color:#b8cbc0 #f1f5f2!important;}
+html body #page-whatsapp#page-whatsapp *::-webkit-scrollbar-thumb{background:#b8cbc0!important;background-color:#b8cbc0!important;border:0!important;}
+</style>
+<style id="wa-premium">
+#page-whatsapp#page-whatsapp .wa-window{width:min(1180px,100%);padding:18px;background:#fff!important}#page-whatsapp#page-whatsapp .wa-banner{padding:6px 12px;margin-bottom:10px}#page-whatsapp#page-whatsapp .wa-banner div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#page-whatsapp#page-whatsapp .wa-banner small{margin:0}#page-whatsapp .wa-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}#page-whatsapp .wa-metrics>div{padding:9px 14px;border-radius:12px;background:#e9f5ee;border:1px solid #dcebe2}#page-whatsapp .wa-metrics>div:nth-child(2){background:#fff5e3;border-color:#f3e6cb}#page-whatsapp .wa-metrics>div:nth-child(3){background:#edf2fb;border-color:#dce5f5}html body #page-whatsapp#page-whatsapp .wa-metrics :is(small,strong){color:#263d33!important;-webkit-text-fill-color:#263d33!important;margin:0}#page-whatsapp .wa-metrics strong{font-size:23px;display:block}#page-whatsapp .wa-filters,#page-whatsapp .wa-quick{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}html body #page-whatsapp#page-whatsapp :is(.wa-filters,.wa-quick) button{background:#edf4ef!important;color:#24543e!important;-webkit-text-fill-color:#24543e!important;border:1px solid #dce8df!important;border-radius:8px!important;padding:6px 9px!important;font-size:11px!important;min-height:0!important;width:auto!important}html body #page-whatsapp#page-whatsapp .wa-filters button.chosen{background:#176b50!important;color:white!important;-webkit-text-fill-color:white!important}#page-whatsapp .wa-quick{padding:6px 12px;margin:0;border-top:1px solid #e1e9e3}html body #page-whatsapp#page-whatsapp .wa-chathead{background:#e9f4ee!important;border-bottom:1px solid #d7e8dd}html body #page-whatsapp#page-whatsapp .wa-chathead :is(b,small,button){color:#204d39!important;-webkit-text-fill-color:#204d39!important}#page-whatsapp .wa-contact:nth-child(2) .wa-avatar{background:#eee4f5;color:#63477a}#page-whatsapp .wa-contact:nth-child(3) .wa-avatar{background:#fae9d6;color:#80532b}#page-whatsapp .wa-shell{height:min(550px,58dvh)}@media(max-width:700px){#page-whatsapp#page-whatsapp .wa-window{padding:10px}#page-whatsapp .wa-metrics>div{padding:6px}#page-whatsapp .wa-metrics strong{font-size:18px}#page-whatsapp .wa-metrics small{font-size:10px}#page-whatsapp .wa-shell{height:auto}#page-whatsapp .wa-banner small{display:none}}
+</style>
+
+<style id="wa-glass-premium">
+html body #page-whatsapp#page-whatsapp{background:rgba(23,48,39,.025)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:clamp(8px,3vw,36px);}
+html body #page-whatsapp#page-whatsapp .wa-window{background:rgba(250,253,251,.34)!important;backdrop-filter:blur(5px) saturate(135%);-webkit-backdrop-filter:blur(5px) saturate(135%);border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 24px 80px #183d3538,inset 0 1px 0 #fff,inset 1px 0 0 #ffffffb0,inset 0 -1px 0 #ffffff80!important;border-radius:24px;min-height:0;height:min(760px,88dvh);padding:16px!important;}
+html body #page-whatsapp#page-whatsapp .wa-shell{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.9)!important;min-height:0;flex:1;height:auto;}
+html body #page-whatsapp#page-whatsapp :is(.wa-side,.wa-sidehead,.wa-compose,.wa-quick){background:rgba(255,255,255,.36)!important;}
+html body #page-whatsapp#page-whatsapp .wa-contact{background:rgba(255,255,255,.34)!important;}
+html body #page-whatsapp#page-whatsapp .wa-contact:is(.active,:hover){background:rgba(209,239,222,.86)!important;}
+html body #page-whatsapp#page-whatsapp .wa-chathead{background:rgba(224,244,233,.72)!important;padding:10px 14px;}
+html body #page-whatsapp#page-whatsapp .wa-messages{background:rgba(231,240,233,.10)!important;padding:16px;}
+html body #page-whatsapp#page-whatsapp .wa-bubble{background:rgba(255,255,255,.94)!important;}
+html body #page-whatsapp#page-whatsapp .wa-bubble.out{background:rgba(210,241,222,.94)!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics>div{padding:5px 12px;background:rgba(222,243,231,.72)!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics>div:nth-child(2){background:rgba(255,241,214,.76)!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics>div:nth-child(3){background:rgba(228,237,252,.76)!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics strong{font-size:20px;line-height:1.2;}
+html body #page-whatsapp#page-whatsapp .wa-banner{background:rgba(255,247,225,.85)!important;}
+html body #page-whatsapp#page-whatsapp .wa-window-actions button{background:rgba(255,255,255,.65)!important;border:1px solid #ffffffb0!important;}
+html body #page-whatsapp#page-whatsapp.wa-max .wa-window{height:100%;width:100%;max-height:100%;}
+@media(max-width:700px){html body #page-whatsapp#page-whatsapp{padding:6px;}html body #page-whatsapp#page-whatsapp .wa-window{height:94dvh;padding:10px!important;border-radius:16px;background:rgba(250,253,251,.68)!important;}html body #page-whatsapp#page-whatsapp .wa-metrics>div{padding:5px 7px;}}
+@supports not (backdrop-filter:blur(1px)){html body #page-whatsapp#page-whatsapp .wa-window{background:#f5faf7!important;}}
+
+html body #page-whatsapp#page-whatsapp .wa-window{background-image:linear-gradient(125deg,rgba(255,255,255,.28),transparent 35%,transparent 72%,rgba(255,255,255,.16))!important;}
+</style>
+<style id="wa-mirror-header-contrast">
+html body #page-whatsapp#page-whatsapp .wa-window > .pagehead > div:first-child {background:rgba(255,255,255,.76)!important;border:1px solid rgba(255,255,255,.92);border-radius:14px;padding:10px 15px;box-shadow:0 3px 14px rgba(20,55,42,.08);min-width:0;}
+html body #page-whatsapp#page-whatsapp .wa-window > .pagehead h2 {color:#07583f!important;-webkit-text-fill-color:#07583f!important;font-weight:800!important;text-shadow:none!important;opacity:1!important;line-height:1.2;}
+html body #page-whatsapp#page-whatsapp .wa-window > .pagehead p {color:#263d35!important;-webkit-text-fill-color:#263d35!important;font-weight:600!important;opacity:1!important;text-shadow:none!important;margin-top:5px;}
+@media(max-width:700px){html body #page-whatsapp#page-whatsapp .wa-window > .pagehead > div:first-child{padding:6px 8px;}}
+</style>
+
+<style id="wa-message-visibility">
+html body #page-whatsapp#page-whatsapp .wa-window{height:min(850px,94dvh);}
+html body #page-whatsapp#page-whatsapp .wa-messages{background:rgba(238,246,240,.38)!important;gap:10px;padding:14px 18px;}
+html body #page-whatsapp#page-whatsapp .wa-messages .wa-bubble{flex-shrink:0;background:#fff!important;color:#172d24!important;-webkit-text-fill-color:#172d24!important;font-size:15px!important;line-height:1.55!important;font-weight:500!important;padding:12px 16px!important;border:1px solid #dce7df!important;box-shadow:0 3px 10px #163e2820!important;}
+html body #page-whatsapp#page-whatsapp .wa-messages .wa-bubble.out{background:#d7f4df!important;border-color:#b8dec4!important;}
+html body #page-whatsapp#page-whatsapp .wa-messages .wa-bubble small{color:#40584b!important;-webkit-text-fill-color:#40584b!important;font-size:11px!important;font-weight:500!important;}
+html body #page-whatsapp#page-whatsapp .wa-compose input{background:rgba(255,255,255,.96)!important;}
+@media(max-width:700px){html body #page-whatsapp#page-whatsapp .wa-window{height:94dvh;}html body #page-whatsapp#page-whatsapp .wa-messages{padding:10px;}html body #page-whatsapp#page-whatsapp .wa-messages .wa-bubble{font-size:14px!important;padding:10px 12px!important;}}
+</style>
+<style id="wa-admin-billing-css">
+#page-whatsapp #waBillingOpen[hidden],#page-whatsapp #waBillingPanel[hidden]{display:none!important}
+#page-whatsapp #waBillingOpen{width:auto!important;padding:7px 12px!important;font-size:12px!important;background:#e0f4e9!important;color:#075e54!important;-webkit-text-fill-color:#075e54!important;border:1px solid #b7dfca!important;border-radius:10px!important;white-space:nowrap}
+#page-whatsapp #waBillingPanel{position:absolute;inset:12px;z-index:20;overflow:auto;padding:22px;border:1px solid #fff;border-radius:20px;background:rgba(250,255,252,.96);backdrop-filter:blur(12px);box-shadow:0 12px 36px #123b3026;color:#173c30!important;text-align:left}
+#page-whatsapp .wa-window{position:relative}
+#page-whatsapp #waBillingPanel *{color:#173c30!important;-webkit-text-fill-color:#173c30!important;text-shadow:none!important;box-sizing:border-box}
+#page-whatsapp #waBillingPanel h3{font-size:23px;margin:0}#page-whatsapp #waBillingPanel p{font-size:13px;margin:8px 0}#page-whatsapp .wab-head{display:flex;justify-content:space-between;align-items:center;gap:12px}#page-whatsapp #waBillingClose{padding:9px 13px;border:1px solid #b9d8cb;background:white;border-radius:10px;cursor:pointer}#page-whatsapp .wab-note{font-size:12px;padding:10px;background:#fff3d7;border-radius:10px;margin:12px 0}#page-whatsapp .wab-balance{display:grid;gap:8px;padding:20px;border-radius:16px;background:#d9f2e5;border:1px solid #b7dfca}#page-whatsapp .wab-balance strong{font-size:32px}#page-whatsapp .wab-balance span{font-size:12px}#page-whatsapp .wab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}#page-whatsapp .wab-grid div{display:grid;gap:8px;background:#fff;border:1px solid #d9e7df;border-radius:12px;padding:14px}#page-whatsapp .wab-grid strong{font-size:20px}#page-whatsapp .wab-history{display:flex;justify-content:space-between;padding:12px;background:#fff;border-radius:10px;gap:10px}#page-whatsapp #waBillingPanel a{display:inline-block;margin-top:10px;font-weight:600;text-decoration:underline}@media(max-width:700px){#page-whatsapp .wab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-whatsapp #waBillingPanel{inset:5px;padding:14px}#page-whatsapp #waBillingOpen{font-size:10px!important;padding:5px!important}}
+</style><script id="wa-admin-billing-js">(()=>{const open=document.getElementById('waBillingOpen'),panel=document.getElementById('waBillingPanel'),launch=document.getElementById('waLaunch');const allowed=()=>{try{return !!currentUser&&currentProfile?.role==='admin'}catch(e){return false}};function sync(){open.hidden=!allowed();if(!allowed())panel.hidden=true}launch.addEventListener('click',()=>{panel.hidden=true;sync()});open.addEventListener('click',()=>{sync();if(allowed())panel.hidden=false});document.getElementById('waBillingClose').addEventListener('click',()=>panel.hidden=true);['waClose','waMin'].forEach(id=>document.getElementById(id).addEventListener('click',()=>panel.hidden=true));sync()})();</script>
+<style>
+#page-whatsapp #waBillingPanel .wab-activity{grid-template-columns:repeat(2,minmax(0,1fr))}#page-whatsapp #waBillingPanel .wab-activity div:first-child{background:#e8f4ed}#page-whatsapp #waBillingPanel .wab-activity div:last-child{background:#e8f0fa}#page-whatsapp #waBillingPanel .wab-activity span{font-size:12px;color:#285c43!important;-webkit-text-fill-color:#285c43!important}#page-whatsapp #waBillingPanel h4{margin:16px 0 6px;font-size:15px}
+</style>
+<script id="wa-trial-preview">(()=>{const panel=document.getElementById('waBillingPanel'), status=document.getElementById('waSyncStatus'), button=document.getElementById('waRefreshTrial');let busy=false;const allowed=()=>{try{return !!currentUser&&currentProfile?.role==='admin'}catch{return false}};function local(){const days=Math.max(0,Math.ceil((Date.parse('2026-12-18T00:00:00-05:00')-Date.now())/86400000));document.getElementById('waTrialDays').textContent=days+' días';const notice=document.getElementById('waTrialNotice');notice.textContent=days===0?'Fecha estimada alcanzada: verifica Infobip.':days<=5?'Aviso: quedan aproximadamente '+days+' días de prueba.':'Periodo de prueba · datos de la última captura, sin sincronización real.';notice.style.background=days<=1?'#fee2e2':days<=5?'#fff0ce':'#e5f4eb';}async function refresh(){if(panel.hidden||!allowed()||busy)return;local();busy=true;button.disabled=true;status.textContent='Verificando sesión y configuración en Supabase…';try{const {data:{session},error:sessionError}=await sb.auth.getSession();if(sessionError||!session?.access_token)throw Error('Sesión requerida. Inicia sesión nuevamente.');const {data,error}=await sb.functions.invoke('smart-service',{body:{},headers:{Authorization:'Bearer '+session.access_token}});if(error){let detail;try{detail=await error.context.json()}catch{}throw Error(detail?.error||error.message)}if(!data?.success||!data?.administrador)throw Error(data?.error||'Respuesta no autorizada');if(panel.hidden||!allowed())return;const f=data.finanzas, balance=panel.querySelector('.wab-balance');if(f?.sincronizado===true&&typeof f.saldo_disponible==='number'&&Number.isFinite(f.saldo_disponible)&&/^[A-Z]{3}$/.test(f.moneda||'')){document.getElementById('waRealBalance').textContent=new Intl.NumberFormat('es-CO',{style:'currency',currency:f.moneda,currencyDisplay:'code'}).format(f.saldo_disponible);document.getElementById('waRealBalanceNote').textContent='Saldo real de Infobip · '+f.moneda;status.textContent='V2 · Infobip conectado · saldo sincronizado. '+new Date(data.ultima_consulta||Date.now()).toLocaleString('es-CO');}else{document.getElementById('waRealBalance').textContent='Sin consultar';document.getElementById('waRealBalanceNote').textContent='Saldo real no disponible';status.textContent=data.mensaje||'Consulta de saldo pendiente';}const trial=panel.querySelector('.wab-activity > div:nth-child(2)');if(trial&&data.diagnostico?.mensajes_gratuitos?.datos?.remainingCount===0){trial.querySelector('span').textContent='Captura 04/12/2026: 97 disponibles · API general: 0 · cupo WhatsApp sin verificar';} }catch(e){if(!panel.hidden&&allowed()){status.textContent='No se pudo verificar: '+(e.message||'Error de conexión');panel.querySelector('.wab-balance span').textContent='Último estado · sin actualización confirmada';}}finally{busy=false;button.disabled=false;}}button.textContent='Actualizar saldo real · V2';button.addEventListener('click',refresh);document.getElementById('waBillingOpen').addEventListener('click',refresh);new MutationObserver(()=>{if(!panel.hidden)refresh()}).observe(panel,{attributes:true,attributeFilter:['hidden']});setInterval(refresh,60000);})();</script>
+<style id="wa-premium-hybrid">
+html body #page-whatsapp#page-whatsapp{background:#142b2455!important;backdrop-filter:none!important}
+html body #page-whatsapp#page-whatsapp .wa-window{width:min(1440px,100%);height:min(860px,94dvh);background:#fff!important;backdrop-filter:none!important;border:1px solid #dce8e2!important;padding:18px;box-shadow:0 24px 80px #142b2440!important}
+html body #page-whatsapp#page-whatsapp .wa-shell{grid-template-columns:minmax(235px,27%) minmax(0,1fr) minmax(205px,23%);background:#fff!important;border:1px solid #dce8e2!important;min-height:0}
+html body #page-whatsapp#page-whatsapp :is(.wa-side,.wa-sidehead,.wa-compose,.wa-quick,.wa-contact){background:#fff!important}
+html body #page-whatsapp#page-whatsapp .wa-chathead{background:#e6f3ed!important;border-bottom:1px solid #dbe8e0}
+html body #page-whatsapp#page-whatsapp .wa-chathead :is(b,small,button){color:#174d39!important;-webkit-text-fill-color:#174d39!important}
+html body #page-whatsapp#page-whatsapp .wa-messages{background:#f2f6f4!important}
+#page-whatsapp .wa-profile{padding:18px;border-left:1px solid #e2ebe5;overflow:auto;background:#fff;color:#203c31;min-width:0}
+#page-whatsapp .wa-profile h3{font-size:14px;margin:0 0 18px;color:#174d39}
+#page-whatsapp .wa-profile .wa-profile-card{padding:14px 10px;background:#f5f8f6;border:1px solid #e3ebe6;border-radius:12px;margin:12px 0;overflow-wrap:anywhere}
+#page-whatsapp .wa-profile .wa-profile-card b{font-size:12px;color:#174d39}
+#page-whatsapp .wa-profile .wa-avatar{width:48px;height:48px;margin:0 auto 10px}
+#page-whatsapp .wa-profile-name{text-align:center;font-weight:800;font-size:13px}
+#page-whatsapp .wa-compact-btn{width:auto!important;padding:0 10px!important;font-size:12px!important}
+html body #page-whatsapp#page-whatsapp.wa-compact{inset:auto 18px 18px auto;width:min(440px,calc(100vw - 24px));height:min(680px,calc(100dvh - 36px));padding:0;background:transparent!important;align-items:stretch;justify-content:stretch}
+html body #page-whatsapp#page-whatsapp.wa-compact .wa-window{width:100%;height:100%;min-height:0;padding:10px!important}
+html body #page-whatsapp#page-whatsapp.wa-compact .wa-shell{grid-template-columns:1fr!important}
+#page-whatsapp.wa-compact :is(.wa-profile,.wa-metrics,.wa-demo-tag){display:none!important}
+#page-whatsapp.wa-compact .wa-chat{display:none}#page-whatsapp.wa-compact .wa-shell.chat-open .wa-chat{display:flex}#page-whatsapp.wa-compact .wa-shell.chat-open .wa-side{display:none}#page-whatsapp.wa-compact #waBackDemo{display:block}
+@media(max-width:1050px){html body #page-whatsapp#page-whatsapp .wa-shell{grid-template-columns:minmax(210px,32%) minmax(0,1fr)}#page-whatsapp .wa-profile{display:none}}
+@media(max-width:700px){html body #page-whatsapp#page-whatsapp .wa-shell{grid-template-columns:1fr}#page-whatsapp .wa-compact-btn{display:none}#page-whatsapp .wa-window-actions{flex-wrap:wrap;justify-content:flex-end}#page-whatsapp .wa-window-actions #waBillingOpen{font-size:10px!important}}
+</style>
+<script id="wa-premium-hybrid-ui">
+(()=>{const root=document.getElementById('page-whatsapp'),shell=root.querySelector('.wa-shell'),actions=root.querySelector('.wa-window-actions');const profile=document.createElement('aside');profile.className='wa-profile';profile.innerHTML='<h3>Información del cliente</h3><div class="wa-avatar" id="waPremiumAvatar">C</div><div class="wa-profile-name" id="waPremiumName"></div><div class="wa-profile-card"><b>Motivo de contacto</b><small id="waPremiumTopic"></small></div><div class="wa-profile-card"><b>Historial de compras</b><small>Pendiente de vinculación</small></div><div class="wa-profile-card"><b>Servicio técnico y garantías</b><small>Pendiente de vinculación</small></div><div class="wa-profile-card"><b>Atención del equipo</b><small>Asignación de empleados pendiente</small></div><small>Vista de demostración · sin datos reales del cliente.</small>';shell.append(profile);const name=document.getElementById('waNameDemo'),topic=document.getElementById('waTopicDemo'),avatar=document.getElementById('waAvatarDemo');function sync(){document.getElementById('waPremiumName').textContent=name.textContent;document.getElementById('waPremiumTopic').textContent=topic.textContent;document.getElementById('waPremiumAvatar').textContent=avatar.textContent}new MutationObserver(sync).observe(root.querySelector('.wa-chathead'),{subtree:true,childList:true,characterData:true});sync();const button=document.createElement('button');button.type='button';button.className='wa-compact-btn';button.textContent='Flotante';button.title='Alternar ventana flotante';button.setAttribute('aria-pressed','false');actions.insertBefore(button,document.getElementById('waMin'));function mode(on){root.classList.toggle('wa-compact',on);button.textContent=on?'Ampliar':'Flotante';button.setAttribute('aria-pressed',String(on));if(on){root.classList.remove('wa-max');shell.classList.add('chat-open')}}button.addEventListener('click',()=>mode(!root.classList.contains('wa-compact')));document.getElementById('waMax').addEventListener('click',()=>{if(root.classList.contains('wa-compact')){mode(false);root.classList.add('wa-max')}});})();
+</script>
+<style id="wa-refined-crm">
+html body #page-whatsapp#page-whatsapp .wa-window{padding:12px!important;gap:0!important;overflow:hidden;min-height:0;}
+html body #page-whatsapp#page-whatsapp .wa-window>.pagehead{margin:0 0 8px!important;padding:0 0 8px!important;min-height:0!important;flex-shrink:0;align-items:center!important;flex-direction:row!important;border-bottom:1px solid #e5ece8;}
+html body #page-whatsapp#page-whatsapp .wa-window>.pagehead>div:first-child{padding:0 6px!important;background:transparent!important;box-shadow:none!important;}
+html body #page-whatsapp#page-whatsapp .pagehead h2{font-size:21px!important;line-height:1.2!important;margin:0!important;color:#075e46!important;-webkit-text-fill-color:#075e46!important;}
+html body #page-whatsapp#page-whatsapp .pagehead p{font-size:10px!important;margin:3px 0 0!important;}
+html body #page-whatsapp#page-whatsapp .wa-window-actions button{min-height:32px!important;border:1px solid #e1e9e5!important;border-radius:8px!important;font-size:12px!important;}
+html body #page-whatsapp#page-whatsapp .wa-banner{padding:5px 10px!important;margin:0 0 8px!important;border-radius:8px!important;flex-shrink:0;font-size:11px!important;}
+html body #page-whatsapp#page-whatsapp .wa-banner b{font-size:12px!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics{gap:8px!important;margin:0 0 8px!important;flex-shrink:0;}
+html body #page-whatsapp#page-whatsapp .wa-metrics>div{display:flex;align-items:center;justify-content:space-between;padding:7px 12px!important;border-radius:9px!important;}
+html body #page-whatsapp#page-whatsapp .wa-metrics strong{font-size:18px!important;}
+html body #page-whatsapp#page-whatsapp .wa-shell{flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important;border-radius:12px!important;}
+html body #page-whatsapp#page-whatsapp .wa-chat{min-height:0!important;min-width:0!important;overflow:hidden!important;}
+html body #page-whatsapp#page-whatsapp .wa-messages{flex:1 1 0!important;min-height:0!important;overflow:auto!important;padding:16px!important;background:#eef4f1!important;}
+html body #page-whatsapp#page-whatsapp :is(.wa-chathead,.wa-quick,.wa-compose,.wa-foot){flex-shrink:0!important;}
+html body #page-whatsapp#page-whatsapp .wa-chathead{padding:9px 14px!important;}
+html body #page-whatsapp#page-whatsapp :is(.wa-chathead b,.wa-contact b,.wa-sidehead b){font-size:14px!important;line-height:1.3!important;}
+html body #page-whatsapp#page-whatsapp .wa-sidehead{padding:12px!important;}
+html body #page-whatsapp#page-whatsapp .wa-contact{padding:11px 12px!important;gap:9px!important;}
+html body #page-whatsapp#page-whatsapp .wa-avatar{width:36px!important;height:36px!important;min-width:36px!important;font-size:14px!important;}
+html body #page-whatsapp#page-whatsapp .wa-bubble{font-size:13px!important;line-height:1.5!important;padding:9px 12px!important;border-radius:12px!important;box-shadow:0 2px 5px #183d3510!important;}
+html body #page-whatsapp#page-whatsapp .wa-bubble small{font-size:10px!important;}
+html body #page-whatsapp#page-whatsapp .wa-compose{padding:8px 12px!important;gap:8px!important;}
+html body #page-whatsapp#page-whatsapp .wa-compose input{min-height:38px!important;font-size:13px!important;padding:9px 12px!important;}
+html body #page-whatsapp#page-whatsapp .wa-compose button{width:40px!important;height:40px!important;min-height:40px!important;border-radius:10px!important;}
+html body #page-whatsapp#page-whatsapp .wa-foot{padding:3px 8px 7px!important;font-size:10px!important;}
+html body #page-whatsapp#page-whatsapp .wa-profile{padding:12px!important;min-height:0;}
+html body #page-whatsapp#page-whatsapp .wa-profile h3{color:#174d39!important;-webkit-text-fill-color:#174d39!important;text-shadow:none!important;opacity:1!important;font-size:13px!important;margin:0 0 14px!important;padding-bottom:9px;border-bottom:1px solid #e5ece8;}
+html body #page-whatsapp#page-whatsapp .wa-profile-card{padding:10px!important;margin:8px 0!important;border-radius:9px!important;}
+html body #page-whatsapp#page-whatsapp .wa-profile small{color:#586b62!important;-webkit-text-fill-color:#586b62!important;font-size:11px!important;line-height:1.4!important;}
+@media(min-width:1051px){html body #page-whatsapp#page-whatsapp:not(.wa-compact) .wa-shell{grid-template-columns:minmax(220px,25%) minmax(0,1fr) minmax(190px,20%)!important;}}
+@media(max-width:700px){html body #page-whatsapp#page-whatsapp .wa-window{padding:8px!important;}html body #page-whatsapp#page-whatsapp .wa-metrics>div{display:block;padding:5px!important;}html body #page-whatsapp#page-whatsapp .wa-window-actions{gap:3px!important;}html body #page-whatsapp#page-whatsapp .wa-demo-tag{display:none!important;}}
+</style>
+<style>
+#waFormDemo{position:relative;flex-wrap:wrap;gap:6px!important}#waFormDemo .wa-tools{display:flex;gap:3px;align-items:center}#waFormDemo .wa-tools button{background:#edf5f1!important;color:#17674e!important;width:32px!important;height:34px!important;min-width:0!important;padding:6px!important;border-radius:8px!important;box-shadow:none!important}#waFormDemo .wa-tools svg{width:19px;height:19px}#waInputDemo{flex:1;min-width:90px!important}#waEmojiPanel{position:absolute;bottom:calc(100% + 8px);left:8px;width:min(310px,calc(100% - 16px));background:white;color:#183b30;border:1px solid #dce9e2;border-radius:14px;box-shadow:0 10px 30px #173b3026;padding:12px;z-index:30}#waEmojiPanel[hidden]{display:none!important}#waEmojiPanel button{background:#f1f6f3!important;color:#174b38!important;min-width:0!important;width:auto!important;height:auto!important;padding:6px!important;box-shadow:none!important}#waEmojiGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;max-height:160px;overflow:auto}#waEmojiGrid button{font-size:22px!important}#waEmojiTabs{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}#waEmojiTabs button[aria-pressed=true]{background:#d1ebdd!important}#waToolStatus{font-size:11px;color:#526d61;flex-basis:100%;white-space:normal}#waToolStatus:empty{display:none}@media(max-width:600px){#waFormDemo .wa-tools{flex-basis:100%}}
+</style><script>
+(()=>{const f=document.getElementById('waFormDemo'),i=document.getElementById('waInputDemo');if(!f||!i)return;const tools=document.createElement('div');tools.className='wa-tools';const panel=document.createElement('div');panel.id='waEmojiPanel';panel.hidden=true;panel.innerHTML='<strong>Emoticones</strong><div id="waEmojiTabs"></div><div id="waEmojiGrid"></div>';const status=document.createElement('div');status.id='waToolStatus';status.setAttribute('role','status');const cats={'😊':'😀 😃 😄 😁 😂 🤣 😊 😍 🥰 😎 😉 🤔 😅 😇 😢 😮 😴 😬 😌 🤩','👋':'👋 👍 👎 🙌 👏 🙏 🤝 💪 ✌️ 👌 🤞 🤗','❤️':'❤️ 💚 💙 💜 🤍 💛 💕 💖 ✨ 🔥 🎉 💯','📱':'📱 💻 🛠️ 🔧 📦 🛍️ 💰 💳 📄 📷 🎁 🔋','🌿':'🌿 🌻 🌸 🌞 🌈 ⭐ 🌙 🐶 🐱 🦋','✅':'✅ ❌ ⚠️ ⏰ 📍 ❓ ❗ 🔔 ✔️ ➡️'};const tabs=panel.querySelector('#waEmojiTabs'),grid=panel.querySelector('#waEmojiGrid');function btn(label,fn,parent){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);parent.append(b);return b}function show(k){grid.replaceChildren();for(const e of cats[k].split(' ')){btn(e,()=>{const a=i.selectionStart??i.value.length,b=i.selectionEnd??a;if(i.value.length-(b-a)+e.length>i.maxLength)return;i.setRangeText(e,a,b,'end');i.focus();i.dispatchEvent(new Event('input',{bubbles:true}));},grid)}for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.textContent===k))}for(const k of Object.keys(cats))btn(k,()=>show(k),tabs);show('😊');const icons={emoji:'<circle cx="12" cy="12" r="9"/><path d="M8 14a4 4 0 0 0 8 0M9 9h.01M15 9h.01"/>',file:'<path d="M8 13l6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9"/>',photo:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1"/><path d="m4 17 5-5 4 4 3-3 5 5"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>'};function tool(k,label,fn){const b=btn('',fn,tools);b.title=label;b.setAttribute('aria-label',label);b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+icons[k]+'</svg>';return b}const toggle=tool('emoji','Emoticones',()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))});toggle.setAttribute('aria-expanded','false');for(const [k,label] of [['file','Adjuntar archivo'],['photo','Fotografías'],['doc','Documentos PDF'],['mic','Notas de voz']])tool(k,label,()=>{panel.hidden=true;toggle.setAttribute('aria-expanded','false');status.textContent=label+': disponible cuando se habilite la integración real. No se enviará ningún archivo.'});f.prepend(tools);f.append(panel,status);document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!toggle.contains(e.target)){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});f.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;toggle.setAttribute('aria-expanded','false')}});})();
+</script><style>
+html body #page-whatsapp #waFormDemo .wa-tools{position:relative;flex-basis:auto!important;flex-shrink:0;display:flex!important;overflow:visible!important}
+html body #page-whatsapp #waFormDemo .wa-tools .wa-plus{width:36px!important;height:36px!important;background:#e1f2e9!important;color:#17674e!important;-webkit-text-fill-color:#17674e!important;font-size:25px!important;line-height:1!important;border:1px solid #b9ddca!important}
+html body #page-whatsapp #waFormDemo .wa-action-menu{position:absolute;bottom:calc(100% + 10px);left:0;width:190px;max-width:75vw;background:#fff;border:1px solid #dce9e2;border-radius:12px;padding:5px;box-shadow:0 8px 30px #183b3026;z-index:40;display:grid;gap:2px}
+html body #page-whatsapp #waFormDemo .wa-action-menu[hidden]{display:none!important}
+html body #page-whatsapp #waFormDemo .wa-action-menu button{display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px;width:100%!important;height:36px!important;background:#fff!important;color:#23483a!important;-webkit-text-fill-color:#23483a!important;font-size:12px!important;text-align:left!important;padding:7px 9px!important;white-space:nowrap}
+html body #page-whatsapp #waFormDemo .wa-action-menu button:hover{background:#e9f5ee!important}
+html body #page-whatsapp #waFormDemo .wa-action-menu svg{color:#16794d!important;stroke:#16794d!important;fill:none!important;flex-shrink:0;opacity:1!important}
+html body #page-whatsapp #waEmojiPanel button{-webkit-text-fill-color:initial!important;color:#174b38!important;font-family:system-ui,"Segoe UI Emoji",sans-serif!important}
+</style><script>
+(()=>{const tools=document.querySelector('#waFormDemo .wa-tools');if(!tools)return;const old=[...tools.querySelectorAll('button')];const menu=document.createElement('div');menu.className='wa-action-menu';menu.hidden=true;const plus=document.createElement('button');plus.type='button';plus.className='wa-plus';plus.textContent='+';plus.setAttribute('aria-label','Opciones de mensaje');plus.setAttribute('aria-expanded','false');function close(){menu.hidden=true;plus.setAttribute('aria-expanded','false')}for(const b of old){const label=document.createElement('span');label.textContent=b.title;b.append(label);menu.append(b);b.addEventListener('click',close)}tools.append(plus,menu);plus.addEventListener('click',()=>{menu.hidden=!menu.hidden;plus.setAttribute('aria-expanded',String(!menu.hidden));if(!menu.hidden){const p=document.getElementById('waEmojiPanel');if(p)p.hidden=true;old[0]?.setAttribute('aria-expanded','false')}});document.addEventListener('click',e=>{if(!tools.contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
+</script><style>
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu{width:40px!important;left:0!important;padding:0!important;gap:5px!important;background:transparent!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:column-reverse;align-items:center;}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu[hidden]{display:none!important;}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu button{width:38px!important;height:38px!important;min-height:38px!important;border-radius:50%!important;justify-content:center!important;padding:0!important;box-shadow:0 2px 8px #183b3026!important;border:1px solid #dce9e2!important;background:var(--wa-tool-bg)!important;}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu button span{display:none!important;}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu button svg{stroke:var(--wa-tool-color)!important;color:var(--wa-tool-color)!important;fill:none!important;width:20px!important;height:20px!important;}
+.wa-action-menu button:nth-child(1){--wa-tool-bg:#fff7df;--wa-tool-color:#967018}.wa-action-menu button:nth-child(2){--wa-tool-bg:#f2edfc;--wa-tool-color:#7955bd}.wa-action-menu button:nth-child(3){--wa-tool-bg:#edf4ff;--wa-tool-color:#397ac8}.wa-action-menu button:nth-child(4){--wa-tool-bg:#fff0f1;--wa-tool-color:#c34c58}.wa-action-menu button:nth-child(5){--wa-tool-bg:#e6f6ef;--wa-tool-color:#168875}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-action-menu button:hover{filter:brightness(.94)}
+html body #page-whatsapp#page-whatsapp #waFormDemo .wa-plus[aria-expanded="true"]{transform:rotate(45deg);}
+</style><style id="wa-enterprise-final">
+html body #page-whatsapp#page-whatsapp .wa-contact{padding:10px 12px!important;gap:9px!important;align-items:center!important;min-height:76px!important;border-bottom:1px solid #edf1ef!important;border-top:0!important;box-shadow:none!important;transform:none!important}
+#page-whatsapp .wa-contact-copy{flex:1;min-width:0;overflow:hidden}#page-whatsapp .wa-contact-copy b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px!important}#page-whatsapp .wa-contact-copy small{margin:3px 0!important;font-size:11px!important}#page-whatsapp .wa-topic-label{display:inline-block;font-size:10px!important;padding:2px 7px;border-radius:5px;background:#fff0d8;color:#805a19!important;-webkit-text-fill-color:#805a19!important}#page-whatsapp .wa-topic-label[data-topic="1"]{background:#e9e5fa;color:#65509b!important;-webkit-text-fill-color:#65509b!important}#page-whatsapp .wa-topic-label[data-topic="2"]{background:#e5edf8;color:#3f638d!important;-webkit-text-fill-color:#3f638d!important}#page-whatsapp .wa-contact-meta{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:9px!important;color:#64776b!important}#page-whatsapp .wa-unread{background:#16794d;color:white!important;-webkit-text-fill-color:white!important;border-radius:50%;width:18px;height:18px;display:grid;place-items:center}#page-whatsapp .wa-demo-check{color:#427d9e!important;-webkit-text-fill-color:#427d9e!important;font-weight:bold}#page-whatsapp .wa-day{align-self:center;background:#fff;border:1px solid #e1e9e4;border-radius:8px;padding:4px 10px;color:#60746a;font-size:10px}#page-whatsapp .wa-sender{font-size:10px;font-weight:700;color:#26764c;margin-bottom:5px}html body #page-whatsapp#page-whatsapp .wa-messages{background-color:#edf3ef!important;background-image:radial-gradient(#a9c5b433 1px,transparent 1px)!important;background-size:19px 19px!important;padding:14px!important;gap:10px!important}html body #page-whatsapp#page-whatsapp .wa-bubble{font-size:13px!important;padding:10px 12px!important;line-height:1.5!important;box-shadow:0 2px 5px #173b3010!important;border-radius:12px!important}html body #page-whatsapp#page-whatsapp .wa-bubble.out{background:#d9f1df!important;border-bottom-right-radius:3px!important}html body #page-whatsapp#page-whatsapp .wa-bubble.in{border-bottom-left-radius:3px!important}html body #page-whatsapp#page-whatsapp .wa-sidehead{padding:12px!important}html body #page-whatsapp#page-whatsapp .wa-chathead{padding:10px 12px!important;background:#eaf5ef!important}#page-whatsapp .wa-profile-toggle{margin-left:auto;background:#fff!important;color:#17674e!important;-webkit-text-fill-color:#17674e!important;border:1px solid #cddfd5!important;border-radius:8px;padding:7px!important;flex-shrink:0;display:none}#page-whatsapp .wa-profile-toggle svg{display:block;stroke:#17674e!important;fill:none!important;width:19px;height:19px}@media(min-width:1051px){#page-whatsapp:not(.wa-compact) .wa-profile-toggle{display:block}html body #page-whatsapp#page-whatsapp:not(.wa-compact) .wa-shell.wa-profile-hidden{grid-template-columns:minmax(240px,28%) minmax(0,1fr)!important}#page-whatsapp .wa-shell.wa-profile-hidden .wa-profile{display:none!important}}
+</style><script>(()=>{const root=document.getElementById('page-whatsapp'),head=root.querySelector('.wa-chathead'),shell=root.querySelector('.wa-shell');const b=document.createElement('button');b.type='button';b.className='wa-profile-toggle';b.title='Ocultar información del cliente';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded','true');b.innerHTML='<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>';head.append(b);b.addEventListener('click',()=>{const hidden=shell.classList.toggle('wa-profile-hidden');b.title=hidden?'Mostrar información del cliente':'Ocultar información del cliente';b.setAttribute('aria-label',b.title);b.setAttribute('aria-expanded',String(!hidden))});})();</script><style id="wa-enhanced-local">html body #page-whatsapp#page-whatsapp .wa-messages{background-color:#efeae2!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22150%22%20height%3D%22130%22%20viewBox%3D%220%200%20150%20130%22%20fill%3D%22none%22%20stroke%3D%22%23b5a38b%22%20stroke-opacity%3D%22.23%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%3E%3Cg%20transform%3D%22rotate%28-12%2024%2025%29%22%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%2230%22%20height%3D%2223%22%20rx%3D%226%22%2F%3E%3Cpath%20d%3D%22M15%2033v7l9-7M16%2020h16m-16%205h10%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M85%2012l3%207%208%201-6%205%202%208-7-4-7%204%202-8-6-5%208-1zM120%2046c-10-13-24%201%200%2017%2024-16%2010-30%200-17zM49%2062h25v20H49zM49%2062l12%2011%2013-11M13%2091a12%2012%200%201%200%2024%200%2012%2012%200%201%200-24%200m6%203q6%207%2012%200m-12-6h1m10%200h1M100%2096l8-8%2013%2013-8%208zM106%2090l13%2013M64%20111l3%203m-3%200%203-3M140%2016l3%203m-3%200%203-3%22%2F%3E%3C%2Fsvg%3E")!important;background-size:150px 130px!important}#page-whatsapp .wa-extra-button{background:#fff!important;color:#17674e!important;-webkit-text-fill-color:#17674e!important;border:1px solid #d5e4db!important;border-radius:8px;padding:7px 10px!important;font-size:12px!important;cursor:pointer}#page-whatsapp .wa-extra-panel{position:absolute;inset:12px;z-index:90;background:#fff!important;border:1px solid #d5e4db;border-radius:15px;padding:16px;overflow:auto;box-shadow:0 12px 40px #123b3433;color:#173c30!important}#page-whatsapp .wa-extra-panel[hidden]{display:none!important}#page-whatsapp .wa-extra-panel :is(h3,p,label,span,b){color:#173c30!important;-webkit-text-fill-color:#173c30!important;text-shadow:none!important}#page-whatsapp .wa-extra-panel label{display:block;margin:12px 0}#page-whatsapp .wa-extra-panel :is(input:not([type=checkbox]),select,textarea){width:100%;padding:9px;border:1px solid #ccdcd3;border-radius:8px;background:#fff!important;color:#173c30!important;-webkit-text-fill-color:#173c30!important}#page-whatsapp .wa-extra-panel button{margin:4px}#page-whatsapp .wa-extra-panel input[type=checkbox]{accent-color:#168454}#page-whatsapp .wa-extra-panel .wa-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}#page-whatsapp .wa-extra-panel textarea{min-height:70px}#page-whatsapp .wa-bubble.wa-found{outline:2px solid #d6a52d}#page-whatsapp .wa-local-mark{font-size:10px;color:#17674e!important;-webkit-text-fill-color:#17674e!important}html body #page-whatsapp#page-whatsapp.wa-dark .wa-messages{background-color:#26332f!important}html body #page-whatsapp#page-whatsapp.wa-large .wa-bubble{font-size:16px!important}html body #page-whatsapp#page-whatsapp.wa-small .wa-bubble{font-size:11px!important}</style><script id="wa-enhanced-local-js">(()=>{const r=document.getElementById('page-whatsapp'),g=id=>document.getElementById(id),head=r.querySelector('.wa-chathead'),win=r.querySelector('.wa-window'),area=g('waMessagesDemo'),input=g('waInputDemo');const panel=document.createElement('section');panel.className='wa-extra-panel';panel.hidden=true;win.append(panel);const records=new Map();const prefs={sound:true,notifications:true,preview:true,theme:'Claro',font:'Mediano'};const current=()=>g('waNameDemo').textContent;function record(){if(!records.has(current()))records.set(current(),{});return records.get(current())}function button(parent,label,fn){const b=document.createElement('button');b.type='button';b.className='wa-extra-button';b.textContent=label;b.onclick=fn;parent.append(b);return b}function text(parent,tag,value){const e=document.createElement(tag);e.textContent=value;parent.append(e);return e}function open(title){panel.replaceChildren();button(panel,'← Volver al chat',()=>panel.hidden=true);text(panel,'h3',title);text(panel,'p','Demostración local · sin envío ni almacenamiento en Supabase.');panel.hidden=false;return panel}function field(parent,label,value,fn,multi=false){const l=text(parent,'label',label);const e=document.createElement(multi?'textarea':'input');e.value=value||'';e.oninput=()=>fn(e.value);l.append(e);return e}function choices(parent,label,values,value,fn){const l=text(parent,'div',label);l.className='wa-choice-label';const w=document.createElement('div');w.className='wa-choice';l.append(w);const t=document.createElement('button');t.type='button';t.className='wa-choice-trigger';t.setAttribute('aria-label',label);t.setAttribute('aria-expanded','false');const v=document.createElement('span');v.textContent=value;const arrow=document.createElement('span');arrow.textContent='⌄';t.append(v,arrow);w.append(t);const m=document.createElement('div');m.className='wa-choice-menu';m.hidden=true;w.append(m);const close=()=>{m.hidden=true;t.setAttribute('aria-expanded','false')};for(const item of values){const o=document.createElement('button');o.type='button';o.textContent=item;o.className='wa-choice-option';o.setAttribute('aria-pressed',String(item===value));o.onclick=()=>{v.textContent=item;for(const x of m.children)x.setAttribute('aria-pressed',String(x===o));close();fn(item);t.focus()};m.append(o)}t.onclick=()=>{const was=m.hidden;for(const x of parent.querySelectorAll('.wa-choice-menu')){x.hidden=true;x.previousElementSibling.setAttribute('aria-expanded','false')}m.hidden=!was;t.setAttribute('aria-expanded',String(was))};w.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){e.stopPropagation();close();t.focus()}});w.addEventListener('focusout',e=>{if(!w.contains(e.relatedTarget))close()});}function draft(t){input.value=t;panel.hidden=true;input.focus()}function mark(){for(const b of g('waContactsDemo').querySelectorAll('.wa-contact')){const name=b.querySelector('.wa-contact-copy b')?.textContent,rec=records.get(name)||{};let m=b.querySelector('.wa-local-mark');if(!m){m=document.createElement('span');m.className='wa-local-mark';b.querySelector('.wa-contact-copy')?.append(m)}const label=[rec.pin?'📌': '',rec.unread?'No leído':'',rec.mute?'Silenciado':'',rec.archive?'Archivado':'',rec.block?'Bloqueo local':'',rec.tag||''].filter(Boolean).join(' · ');if(m.textContent!==label)m.textContent=label}}new MutationObserver(mark).observe(g('waContactsDemo'),{childList:true,subtree:true});function actions(){const p=open('Acciones de conversación'),rec=record();for(const [k,label] of [['pin','Fijar'],['unread','Marcar no leído'],['mute','Silenciar'],['archive','Marcar archivada'],['block','Marcar bloqueo']])button(p,(rec[k]?'Desactivar: ':'')+label,()=>{rec[k]=!rec[k];mark();actions()});text(p,'p','Las marcas son visuales; no archivan ni bloquean contactos reales.');field(p,'Etiqueta personalizada',rec.tag,v=>{rec.tag=v;mark()});field(p,'Trabajador asignado (prueba)',rec.agent,v=>rec.agent=v);field(p,'Nota privada local',rec.note,v=>rec.note=v,true);field(p,'Buscar en los mensajes','',v=>{for(const b of area.querySelectorAll('.wa-bubble'))b.classList.toggle('wa-found',!!v&&b.textContent.toLowerCase().includes(v.toLowerCase()))});button(p,'Ver coincidencias',()=>panel.hidden=true);button(p,'Archivos compartidos',()=>text(p,'p','Pendiente de vinculación con Infobip.'))}function settings(){const p=open('Configuración de WhatsApp');const wrap=document.createElement('div');wrap.className='wa-settings-pro';p.append(wrap);const hero=text(wrap,'div','');hero.className='wa-settings-hero';text(hero,'small','MI PHONE STORE · WHATSAPP');text(hero,'h2','Personaliza tu experiencia');text(hero,'p','Administra las preferencias de tu centro de atención.');function section(title){const c=document.createElement('section');c.className='wa-settings-card';wrap.append(c);text(c,'h4',title);return c}const n=section('Notificaciones');for(const [k,label,desc,ico] of [['sound','Sonido','Avisos sonoros de mensajes','♪'],['notifications','Notificaciones','Preferencia de alertas entrantes','♧'],['preview','Vista previa','Mostrar el contenido de los mensajes','▤']]){const l=document.createElement('label');l.className='wa-settings-row';n.append(l);const i=text(l,'span',ico);i.className='wa-settings-icon';const copy=document.createElement('div');copy.className='wa-settings-copy';l.append(copy);text(copy,'b',label);text(copy,'small',desc);const e=document.createElement('input');e.type='checkbox';e.checked=prefs[k];e.setAttribute('aria-label',label);e.onchange=()=>prefs[k]=e.checked;l.append(e)}const c=section('Apariencia y lectura');choices(c,'Apariencia',['Claro','Oscuro','Automático'],prefs.theme,v=>{prefs.theme=v;r.classList.toggle('wa-dark',v==='Oscuro'||v==='Automático'&&matchMedia('(prefers-color-scheme: dark)').matches)});choices(c,'Tamaño de letra',['Pequeño','Mediano','Grande'],prefs.font,v=>{prefs.font=v;r.classList.toggle('wa-small',v==='Pequeño');r.classList.toggle('wa-large',v==='Grande')});const f=section('Fondo de conversación');const sample=text(f,'div','Fondo clásico de WhatsApp');sample.className='wa-settings-wall';text(f,'small','Beige con dibujos · fondo actual');const note=text(wrap,'p','Preferencias de demostración local. Las alertas reales requieren conexión con Infobip.');note.className='wa-settings-note'}function quick(){const p=open('Respuestas rápidas');for(const [label,t] of [['Bienvenida','¡Hola! Gracias por comunicarte con MI PHONE STORE.'],['Equipo listo','Tu equipo está listo para entregar.'],['Garantía','Con gusto verificamos la garantía de tu equipo.'],['Pagos','Con gusto te informamos los métodos de pago disponibles.'],['Horario','Con gusto te confirmamos nuestro horario de atención.'],['Ubicación','Con gusto te compartimos nuestra ubicación.'],['Agradecimiento','Gracias por confiar en MI PHONE STORE.']])button(p,label,()=>draft(t));field(p,'Respuesta personalizada','',v=>record().quick=v);button(p,'Usar respuesta personalizada',()=>draft(record().quick||''))}function business(){const p=open('Herramientas del negocio');text(p,'p','Inventario y reparaciones: ejemplos, sin consultar información real.');button(p,'Producto de ejemplo',()=>draft('Cargador tipo C 20W · $35.000 COP (ejemplo, disponibilidad por confirmar).'));button(p,'Reparación de ejemplo',()=>draft('Tu equipo está listo para entregar (mensaje de ejemplo).'));for(const label of ['Catálogo real','Historial de compras','Garantías','Programar mensajes','Estadísticas por trabajador','Asistente IA'])button(p,label,()=>text(p,'p',label+': pendiente de integración segura.'))}button(head,'⋮',actions).title='Acciones de conversación';button(head,'⚙',settings).title='Configuración';button(r.querySelector('.wa-quick'),'Más respuestas',quick);button(r.querySelector('.wa-quick'),'Negocio',business);area.addEventListener('dblclick',e=>{const b=e.target.closest('.wa-bubble');if(!b)return;const p=open('Acciones del mensaje');button(p,'Responder',()=>draft('En respuesta a: '+b.textContent+' — '));for(const emoji of ['👍','❤️','😂','🙏','😊'])button(p,emoji,()=>{let t=b.querySelector('.wa-local-reaction');if(!t){t=document.createElement('span');t.className='wa-local-reaction';b.append(t)}t.textContent=emoji;panel.hidden=true})});for(const id of ['waClose','waMin','waLaunch'])g(id)?.addEventListener('click',()=>panel.hidden=true);document.addEventListener('keydown',e=>{if(e.key==='Escape')panel.hidden=true});})();</script><style id="wa-project-select-style">#page-whatsapp .wa-extra-panel .mps-custom-select{width:100%;margin-top:6px}#page-whatsapp .wa-extra-panel .mps-custom-select-trigger{width:100%;margin:0!important;background:#fff!important;color:#172033!important;-webkit-text-fill-color:#172033!important;border:1px solid #d8dee8!important;border-radius:10px!important;min-height:40px;box-shadow:none!important}#page-whatsapp .wa-extra-panel .mps-custom-select-trigger:hover{background:#f5faf7!important}#page-whatsapp .wa-extra-panel .mps-native-select-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;padding:0!important}body .wa-project-popover .mps-select-option:hover,body .wa-project-popover .mps-select-option[aria-selected=true]{background:#e7f5ed!important;color:#17674e!important;-webkit-text-fill-color:#17674e!important}#page-whatsapp .wa-extra-panel .wa-extra-button{min-height:36px;transition:background .15s}#page-whatsapp .wa-extra-panel .wa-extra-button:hover{background:#e7f5ed!important}</style><style id="wa-selector-size-fix">
+html body #page-whatsapp#page-whatsapp .wa-extra-panel .mps-custom-select{display:block!important;position:relative!important;width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;max-width:360px!important;flex:none!important;margin:6px 0 0!important;padding:0!important;overflow:visible!important}
+html body #page-whatsapp#page-whatsapp .wa-extra-panel .mps-custom-select > button.mps-custom-select-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;box-sizing:border-box!important;width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;padding:0 12px!important;margin:0!important;text-align:left!important;font-size:13px!important;line-height:normal!important;flex:none!important;position:relative!important;inset:auto!important}
+html body #page-whatsapp#page-whatsapp .wa-extra-panel .mps-custom-select-value{display:block!important;text-align:left!important;flex:1!important;min-width:0!important;height:auto!important;line-height:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+html body #page-whatsapp#page-whatsapp .wa-extra-panel .mps-custom-select-trigger svg{display:block!important;width:16px!important;height:16px!important;min-width:16px!important;max-height:16px!important;flex:none!important}
+html body #page-whatsapp#page-whatsapp .wa-extra-panel select.mps-native-select-source{position:absolute!important;inset:0 auto auto 0!important;width:1px!important;height:1px!important;min-height:0!important;max-height:1px!important;opacity:0!important;padding:0!important;margin:0!important;pointer-events:none!important}
+body .wa-project-popover .mps-select-option{display:block!important;text-align:left!important;height:auto!important;min-height:36px!important;max-height:48px!important;padding:8px 12px!important;line-height:20px!important;font-size:13px!important}
+</style><style id="wa-choice-final">#page-whatsapp .wa-choice-label{display:block;margin:10px 0;font-weight:600}#page-whatsapp .wa-choice{position:relative;width:100%;max-width:360px;margin-top:6px}#page-whatsapp .wa-choice button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;margin:0!important;padding:0 12px!important;background:#fff!important;color:#173d32!important;border:1px solid #d8dee2!important;border-radius:10px!important;text-align:left!important;font-size:13px!important;line-height:normal!important;box-shadow:none!important}#page-whatsapp .wa-choice-menu{position:relative;padding:4px;margin-top:4px;border:1px solid #d8dee2;border-radius:10px;background:white;box-shadow:0 4px 12px #0001}#page-whatsapp .wa-choice-menu[hidden]{display:none!important}#page-whatsapp .wa-choice-menu button{border:0!important}#page-whatsapp .wa-choice-menu button:hover,#page-whatsapp .wa-choice-menu button[aria-pressed=true]{background:#e5f5ed!important;color:#17674e!important}</style><style id="wa-settings-premium">#page-whatsapp .wa-extra-panel:has(.wa-settings-pro){background:#f5f8f7!important;padding:clamp(12px,3vw,26px)!important}#page-whatsapp .wa-extra-panel:has(.wa-settings-pro)>p{display:none}#page-whatsapp .wa-settings-pro{max-width:780px;margin:12px auto;display:grid;gap:14px;text-align:left}#page-whatsapp .wa-settings-hero{background:#e3f3eb;border:1px solid #cce7da;border-radius:16px;padding:20px}#page-whatsapp .wa-settings-hero h2{font-size:22px!important;margin:8px 0!important;color:#164d3a!important}#page-whatsapp .wa-settings-hero p{margin:0!important;font-size:13px!important}#page-whatsapp .wa-settings-pro small{font-size:12px;color:#526b61!important}#page-whatsapp .wa-settings-card{background:white;border:1px solid #dce7e1;border-radius:15px;padding:16px;box-shadow:0 3px 12px #163d3010;min-width:0}#page-whatsapp .wa-settings-card h4{margin:0 0 10px;font-size:15px;color:#164d3a}#page-whatsapp .wa-settings-card .wa-settings-row{display:flex!important;align-items:center;gap:12px;margin:0!important;padding:12px 0;border-bottom:1px solid #edf2ef;cursor:pointer}#page-whatsapp .wa-settings-row:last-child{border:0}#page-whatsapp .wa-settings-icon{display:grid;place-items:center;background:#e7f4ed;border-radius:10px;width:36px;height:36px;flex:none;font-size:20px}#page-whatsapp .wa-settings-copy{flex:1;min-width:0;display:grid;gap:4px}#page-whatsapp .wa-settings-copy b{font-size:14px}#page-whatsapp .wa-settings-row input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;width:42px!important;height:24px!important;min-width:42px!important;min-height:24px!important;margin:0!important;padding:0!important;border:0!important;border-radius:30px!important;background:#b9c7c1!important;position:relative!important;cursor:pointer;flex:none;box-shadow:none!important}#page-whatsapp .wa-settings-row input:checked{background:#168454!important}#page-whatsapp .wa-settings-row input:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform .15s}#page-whatsapp .wa-settings-row input:checked:before{transform:translateX(18px)}#page-whatsapp .wa-settings-row input:focus-visible{outline:2px solid #168454;outline-offset:3px}#page-whatsapp .wa-settings-pro .wa-choice{max-width:none}#page-whatsapp .wa-settings-wall{background:#efeae2;border:1px solid #e2d8c9;border-radius:10px;padding:16px;margin-bottom:8px;font-size:13px}#page-whatsapp .wa-settings-note{font-size:12px!important;margin:0!important;padding:10px 0}</style><style id="wa-settings-title-contrast-fix">
+html body #page-whatsapp#page-whatsapp .wa-settings-pro .wa-settings-card > h4,
+html body #page-whatsapp#page-whatsapp .wa-settings-pro .wa-settings-hero > h2 {
+ color:#164d3a!important; -webkit-text-fill-color:#164d3a!important; text-shadow:none!important; opacity:1!important; filter:none!important; background:none!important; -webkit-background-clip:border-box!important; background-clip:border-box!important;
+}
+html body #page-whatsapp#page-whatsapp .wa-settings-pro .wa-settings-card > h4 {font-weight:700!important;line-height:1.4!important;}
+</style>
+<script id="wa-live-integration">
+(() => {
+  'use strict';
+  const root = document.getElementById('page-whatsapp');
+  if (!root || root.dataset.liveIntegration === '1') return;
+  root.dataset.liveIntegration = '1';
+
+  const $ = id => document.getElementById(id);
+  const shell = root.querySelector('.wa-shell');
+  const contactsBox = $('waContactsDemo');
+  const messagesBox = $('waMessagesDemo');
+  const form = $('waFormDemo');
+  const input = $('waInputDemo');
+  const sendButton = form?.querySelector('button[type="submit"]');
+  if (input) input.maxLength = 4096;
+  const banner = root.querySelector('.wa-banner');
+  const foot = root.querySelector('.wa-foot');
+  const demoTag = root.querySelector('.wa-demo-tag');
+
+  let conversations = [];
+  let selectedId = null;
+  let currentMessages = [];
+  let config = null;
+  let loading = false;
+  let sending = false;
+  let activeFilter = 'all';
+  let requestSeq = 0;
+
+  if (demoTag) demoTag.textContent = 'WhatsApp conectado';
+  if (foot) foot.textContent = 'Conexión segura · Mensajes almacenados en Supabase';
+  if (banner) {
+    banner.innerHTML = '<span>●</span><div><b>Conexión pendiente</b><small>Verificando sesión y permisos de WhatsApp…</small></div>';
+  }
+
+  function status(text, error = false) {
+    if (!banner) return;
+    banner.innerHTML = '';
+    const dot = document.createElement('span');
+    dot.textContent = '●';
+    const copy = document.createElement('div');
+    const title = document.createElement('b');
+    const detail = document.createElement('small');
+    title.textContent = error ? 'No se pudo conectar' : 'WhatsApp · Conexión segura';
+    detail.textContent = text;
+    copy.append(title, detail);
+    banner.append(dot, copy);
+    banner.style.color = error ? '#b42335' : '';
+  }
+
+  function notify(message, error = false) {
+    if (typeof showToast === 'function') showToast(message, error ? 'error' : 'success');
+    else if (typeof toast === 'function') toast(message, error);
+    else console[error ? 'error' : 'info'](message);
+  }
+
+  function relation(contact) {
+    if (Array.isArray(contact)) return contact[0] || {};
+    return contact || {};
+  }
+
+  function contactOf(conversation) {
+    return relation(conversation.whatsapp_contactos);
+  }
+
+  function displayName(conversation) {
+    const c = contactOf(conversation);
+    return c.nombre || c.nombre_perfil_whatsapp || c.telefono || 'Contacto de WhatsApp';
+  }
+
+  function lastMessage(conversation) {
+    return conversation.ultimo_mensaje || 'Sin mensajes';
+  }
+
+  function dateLabel(value) {
+    if (!value) return '';
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleString('es-CO', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  }
+
+  function escapeText(value) {
+    return String(value ?? '');
+  }
+
+  async function invoke(body) {
+    if (!window.sb && typeof sb === 'undefined') throw new Error('La conexión con Supabase todavía no está lista.');
+    const client = sb;
+    if (!client?.functions?.invoke) throw new Error('No está disponible la conexión segura con Edge Functions.');
+    const { data, error } = await client.functions.invoke('swift-api', { body });
+    if (error) {
+      let detail = error.message || 'No fue posible conectar con swift-api.';
+      if (error.context && typeof error.context.json === 'function') {
+        try {
+          const payload = await error.context.json();
+          if (payload?.error) detail = payload.error;
+        } catch (_) {}
+      }
+      throw new Error(detail);
+    }
+    if (!data || data.success !== true) throw new Error(data?.error || 'La operación de WhatsApp no pudo completarse.');
+    return data;
+  }
+
+  function renderConversationList() {
+    if (!contactsBox) return;
+    contactsBox.replaceChildren();
+
+    const query = ($('waSearchDemo')?.value || '').trim().toLocaleLowerCase('es');
+    const visible = conversations.filter(c => {
+      const contact = contactOf(c);
+      const name = displayName(c).toLocaleLowerCase('es');
+      const phone = String(contact.telefono || '').toLocaleLowerCase('es');
+      const preview = lastMessage(c).toLocaleLowerCase('es');
+      if (query && !name.includes(query) && !phone.includes(query) && !preview.includes(query)) return false;
+      if (activeFilter === 'pending' && !(Number(c.mensajes_no_leidos) > 0)) return false;
+      if (activeFilter === 'answered' && Number(c.mensajes_no_leidos) > 0) return false;
+      return true;
+    });
+
+    visible.forEach(c => {
+      const contact = contactOf(c);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'wa-contact' + (c.id === selectedId ? ' active' : '');
+      button.dataset.conversationId = c.id;
+
+      const avatar = document.createElement('div');
+      avatar.className = 'wa-avatar';
+      avatar.textContent = displayName(c).trim().charAt(0).toUpperCase() || 'W';
+
+      const copy = document.createElement('div');
+      copy.className = 'wa-contact-copy';
+      const name = document.createElement('b');
+      name.textContent = displayName(c);
+      const preview = document.createElement('small');
+      preview.textContent = lastMessage(c);
+      const tag = document.createElement('span');
+      tag.className = 'wa-topic-label';
+      tag.textContent = contact.telefono || 'WhatsApp';
+      copy.append(name, preview, tag);
+
+      const meta = document.createElement('div');
+      meta.className = 'wa-contact-meta';
+      const time = document.createElement('span');
+      time.textContent = dateLabel(c.fecha_ultimo_mensaje);
+      meta.append(time);
+      if (Number(c.mensajes_no_leidos) > 0) {
+        const unread = document.createElement('span');
+        unread.className = 'wa-unread';
+        unread.textContent = String(c.mensajes_no_leidos);
+        meta.append(unread);
+      }
+      button.append(avatar, copy, meta);
+      contactsBox.append(button);
+    });
+
+    if (!visible.length) {
+      const empty = document.createElement('div');
+      empty.className = 'wa-empty';
+      empty.textContent = conversations.length ? 'No hay conversaciones que coincidan.' : 'Todavía no hay conversaciones recibidas.';
+      contactsBox.append(empty);
+    }
+
+    $('waCount').textContent = String(conversations.length);
+    $('waPending').textContent = String(conversations.filter(c => Number(c.mensajes_no_leidos) > 0).length);
+    $('waAnswered').textContent = String(conversations.filter(c => Number(c.mensajes_no_leidos) === 0).length);
+  }
+
+  function statusText(message) {
+    const map = {
+      pendiente: 'Pendiente',
+      procesando: 'Procesando',
+      aceptado: 'Aceptado por proveedor',
+      enviado: 'Enviado',
+      entregado: 'Entregado',
+      leido: 'Leído',
+      recibido: 'Recibido',
+      rechazado: 'Rechazado',
+      error: 'Error'
+    };
+    return map[message.estado] || message.estado || '';
+  }
+
+  function renderMessages() {
+    if (!messagesBox) return;
+    messagesBox.replaceChildren();
+    const conversation = conversations.find(c => c.id === selectedId);
+    const contact = conversation ? contactOf(conversation) : {};
+    $('waNameDemo').textContent = conversation ? displayName(conversation) : 'Selecciona una conversación';
+    $('waTopicDemo').textContent = conversation ? (contact.telefono || 'Conversación de WhatsApp') : 'Bandeja de entrada';
+    $('waAvatarDemo').textContent = conversation ? displayName(conversation).trim().charAt(0).toUpperCase() : 'W';
+
+    if (!conversation) {
+      const empty = document.createElement('div');
+      empty.className = 'wa-empty';
+      empty.textContent = 'Selecciona una conversación para consultar los mensajes.';
+      messagesBox.append(empty);
+      return;
+    }
+
+    if (!currentMessages.length) {
+      const empty = document.createElement('div');
+      empty.className = 'wa-empty';
+      empty.textContent = 'No hay mensajes para mostrar.';
+      messagesBox.append(empty);
+      return;
+    }
+
+    currentMessages.forEach(message => {
+      const bubble = document.createElement('div');
+      bubble.className = 'wa-bubble ' + (message.direccion === 'saliente' ? 'out' : 'in');
+
+      if (message.direccion === 'saliente') {
+        const sender = document.createElement('div');
+        sender.className = 'wa-sender';
+        sender.textContent = 'MI PHONE STORE · ' + (message.usuario_id ? 'Equipo' : 'Empresa');
+        bubble.append(sender);
+      }
+
+      const body = document.createElement('div');
+      const content = message.contenido || (message.tipo_mensaje && message.tipo_mensaje !== 'texto'
+        ? '[' + message.tipo_mensaje + ']'
+        : 'Mensaje sin contenido de texto');
+      body.textContent = content;
+      bubble.append(body);
+
+      const meta = document.createElement('small');
+      meta.textContent = dateLabel(message.fecha_mensaje) + (message.direccion === 'saliente' ? ' · ' + statusText(message) : '');
+      bubble.append(meta);
+      messagesBox.append(bubble);
+    });
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  function updateSendAvailability() {
+    const allowed = !!config && config.envio_habilitado === true && config.modo_prueba === false;
+    if (sendButton) {
+      sendButton.disabled = !allowed || sending || !selectedId;
+      sendButton.title = allowed ? 'Enviar mensaje' : 'Los envíos están deshabilitados en la configuración de WhatsApp';
+      sendButton.style.opacity = allowed ? '1' : '.55';
+      sendButton.style.cursor = allowed ? 'pointer' : 'not-allowed';
+    }
+    if (input) {
+      input.disabled = !allowed || !selectedId;
+      input.placeholder = !selectedId ? 'Selecciona una conversación…' :
+        allowed ? 'Escribe un mensaje…' : 'Envío deshabilitado por configuración';
+    }
+  }
+
+  async function loadConfig() {
+    const result = await invoke({ accion: 'configuracion' });
+    config = result;
+    updateSendAvailability();
+    if (config.envio_habilitado !== true) {
+      status('Recepción disponible. Los envíos están deshabilitados por el administrador.');
+    } else {
+      status('Configuración y permisos verificados.');
+    }
+  }
+
+  async function loadConversations() {
+    if (loading) return;
+    loading = true;
+    try {
+      const result = await invoke({ accion: 'listar', limite: 100 });
+      conversations = Array.isArray(result.conversaciones) ? result.conversaciones : [];
+      if (selectedId && !conversations.some(c => c.id === selectedId)) {
+        selectedId = null;
+        currentMessages = [];
+      }
+      renderConversationList();
+      if (selectedId) await loadMessages(selectedId, false);
+      else renderMessages();
+    } finally {
+      loading = false;
+    }
+  }
+
+  async function loadMessages(conversationId, markRead = true) {
+    const seq = ++requestSeq;
+    const result = await invoke({ accion: 'mensajes', conversacion_id: conversationId, limite: 100 });
+    if (seq !== requestSeq || selectedId !== conversationId) return;
+    currentMessages = Array.isArray(result.mensajes) ? result.mensajes : [];
+    renderMessages();
+
+    if (markRead) {
+      try {
+        await invoke({ accion: 'leer', conversacion_id: conversationId });
+        const c = conversations.find(x => x.id === conversationId);
+        if (c) c.mensajes_no_leidos = 0;
+        renderConversationList();
+      } catch (error) {
+        console.warn('No se pudo marcar la conversación como leída:', error);
+      }
+    }
+    updateSendAvailability();
+  }
+
+  async function openConversation(conversationId) {
+    selectedId = conversationId;
+    currentMessages = [];
+    shell?.classList.add('chat-open');
+    renderConversationList();
+    renderMessages();
+    updateSendAvailability();
+    try {
+      await loadConfig();
+      await loadMessages(conversationId, true);
+    } catch (error) {
+      config = null;
+      updateSendAvailability();
+      notify(error.message || 'No se pudo cargar el historial.', true);
+    }
+  }
+
+  async function refreshAll() {
+    if (!root || root.hidden) return;
+    try {
+      await loadConfig();
+      await loadConversations();
+      updateSendAvailability();
+      status(conversations.length ? 'Conversaciones reales sincronizadas con Supabase.' : 'Conectado. Esperando mensajes entrantes de WhatsApp.');
+    } catch (error) {
+      config = null;
+      updateSendAvailability();
+      status(error.message || 'No se pudo consultar WhatsApp.', true);
+      notify(error.message || 'Error al conectar WhatsApp.', true);
+    }
+  }
+
+  // Reemplazar la simulación local por consultas reales, sin tocar los demás módulos.
+  $('waSearchDemo')?.addEventListener('input', event => {
+    event.stopImmediatePropagation();
+    renderConversationList();
+  }, true);
+
+  root.querySelectorAll('[data-filter]').forEach(button => {
+    button.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      activeFilter = button.dataset.filter || 'all';
+      root.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('chosen', b === button));
+      renderConversationList();
+    }, true);
+  });
+
+  contactsBox?.addEventListener('click', event => {
+    const button = event.target.closest('[data-conversation-id]');
+    if (!button) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openConversation(button.dataset.conversationId);
+  }, true);
+
+  $('waBackDemo')?.addEventListener('click', event => {
+    event.preventDefault();
+    shell?.classList.remove('chat-open');
+  }, true);
+
+  root.querySelectorAll('[data-reply]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!input || input.disabled) return;
+      input.value = button.dataset.reply || '';
+      input.focus();
+    });
+  });
+
+  form?.addEventListener('submit', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (sending) return;
+    const texto = (input?.value || '').trim();
+    if (!selectedId) return notify('Selecciona primero una conversación.', true);
+    if (!texto) return;
+    if (!config || config.envio_habilitado !== true || config.modo_prueba !== false) {
+      return notify('El envío está deshabilitado en la configuración de WhatsApp.', true);
+    }
+    if (texto.length > 4096) return notify('El mensaje supera el máximo permitido de 4096 caracteres.', true);
+
+    sending = true;
+    updateSendAvailability();
+    try {
+      const result = await invoke({
+        accion: 'enviar',
+        conversacion_id: selectedId,
+        solicitud_id: crypto.randomUUID(),
+        texto
+      });
+      input.value = '';
+      if (result.duplicado) {
+        notify('Esta solicitud ya estaba registrada. No se repitió el envío.');
+      } else {
+        notify('Mensaje aceptado por Infobip.');
+      }
+      await loadMessages(selectedId, false);
+      await loadConversations();
+    } catch (error) {
+      notify(error.message || 'No se pudo enviar el mensaje.', true);
+      // Ante resultado incierto, no reintentar automáticamente.
+    } finally {
+      sending = false;
+      updateSendAvailability();
+    }
+  }, true);
+
+  $('waLaunch')?.addEventListener('click', () => {
+    setTimeout(refreshAll, 0);
+  });
+
+  $('waClose')?.addEventListener('click', () => {
+    config = null;
+    selectedId = null;
+    currentMessages = [];
+    renderMessages();
+    updateSendAvailability();
+  });
+
+  // El modal puede abrirse después de iniciar sesión. La función se ejecuta
+  // también cuando se detecta que la sesión ya está lista.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !root.hidden && sb) refreshAll();
+  });
+
+  if (typeof sb !== 'undefined' && sb) {
+    // No consultar hasta que el usuario abra el módulo.
+    status('Listo para conectar. Abre WhatsApp para cargar la bandeja real.');
+  }
+
+  updateSendAvailability();
+
+  // Actualizar la bandeja mientras el chat permanece abierto.
+  // No se reenvían mensajes ni se repiten operaciones de escritura.
+  setInterval(() => {
+    if (!root.hidden && !document.hidden && !loading && !sending) {
+      loadConfig().then(loadConversations).then(updateSendAvailability).catch(error => { config = null; updateSendAvailability(); console.warn('Actualización de WhatsApp:', error); });
+    }
+  }, 15000);
+})();
+</script>
+
+<style id="wa-temporary-lock">html body #page-whatsapp#page-whatsapp{display:none!important}html body #waLaunch:disabled{opacity:.45!important;cursor:not-allowed!important}</style>
+<script id="wa-temporary-lock-js">(()=>{const b=document.getElementById('waLaunch'),w=document.getElementById('page-whatsapp');b.disabled=true;w.hidden=true;w.inert=true;b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();},true);})();</script>
+<style id="mps-compact-history-style">
+html body :is(#page-sales,#page-cashOps) .toolbar.mps-compact-history{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:6px 0!important}
+html body :is(#page-sales,#page-cashOps) .mps-compact-history .filters{display:flex!important;flex:0 1 auto!important;flex-wrap:wrap!important;gap:7px!important;width:auto!important;min-width:0!important;align-items:center!important}
+html body :is(#page-sales,#page-cashOps) .mps-compact-history .filters :is(input,select,.mps-custom-select-trigger),html body :is(#page-sales,#page-cashOps) .mps-compact-history>.btn{height:34px!important;min-height:34px!important;max-height:34px!important;font-size:12px!important;padding-top:5px!important;padding-bottom:5px!important;border-radius:9px!important}
+html body :is(#page-sales,#page-cashOps) .mps-compact-history input[type=date]{width:140px!important;min-width:0!important;max-width:140px!important;flex:0 1 140px!important;padding-inline:9px!important}
+html body :is(#page-sales,#page-cashOps) .mps-compact-history :is(#salesSearch,#cashOpsSearch,#commissionSearch){width:240px!important;min-width:0!important;max-width:240px!important;flex:0 1 240px!important}
+html body #page-cashOps .mps-compact-history .mps-custom-select{width:145px!important;min-width:0!important;max-width:145px!important;flex:0 1 145px!important}
+html body :is(#page-sales,#page-cashOps) .mps-compact-history>.btn{width:auto!important;min-width:0!important;flex:0 0 auto!important;padding-inline:12px!important}
+@media(max-width:600px){html body :is(#page-sales,#page-cashOps) .mps-compact-history .filters{flex:1 1 100%!important}html body :is(#page-sales,#page-cashOps) .mps-compact-history :is(#salesSearch,#cashOpsSearch,#commissionSearch){width:100%!important;max-width:none!important;flex:1 1 100%!important}html body :is(#page-sales,#page-cashOps) .mps-compact-history input[type=date]{flex:1 1 120px!important;max-width:none!important}}
+</style>
+<style>#repairModal.mps-repair-view-only #saveRepairBtn{display:none!important}#repairModal.mps-repair-view-only .mps-custom-select-trigger{pointer-events:none!important}#repairModal.mps-repair-view-only input:disabled,#repairModal.mps-repair-view-only textarea:disabled{opacity:1!important}</style>
+<script>document.getElementById('repairModal').addEventListener('click',function(e){if(!this.classList.contains('mps-repair-view-only'))return;const b=e.target.closest('button,input,select,textarea,[role="button"],a');if(b&&!b.closest('[data-close],#rPartsVisibility')){e.preventDefault();e.stopImmediatePropagation();}},true);</script>
+<style id="mps-sale-detail-close-contrast">
+html body #saleDetailModal#saleDetailModal .modalfoot button.btn.btn-light[data-close="saleDetailModal"]{background:#fff1f3!important;color:#a51d38!important;-webkit-text-fill-color:#a51d38!important;border:1px solid #e8c4ce!important;box-shadow:none!important;}
+html body #saleDetailModal#saleDetailModal .modalfoot button.btn.btn-light[data-close="saleDetailModal"]:is(:hover,:active,:focus-visible){background:#f9dce3!important;color:#8c1730!important;-webkit-text-fill-color:#8c1730!important;}
+html body #saleDetailModal#saleDetailModal .modalhead button.xbtn[data-close="saleDetailModal"]{background:rgba(255,255,255,.14)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important;}
+html body #saleDetailModal#saleDetailModal .modalhead button.xbtn[data-close="saleDetailModal"]:is(:hover,:active,:focus-visible){background:rgba(255,255,255,.26)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}
 </style>
 </body>
 </html>
