@@ -17478,7 +17478,120 @@ document.addEventListener('click',function(e){
  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const short=(v,n)=>Array.from(String(v||'—')).slice(0,n).join('');
  const date=repairDateFmt(r.received_at||r.created_at);
- w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta servicio técnico</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.label{width:50mm;height:30mm;padding:2mm;overflow:hidden;font-size:7.5pt;line-height:1.08;overflow-wrap:anywhere}.brand{font-size:10pt;font-weight:bold;text-align:center;border-bottom:1px solid #000;margin-bottom:1mm;padding-bottom:.5mm}.line{max-height:2.3em;overflow:hidden}.ref{font-size:7pt;margin-top:.4mm}button{margin:12px;padding:10px}@media print{button{display:none}html,body{width:50mm;height:30mm}}</style></head><body><div class="label"><div class="brand">MI PHONE STORE</div><div class="line"><b>Equipo:</b> ${safe(short([r.brand,r.model].filter(Boolean).join(' ')||r.device_type,38))}</div><div class="line"><b>Cliente:</b> ${safe(short(r.customer_name,35))}</div><div class="line"><b>Tel:</b> ${safe(short(r.customer_phone||'Sin teléfono',28))}</div><div class="line"><b>Ingreso:</b> ${safe(short(date,30))}</div><div class="ref"><b>Ref:</b> ${safe(String(r.id).slice(0,8).toUpperCase())}</div></div><button type="button" onclick="window.print()">Imprimir etiqueta</button></body></html>`);
+ w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta servicio técnico</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.label{width:50mm;height:30mm;padding:2mm;overflow:hidden;font-size:7.5pt;line-height:1.08;overflow-wrap:anywhere}.brand{font-size:10pt;font-weight:bold;text-align:center;border-bottom:1px solid #000;margin-bottom:1mm;padding-bottom:.5mm}.line{max-height:2.3em;overflow:hidden}.ref{font-size:7pt;margin-top:.4mm}button{margin:12px;padding:10px}@media print{button{display:none}html,body{width:50mm;height:30mm}}</style>
+<style id="mps-mobile-app-shell-v6">
+/* MI PHONE STORE: menú móvil estable con área segura de iOS y Android. */
+@media screen and (max-width:760px) {
+  html, body {
+    width:100% !important;
+    min-height:100% !important;
+    overflow-x:hidden !important;
+  }
+
+  #app:not(.hidden) {
+    min-height:100dvh !important;
+  }
+
+  #app #sidebar {
+    position:fixed !important;
+    inset:0 auto 0 0 !important;
+    width:min(320px, 86vw) !important;
+    max-width:86vw !important;
+    height:100vh !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    max-height:100dvh !important;
+    box-sizing:border-box !important;
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 14px)
+      14px
+      calc(env(safe-area-inset-bottom, 0px) + 12px) !important;
+    display:flex !important;
+    flex-direction:column !important;
+    gap:12px !important;
+    overflow:hidden !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+    z-index:1101 !important;
+    transform:translateX(-105%);
+    transition:transform .24s cubic-bezier(.2,.8,.2,1) !important;
+  }
+
+  #app #sidebar.open {
+    transform:translateX(0) !important;
+  }
+
+  #app #sidebar > .brand {
+    flex:0 0 auto !important;
+    min-height:54px !important;
+    margin:0 !important;
+    padding:4px 2px 10px !important;
+    display:flex !important;
+    align-items:center !important;
+  }
+
+  #app #sidebar > div:has(> .navlabel) {
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    padding:4px 0 14px !important;
+    margin:0 !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+    scrollbar-width:thin !important;
+  }
+
+  #app #sidebar .nav {
+    display:grid !important;
+    gap:5px !important;
+    padding:0 0 8px !important;
+    overflow:visible !important;
+  }
+
+  #app #sidebar .nav button {
+    min-height:45px !important;
+    padding:10px 12px !important;
+    line-height:1.25 !important;
+    flex:0 0 auto !important;
+  }
+
+  #app #sidebar > .sidebottom {
+    position:relative !important;
+    inset:auto !important;
+    flex:0 0 auto !important;
+    width:100% !important;
+    margin:0 !important;
+    padding:12px 2px 2px !important;
+    box-sizing:border-box !important;
+    background:#20212b !important;
+    border-top:1px solid rgba(255,255,255,.12) !important;
+  }
+
+  #app #sidebar .sidebottom .userline {
+    display:flex !important;
+  }
+
+  #app #sidebar .sidebottom #logoutBtn {
+    min-height:42px !important;
+  }
+
+  .mobile-sidebar-backdrop {
+    position:fixed !important;
+    inset:0 !important;
+    z-index:1100 !important;
+  }
+
+  body.mobile-sidebar-open {
+    position:fixed !important;
+    width:100% !important;
+    overflow:hidden !important;
+  }
+}
+</style>
+
+</head><body><div class="label"><div class="brand">MI PHONE STORE</div><div class="line"><b>Equipo:</b> ${safe(short([r.brand,r.model].filter(Boolean).join(' ')||r.device_type,38))}</div><div class="line"><b>Cliente:</b> ${safe(short(r.customer_name,35))}</div><div class="line"><b>Tel:</b> ${safe(short(r.customer_phone||'Sin teléfono',28))}</div><div class="line"><b>Ingreso:</b> ${safe(short(date,30))}</div><div class="ref"><b>Ref:</b> ${safe(String(r.id).slice(0,8).toUpperCase())}</div></div><button type="button" onclick="window.print()">Imprimir etiqueta</button></body></html>`);
  w.document.close();w.focus();setTimeout(()=>{if(!w.closed)w.print()},250);
 },true);
 </script><script id="nm-module">(()=>{
