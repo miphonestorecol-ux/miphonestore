@@ -5649,19 +5649,16 @@ body #repairFinancialFields .mps-money-field:has(#rPartsVisibility:not([hidden])
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MI PHONE STORE">
 <meta name="mobile-web-app-capable" content="yes">
-
 <style id="mps-pwa-install-style">
 #mpsPwaInstallButton{
- display:flex;align-items:center;justify-content:center;gap:9px;
- width:100%;min-height:47px;margin:12px 0 0;padding:12px 16px;
+ display:flex!important;align-items:center;justify-content:center;gap:9px;
+ width:100%;min-height:47px;margin:13px 0 0;padding:12px 16px;
  border:1px solid #e52532;border-radius:13px;
  background:linear-gradient(135deg,#34343c,#17181d);
  color:#fff;font:800 12px 'DM Sans',Arial,sans-serif;letter-spacing:.2px;
  box-shadow:0 8px 20px rgba(0,0,0,.20);cursor:pointer;
- transition:transform .18s,filter .18s,border-color .18s;
 }
-#mpsPwaInstallButton:hover{transform:translateY(-1px);filter:brightness(1.12);border-color:#ff6872}
-#mpsPwaInstallButton:focus-visible{outline:3px solid #e52532;outline-offset:3px}
+#mpsPwaInstallButton:hover{filter:brightness(1.12);border-color:#ff6872}
 #mpsPwaInstallHelp{display:none;margin:8px 0 0;color:#a8afbd;font:500 10px/1.5 'DM Sans',Arial,sans-serif;text-align:center}
 </style>
 
@@ -5686,6 +5683,11 @@ body #repairFinancialFields .mps-money-field:has(#rPartsVisibility:not([hidden])
 <div aria-live="polite" id="loginError" role="alert" style="display:none;margin:0 0 12px;padding:12px 13px;border-radius:10px;background:#fff0f2;border:1px solid #ffcbd2;color:#9e1c2c;font-size:12px;line-height:1.5;overflow-wrap:anywhere"></div>
 <button class="btn btn-primary" id="loginBtn" type="submit">Ingresar al sistema <span>→</span></button>
 </form>
+
+<button class="btn" id="mpsPwaInstallButton" type="button">
+  <span aria-hidden="true">⬇</span> Instalar MI PHONE STORE
+</button>
+<div id="mpsPwaInstallHelp" role="status" aria-live="polite"></div>
 <div class="login-note">Acceso privado · Los datos se guardan de forma segura en Supabase</div>
 </div>
 </div>
@@ -17486,73 +17488,49 @@ document.addEventListener('click',function(e){
  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta servicio técnico</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.label{width:50mm;height:30mm;padding:2mm;overflow:hidden;font-size:7.5pt;line-height:1.08;overflow-wrap:anywhere}.brand{font-size:10pt;font-weight:bold;text-align:center;border-bottom:1px solid #000;margin-bottom:1mm;padding-bottom:.5mm}.line{max-height:2.3em;overflow:hidden}.ref{font-size:7pt;margin-top:.4mm}button{margin:12px;padding:10px}@media print{button{display:none}html,body{width:50mm;height:30mm}}</style></head><body><div class="label"><div class="brand">MI PHONE STORE</div><div class="line"><b>Equipo:</b> ${safe(short([r.brand,r.model].filter(Boolean).join(' ')||r.device_type,38))}</div><div class="line"><b>Cliente:</b> ${safe(short(r.customer_name,35))}</div><div class="line"><b>Tel:</b> ${safe(short(r.customer_phone||'Sin teléfono',28))}</div><div class="line"><b>Ingreso:</b> ${safe(short(date,30))}</div><div class="ref"><b>Ref:</b> ${safe(String(r.id).slice(0,8).toUpperCase())}</div></div><button type="button" onclick="window.print()">Imprimir etiqueta</button>
 <script id="mps-pwa-runtime">
 (() => {
+  const installButton = document.getElementById('mpsPwaInstallButton');
+  const installHelp = document.getElementById('mpsPwaInstallHelp');
   let installPrompt = null;
-  let button = null;
-  let help = null;
 
-  function showHelp(message) {
-    if (!help) return;
-    help.textContent = message;
-    help.style.display = 'block';
-  }
+  const showHelp = message => {
+    if (!installHelp) return;
+    installHelp.textContent = message;
+    installHelp.style.display = 'block';
+  };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('loginForm');
-    const card = form?.closest('.login-card');
-    const note = card?.querySelector('.login-note');
-    if (!card || !form) return;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    showHelp('MI PHONE STORE está lista para instalarse en este dispositivo.');
+  });
 
-    button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'mpsPwaInstallButton';
-    button.innerHTML = '<span aria-hidden="true">⬇</span> Instalar MI PHONE STORE';
-    button.setAttribute('aria-label', 'Instalar MI PHONE STORE');
-
-    help = document.createElement('div');
-    help.id = 'mpsPwaInstallHelp';
-    help.setAttribute('role', 'status');
-
-    // Visible también en vista previa local; la instalación real requiere HTTPS o localhost.
-    if (note) {
-      note.insertAdjacentElement('beforebegin', help);
-      note.insertAdjacentElement('beforebegin', button);
-    } else {
-      form.insertAdjacentElement('afterend', button);
-      button.insertAdjacentElement('afterend', help);
-    }
-
-    button.addEventListener('click', async () => {
+  if (installButton) {
+    installButton.addEventListener('click', async () => {
       if (installPrompt) {
         installPrompt.prompt();
-        const choice = await installPrompt.userChoice;
+        const result = await installPrompt.userChoice;
         installPrompt = null;
-        if (choice?.outcome === 'accepted') {
-          button.textContent = '✓ MI PHONE STORE instalada';
+        if (result && result.outcome === 'accepted') {
+          installButton.innerHTML = '✓ MI PHONE STORE instalada';
           showHelp('La aplicación quedó instalada en este dispositivo.');
         } else {
-          showHelp('La instalación no se completó. Puedes intentarlo nuevamente desde el navegador.');
+          showHelp('No se completó la instalación. Puedes intentarlo nuevamente desde el navegador.');
         }
         return;
       }
 
       if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-        showHelp('En iPhone/iPad: abre Compartir y selecciona “Añadir a pantalla de inicio”.');
+        showHelp('En iPhone/iPad: toca Compartir y selecciona “Añadir a pantalla de inicio”.');
       } else if (location.protocol === 'file:') {
-        showHelp('Para instalarla, abre esta carpeta con Live Server en http://127.0.0.1 o publica el sitio con HTTPS.');
+        showHelp('La vista previa file:// no permite instalar una PWA. Abre el proyecto con Live Server o publícalo mediante HTTPS.');
       } else {
-        showHelp('Si usas Chrome o Edge, abre el menú del navegador y selecciona “Instalar MI PHONE STORE” o “Instalar aplicación”. Si no aparece, verifica que el sitio esté en HTTPS y que el Service Worker esté activo.');
+        showHelp('Si estás en Chrome o Edge, abre el menú ⋮ y selecciona “Instalar MI PHONE STORE” o “Instalar aplicación”. Si no aparece, revisa que el sitio esté en HTTPS y que el Service Worker esté activo.');
       }
     });
-  });
-
-  window.addEventListener('beforeinstallprompt', event => {
-    event.preventDefault();
-    installPrompt = event;
-    if (button) showHelp('Esta aplicación está lista para instalarse en tu dispositivo.');
-  });
+  }
 
   window.addEventListener('appinstalled', () => {
-    if (button) button.textContent = '✓ MI PHONE STORE instalada';
+    if (installButton) installButton.innerHTML = '✓ MI PHONE STORE instalada';
     showHelp('MI PHONE STORE ya está instalada.');
     installPrompt = null;
   });
@@ -17560,7 +17538,7 @@ document.addEventListener('click',function(e){
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', {scope:'./'})
-        .catch(error => console.warn('MI PHONE STORE PWA: error al registrar Service Worker', error));
+        .catch(error => console.warn('MI PHONE STORE PWA: no se pudo registrar el Service Worker.', error));
     }, {once:true});
   }
 })();
