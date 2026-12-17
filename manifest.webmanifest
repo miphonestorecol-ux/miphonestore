@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "MI PHONE STORE",
-  "short_name": "MI PHONE STORE",
-  "description": "Inventario, ventas, catálogo visual y reportes de MI PHONE STORE.",
+  "short_name": "MI PHONE",
+  "description": "Aplicación de ventas, inventario, servicios y administración de MI PHONE STORE.",
   "lang": "es-CO",
   "start_url": "./",
   "scope": "./",
@@ -11,7 +11,7 @@
     "standalone",
     "minimal-ui"
   ],
-  "orientation": "any",
+  "orientation": "portrait",
   "background_color": "#f5f6f8",
   "theme_color": "#101827",
   "icons": [
