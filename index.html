@@ -17585,6 +17585,158 @@ document.addEventListener('click',function(e){
  const short=(v,n)=>Array.from(String(v||'—')).slice(0,n).join('');
  const date=repairDateFmt(r.received_at||r.created_at);
  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta servicio técnico</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.label{width:50mm;height:30mm;padding:2mm;overflow:hidden;font-size:7.5pt;line-height:1.08;overflow-wrap:anywhere}.brand{font-size:10pt;font-weight:bold;text-align:center;border-bottom:1px solid #000;margin-bottom:1mm;padding-bottom:.5mm}.line{max-height:2.3em;overflow:hidden}.ref{font-size:7pt;margin-top:.4mm}button{margin:12px;padding:10px}@media print{button{display:none}html,body{width:50mm;height:30mm}}</style>
+
+<style id="mps-login-install-real-style">
+/* PWA install action: explicit styling isolated from inherited global button rules. */
+html body #loginScreen .login-card #mpsPwaInstallButton{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:flex!important;position:relative!important;inset:auto!important;
+  float:none!important;clear:both!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;min-height:48px!important;max-height:none!important;
+  margin:12px 0 0!important;padding:12px 16px!important;
+  box-sizing:border-box!important;overflow:visible!important;
+  align-items:center!important;justify-content:center!important;gap:10px!important;
+  background:linear-gradient(135deg,#ffffff,#fff7f8)!important;
+  background-color:#ffffff!important;
+  border:1px solid #e3aab4!important;border-radius:13px!important;
+  color:#a71935!important;-webkit-text-fill-color:#a71935!important;
+  font-family:inherit!important;font-size:13px!important;font-weight:800!important;
+  line-height:1.35!important;letter-spacing:0!important;text-align:center!important;
+  text-decoration:none!important;white-space:normal!important;
+  box-shadow:0 5px 15px rgba(150,25,50,.10)!important;
+  transform:none!important;filter:none!important;cursor:pointer!important;
+}
+html body #loginScreen .login-card #mpsPwaInstallButton svg{
+  display:block!important;position:static!important;flex:0 0 19px!important;
+  width:19px!important;height:19px!important;min-width:19px!important;
+  max-width:19px!important;min-height:19px!important;max-height:19px!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  fill:none!important;stroke:#b51e3a!important;stroke-width:2!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+html body #loginScreen .login-card #mpsPwaInstallButton span{
+  display:inline!important;position:static!important;flex:0 1 auto!important;
+  width:auto!important;height:auto!important;min-width:0!important;max-width:100%!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  color:#a71935!important;-webkit-text-fill-color:#a71935!important;
+  font:800 13px/1.35 inherit!important;text-align:center!important;
+}
+html body #loginScreen .login-card #mpsPwaInstallButton:active{
+  background:#fff0f2!important;transform:scale(.99)!important;
+}
+html body #loginScreen .login-card #mpsPwaInstallHelp{
+  display:none;margin:8px 0 0!important;padding:0!important;
+  background:transparent!important;border:0!important;
+  color:#788598!important;-webkit-text-fill-color:#788598!important;
+  font-size:11px!important;line-height:1.5!important;text-align:center!important;
+}
+@media(max-width:680px){
+ html body #loginScreen .login-card #mpsPwaInstallButton{
+   width:100%!important;margin-top:11px!important;min-height:48px!important;
+   border-radius:12px!important;
+ }
+ html body #loginScreen .login-card #mpsPwaInstallHelp{font-size:10px!important}
+}
+</style>
+
+
+<style id="mps-sidebar-bottomnav-safe">
+@media screen and (max-width:760px){
+  /* Keep the open drawer entirely above the fixed five-item mobile tab bar. */
+  html body .app #sidebar{
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    right:auto!important;
+    bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+    width:min(270px,86vw)!important;
+    height:auto!important;
+    max-height:calc(100dvh - 80px - env(safe-area-inset-bottom,0px))!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    gap:12px!important;
+    padding:calc(16px + env(safe-area-inset-top,0px)) 14px 12px!important;
+    overflow:hidden!important;
+    overscroll-behavior:contain!important;
+    z-index:1190!important;
+    transform:translateX(-105%);
+  }
+  html body .app #sidebar.open{transform:translateX(0)!important}
+  html body .app #sidebar>.brand{
+    display:flex!important;
+    flex:0 0 auto!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0 4px 8px!important;
+  }
+  /* The menu list scrolls independently; the account and logout stay visible. */
+  html body .app #sidebar>div:not(.brand):not(.sidebottom){
+    display:block!important;
+    position:relative!important;
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:0!important;
+    padding:2px 0 8px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:thin!important;
+  }
+  html body .app #sidebar #nav{
+    display:grid!important;
+    gap:4px!important;
+    padding-bottom:8px!important;
+  }
+  html body .app #sidebar #nav button{
+    flex:0 0 auto!important;
+    min-height:43px!important;
+    padding:9px 11px!important;
+    box-sizing:border-box!important;
+  }
+  html body .app #sidebar>.sidebottom{
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:10px 4px 2px!important;
+    box-sizing:border-box!important;
+    border-top:1px solid rgba(255,255,255,.16)!important;
+    background:transparent!important;
+  }
+  html body .app #sidebar>.sidebottom .userline{
+    display:flex!important;
+    align-items:center!important;
+    min-height:42px!important;
+    margin:0!important;
+  }
+  html body .app #sidebar>.sidebottom #logoutBtn{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin:8px 0 0 auto!important;
+  }
+  /* Preserve enough space for the bottom bar in the main app content. */
+  html body .app .main{
+    min-width:0!important;
+    padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+</style>
+
 </head><body><div class="label"><div class="brand">MI PHONE STORE</div><div class="line"><b>Equipo:</b> ${safe(short([r.brand,r.model].filter(Boolean).join(' ')||r.device_type,38))}</div><div class="line"><b>Cliente:</b> ${safe(short(r.customer_name,35))}</div><div class="line"><b>Tel:</b> ${safe(short(r.customer_phone||'Sin teléfono',28))}</div><div class="line"><b>Ingreso:</b> ${safe(short(date,30))}</div><div class="ref"><b>Ref:</b> ${safe(String(r.id).slice(0,8).toUpperCase())}</div></div><button type="button" onclick="window.print()">Imprimir etiqueta</button></body></html>`);
  w.document.close();w.focus();setTimeout(()=>{if(!w.closed)w.print()},250);
 },true);
@@ -17731,6 +17883,35 @@ html body #page-dashboard .welcome #premiumCash .mps-cash-wallet{display:block!i
 html body #page-dashboard .welcome #premiumCash::after,html body #page-dashboard .welcome #premiumCash span::before{content:none!important;}
 html body #page-dashboard .welcome #premiumCash b{font-size:11px!important;font-weight:700!important;line-height:1.2!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}
 </style>
+
+
+<script id="mps-pwa-install-runtime-correct">
+(() => {
+ const button=document.getElementById('mpsPwaInstallButton');
+ const help=document.getElementById('mpsPwaInstallHelp');
+ let promptEvent=null;
+ const show=message=>{if(help){help.textContent=message;help.style.display='block';}};
+ const ios=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(standalone()&&button)button.style.display='none';
+ window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;});
+ if(button)button.addEventListener('click',async()=>{
+   if(standalone()){show('MI PHONE STORE ya está agregada a la pantalla de inicio.');return;}
+   if(ios()){show('En Safari: pulsa Compartir (cuadrado con flecha hacia arriba), elige “Añadir a pantalla de inicio” y confirma con “Añadir”.');return;}
+   if(promptEvent){
+     try{promptEvent.prompt();const choice=await promptEvent.userChoice;show(choice?.outcome==='accepted'?'MI PHONE STORE se instaló correctamente.':'La instalación fue cancelada. Puedes intentarlo de nuevo.');}
+     catch(error){console.error('PWA install:',error);show('No se pudo abrir el instalador. Usa el menú del navegador y selecciona “Instalar aplicación”.');}
+     finally{promptEvent=null;}
+     return;
+   }
+   show('Abre el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”.');
+ });
+ window.addEventListener('appinstalled',()=>{if(button)button.style.display='none';show('MI PHONE STORE quedó instalada.');});
+ if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){
+   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.error('Service Worker:',e)),{once:true});
+ }
+})();
+</script>
 
 </body>
 </html>
