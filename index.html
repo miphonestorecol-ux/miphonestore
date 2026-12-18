@@ -5651,6 +5651,60 @@ body #repairFinancialFields .mps-money-field:has(#rPartsVisibility:not([hidden])
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#101827">
 
+
+<style id="mps-mobile-tabbar-real">
+@media screen and (max-width:760px){
+  #mpsMobileTabbar{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1200!important;
+    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:stretch!important;gap:0!important;
+    min-height:66px!important;height:auto!important;
+    padding:7px 6px calc(7px + env(safe-area-inset-bottom,0px))!important;
+    margin:0!important;box-sizing:border-box!important;
+    background:rgba(255,255,255,.97)!important;
+    border-top:1px solid #e6e9ef!important;
+    box-shadow:0 -5px 22px rgba(23,32,51,.10)!important;
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  }
+  #mpsMobileTabbar .mps-tab{
+    appearance:none!important;-webkit-appearance:none!important;
+    border:0!important;outline:0!important;box-shadow:none!important;
+    background:transparent!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:4px!important;min-width:0!important;min-height:50px!important;
+    margin:0!important;padding:4px 1px!important;border-radius:10px!important;
+    color:#788397!important;-webkit-text-fill-color:#788397!important;
+    font-family:inherit!important;font-size:10px!important;font-weight:700!important;
+    line-height:1.15!important;text-decoration:none!important;
+    white-space:nowrap!important;overflow:hidden!important;
+  }
+  #mpsMobileTabbar .mps-tab svg{
+    display:block!important;width:21px!important;height:21px!important;
+    min-width:21px!important;min-height:21px!important;max-width:21px!important;max-height:21px!important;
+    fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;
+    stroke-linecap:round!important;stroke-linejoin:round!important;
+    overflow:visible!important;flex:0 0 21px!important;
+  }
+  #mpsMobileTabbar .mps-tab span{
+    display:block!important;font-size:10px!important;line-height:1.15!important;
+    color:inherit!important;-webkit-text-fill-color:inherit!important;
+    text-decoration:none!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  }
+  #mpsMobileTabbar .mps-tab.active{
+    color:#c51f3d!important;-webkit-text-fill-color:#c51f3d!important;
+    background:#fff3f5!important;
+  }
+  #mpsMobileTabbar .mps-tab:active{background:#f9e9ed!important}
+  .app .main{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))!important}
+  .app .content{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:380px){
+ #mpsMobileTabbar .mps-tab{font-size:9px!important}
+ #mpsMobileTabbar .mps-tab span{font-size:9px!important}
+}
+</style>
+
 </head>
 <body>
 <div aria-describedby="appConfirmMessage" aria-labelledby="appConfirmTitle" aria-modal="true" class="confirm-overlay" id="appConfirm" role="dialog">
@@ -6066,6 +6120,40 @@ body #repairFinancialFields .mps-money-field:has(#rPartsVisibility:not([hidden])
 
 </main>
 </div>
+
+<script id="mps-mobile-tabbar-runtime">
+(() => {
+  const bar=document.getElementById('mpsMobileTabbar');
+  if(!bar) return;
+  const originalNav=document.getElementById('nav');
+  const menuButton=document.getElementById('mobileMenu');
+  const sync=()=>{
+    const active=document.querySelector('.page.active');
+    const current=active?.id?.replace(/^page-/,'')||'dashboard';
+    bar.querySelectorAll('[data-page]').forEach(btn=>{
+      btn.classList.toggle('active',btn.dataset.page===current);
+    });
+  };
+  bar.querySelectorAll('button[data-page]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const target=originalNav?.querySelector(`[data-page="${btn.dataset.page}"]`);
+      if(target) target.click();
+      setTimeout(sync,80);
+    });
+  });
+  const more=document.getElementById('mpsMobileMore');
+  if(more) more.addEventListener('click',()=>menuButton?.click());
+  if(window.MutationObserver){
+    const app=document.getElementById('app');
+    if(app)new MutationObserver(sync).observe(app,{subtree:true,attributes:true,attributeFilter:['class']});
+  }
+  document.addEventListener('click',e=>{
+    if(e.target.closest('#nav [data-page]'))setTimeout(sync,80);
+  });
+  sync();
+})();
+</script>
+
 
 <style id="mps-repair-modal-status-custom-style">
 /* Estado dentro del formulario Registrar equipo para reparación: mismo estilo que Proveedores. */
@@ -17497,84 +17585,6 @@ document.addEventListener('click',function(e){
  const short=(v,n)=>Array.from(String(v||'—')).slice(0,n).join('');
  const date=repairDateFmt(r.received_at||r.created_at);
  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Etiqueta servicio técnico</title><style>@page{size:50mm 30mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#000}.label{width:50mm;height:30mm;padding:2mm;overflow:hidden;font-size:7.5pt;line-height:1.08;overflow-wrap:anywhere}.brand{font-size:10pt;font-weight:bold;text-align:center;border-bottom:1px solid #000;margin-bottom:1mm;padding-bottom:.5mm}.line{max-height:2.3em;overflow:hidden}.ref{font-size:7pt;margin-top:.4mm}button{margin:12px;padding:10px}@media print{button{display:none}html,body{width:50mm;height:30mm}}</style>
-<style id="mps-mobile-native-pwa">
-:root{--mps-red:#d51f3a;--mps-ink:#172033;--mps-muted:#788397;--mps-safe-bottom:env(safe-area-inset-bottom,0px)}
-html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{min-width:320px;overflow-x:hidden}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}
-.mps-install-login{width:100%;min-height:48px;margin:12px 0 0;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d51f3a;border-radius:14px;background:#fff;color:#a91630;font-weight:800;font-size:13px;box-shadow:0 7px 20px rgba(25,35,55,.10)}
-.mps-install-login svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.mps-install-help{display:none;margin:8px 0 0;color:#737d8d;text-align:center;font-size:11px;line-height:1.5}
-.mps-mobile-tabbar{display:none}
-@media(max-width:760px){
-  html,body{width:100%;min-height:100%;overflow-x:hidden}
-  body{padding-bottom:0}
-  .app{display:block!important;min-height:100svh!important;min-height:100dvh!important;width:100%;overflow-x:clip}
-  .main{width:100%;min-width:0;min-height:100svh;min-height:100dvh;padding-bottom:calc(76px + var(--mps-safe-bottom))}
-  .topbar{height:auto!important;min-height:64px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px!important;gap:8px}
-  .topbar h1{font-size:18px!important;line-height:1.2}
-  .content{width:100%;min-width:0;padding:14px 12px calc(92px + var(--mps-safe-bottom))!important}
-  .page,.panel,.card,.tablewrap,.toolbar,.stats,.grid2{min-width:0;max-width:100%}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
-  .stat{min-width:0;padding:12px!important}
-  .statvalue{font-size:clamp(17px,5vw,23px)!important;overflow-wrap:anywhere}
-  .stathead{font-size:10px!important}
-  .panel{border-radius:15px}
-  .panelhead,.panelbody{padding:13px!important}
-  .tablewrap,.table-responsive{max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}
-  table{min-width:620px}
-  .modalback{position:fixed;inset:0;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + var(--mps-safe-bottom));overflow-y:auto;align-items:flex-start}
-  .modal{width:min(100%,620px)!important;max-width:100%!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - var(--mps-safe-bottom));overflow:auto;margin:auto}
-  .sidebar{
-    position:fixed!important;z-index:1002!important;
-    top:0!important;bottom:0!important;left:0!important;right:auto!important;
-    width:min(310px,86vw)!important;max-width:86vw!important;
-    height:100vh!important;height:100dvh!important;max-height:100dvh!important;
-    min-height:0!important;box-sizing:border-box!important;
-    padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(12px + var(--mps-safe-bottom))!important;
-    display:flex!important;flex-direction:column!important;gap:14px!important;
-    overflow:hidden!important;overscroll-behavior:contain!important;
-    -webkit-overflow-scrolling:touch!important;
-    transform:translateX(-105%);transition:transform .24s ease!important;
-  }
-  .sidebar.open{transform:translateX(0)!important}
-  .sidebar>.brand{flex:0 0 auto!important;min-height:52px;padding:0 6px 8px!important}
-  .sidebar>.brand .brand-logo-img{width:58px!important;height:46px!important}
-  .sidebar>div:nth-child(2){flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;padding:2px 0 12px!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important}
-  .sidebar .nav{display:grid!important;gap:4px!important}
-  .sidebar .nav button{min-height:46px!important;padding:10px 12px!important;font-size:13px!important}
-  .sidebar>.sidebottom{flex:0 0 auto!important;position:relative!important;bottom:auto!important;margin:0!important;padding:12px 6px 4px!important;background:var(--nav,#171d2b)!important;border-top:1px solid rgba(255,255,255,.13)!important}
-  .sidebar>.sidebottom .userline{margin:0!important}
-  .sidebar>.sidebottom #logoutBtn{width:44px!important;min-height:44px!important;margin-top:0!important}
-  .mobile-sidebar-backdrop{z-index:1001!important}
-  .mps-mobile-tabbar{
-    position:fixed!important;z-index:900!important;left:0!important;right:0!important;bottom:0!important;
-    display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
-    min-height:62px!important;padding:7px 6px calc(7px + var(--mps-safe-bottom))!important;
-    background:rgba(255,255,255,.96)!important;
-    border-top:1px solid #e7eaf0!important;
-    box-shadow:0 -8px 28px rgba(20,30,50,.09)!important;
-    -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
-  }
-  .mps-tab{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent!important;color:#778195!important;padding:3px 1px!important;font-size:10px!important;font-weight:700!important;line-height:1.1}
-  .mps-tab svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .mps-tab.active{color:var(--mps-red)!important}
-  .mps-tab.active svg{stroke-width:2.2}
-}
-@media(max-width:380px){
- .topbar{padding-left:10px!important;padding-right:10px!important}
- .content{padding-left:9px!important;padding-right:9px!important}
- .stats{gap:7px!important}
- .stat{padding:10px!important}
- .mps-tab{font-size:9px!important}
-}
-@media(display-mode:standalone){
- body{overscroll-behavior-y:contain}
- .topbar{padding-top:calc(8px + env(safe-area-inset-top,0px))}
-}
-</style>
-
 </head><body><div class="label"><div class="brand">MI PHONE STORE</div><div class="line"><b>Equipo:</b> ${safe(short([r.brand,r.model].filter(Boolean).join(' ')||r.device_type,38))}</div><div class="line"><b>Cliente:</b> ${safe(short(r.customer_name,35))}</div><div class="line"><b>Tel:</b> ${safe(short(r.customer_phone||'Sin teléfono',28))}</div><div class="line"><b>Ingreso:</b> ${safe(short(date,30))}</div><div class="ref"><b>Ref:</b> ${safe(String(r.id).slice(0,8).toUpperCase())}</div></div><button type="button" onclick="window.print()">Imprimir etiqueta</button></body></html>`);
  w.document.close();w.focus();setTimeout(()=>{if(!w.closed)w.print()},250);
 },true);
@@ -17721,49 +17731,6 @@ html body #page-dashboard .welcome #premiumCash .mps-cash-wallet{display:block!i
 html body #page-dashboard .welcome #premiumCash::after,html body #page-dashboard .welcome #premiumCash span::before{content:none!important;}
 html body #page-dashboard .welcome #premiumCash b{font-size:11px!important;font-weight:700!important;line-height:1.2!important;color:#fff!important;-webkit-text-fill-color:#fff!important;}
 </style>
-
-<script id="mps-pwa-app-runtime">
-(() => {
- 'use strict';
- const installBtn=document.getElementById('mpsPwaInstallButton');
- const installHelp=document.getElementById('mpsPwaInstallHelp');
- const installLabel=document.getElementById('mpsPwaInstallLabel');
- let deferred=null;
- const help=msg=>{if(installHelp){installHelp.textContent=msg;installHelp.style.display='block';}};
- const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent) ||
-   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
- const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
- if(isStandalone() && installBtn){installBtn.style.display='none';}
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
- if(installBtn) installBtn.addEventListener('click',async()=>{
-   if(isStandalone()){help('MI PHONE STORE ya está instalada en este dispositivo.');return;}
-   if(isIOS()){help('Para agregarla: pulsa el botón Compartir de Safari (cuadrado con flecha hacia arriba), elige “Añadir a pantalla de inicio” y confirma con “Añadir”.');return;}
-   if(deferred){try{deferred.prompt();const choice=await deferred.userChoice;if(choice?.outcome==='accepted')help('MI PHONE STORE quedó instalada.');else help('La instalación fue cancelada. Puedes intentarlo otra vez.');}catch(err){console.error(err);help('No se pudo abrir el instalador. Usa el menú del navegador y selecciona Instalar aplicación.');}finally{deferred=null;}return;}
-   help('Abre el menú del navegador y selecciona “Instalar aplicación” o “Añadir a pantalla de inicio”. Si no aparece, revisa que el sitio esté publicado con HTTPS.');
- });
- window.addEventListener('appinstalled',()=>{help('MI PHONE STORE quedó instalada.');if(installBtn)installBtn.style.display='none';deferred=null;});
-
- const more=document.getElementById('mpsMobileMore');
- const mobileMenu=document.getElementById('mobileMenu');
- if(more && mobileMenu) more.addEventListener('click',()=>mobileMenu.click());
-
- const tabs=[...document.querySelectorAll('#mpsMobileTabbar [data-page]')];
- function syncTabs(){
-   const active=document.querySelector('.page.active');
-   const page=active?.id?.replace(/^page-/,'') || 'dashboard';
-   tabs.forEach(b=>b.classList.toggle('active',b.dataset.page===page));
- }
- tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));}));
- document.addEventListener('click',e=>{if(e.target.closest('#nav [data-page]'))setTimeout(syncTabs,0);});
- const app=document.getElementById('app');
- if(app && 'MutationObserver' in window)new MutationObserver(syncTabs).observe(app,{subtree:true,attributes:true,attributeFilter:['class']});
- syncTabs();
-
- if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-   window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(e=>console.error('PWA Service Worker:',e)),{once:true});
- }
-})();
-</script>
 
 </body>
 </html>
